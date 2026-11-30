@@ -20,3 +20,21 @@ Referências: [página de Psicomotricidade indicada como direção visual](https
 - Configurar o formulário e o destino do CTA no ambiente de produção.
 
 Não publicar, enviar ou integrar esta prévia à produção.
+
+## Revisão da copy completa (30/11/2026)
+
+- Página reconstruída sobre o sistema visual da referência de Psicomotricidade (`referencia.html`): hero, informações rápidas, conceito, apresentação em vídeo, na prática, metodologia, programa (acordeão), avaliação, público, docentes, depoimentos e investimento, com CTA fixo.
+- 100% da copy `REESTRUTURAÇÃO DE LP I EDUCAÇÃO INFANTIL NUMA PERSPECTIVA PIKLERIANA I COPY COMPLETA.md` está na página (conferência automática frase a frase). Correções: "Pikker" → "Pikler", "Módulo l" → "Módulo I", "Garantir minha vagaq" → "Garantir minha vaga".
+- Os 8 vídeos da copy são públicos e carregam sob clique (youtube-nocookie). O link do YouTube Studio foi convertido para o vídeo público `P8EVGJF1xAE`.
+- Fotos dos docentes vêm do site institucional (mapeadas pelos nomes da página atual). Denise Beraldo Valente não tem foto lá: aparece com iniciais.
+- CTA "Garantir minha vaga" aponta para o pré-cadastro atual do curso (4740).
+- Pendente: complemento da biografia de Bete Godoy (a frase termina em "É coordenadora e professora da", sinalizada na página).
+
+## Revisão de responsividade (30/11/2026)
+
+Conferida com medição automática em 360, 390 e 768px: sem rolagem horizontal e com textos de no mínimo 12px.
+- Celular: títulos longos da copy ficam mais compactos, o topo mostra a copy e o CTA antes da imagem, e o botão "Garantir minha vaga" ocupa a largura toda.
+- Docentes viram lista compacta (foto + nome) no celular e grade de 3 colunas no tablet.
+- Depoimentos viram carrossel horizontal com snap até 900px, com a dica "Deslize para ver mais".
+- O CTA fixo respeita a área segura do iPhone, some na seção de investimento (evita CTA duplicado) e não cobre o fim da página.
+- Hover desativado em telas de toque. Em telas de até 400px, os cartões de avaliação mostram o ícone acima do texto.
