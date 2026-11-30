@@ -1,118 +1,1306 @@
-﻿<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Pós-graduação em Registro e Documentação Pedagógica. Aprenda a observar, documentar e comunicar percursos de aprendizagem.">
-    <meta name="theme-color" content="#fbf6ef">
-    <title>Registro e Documentação Pedagógica | Pós Phorte</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#topo" aria-label="Faculdade Phorte, início">
-          <img src="https://posphorte.com.br/wp-content/uploads/2026/10/logo-phorte.webp" alt="Faculdade Phorte">
+<script>document.documentElement.classList.add('js');</script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pós-Graduação em Registro e Documentação Pedagógica — Faculdade Phorte</title>
+<meta name="description" content="Pós-Graduação em Registro e Documentação Pedagógica da Faculdade Phorte. 380h / 18 meses, ao vivo/online. Curso registrado no e-MEC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS — mesma família visual do Curso Livre
+   (off-white / papel / areia + rosa terroso + sálvia),
+   com um verde-musgo mais profundo que dá peso à Pós.
+   ============================================================ */
+:root{
+  --off-white:#FBF8F4;
+  --paper:#F5F0E8;
+  --sand:#EEE4D8;
+
+  --blush:#F3DAD4;
+  --rosa:#C97F72;
+  --rosa-deep:#A8594B;
+  --rosa-ink:#8F4A3D;
+
+  --salvia-pale:#E5E9DE;
+  --salvia:#8B9A7C;
+  --salvia-deep:#5F6E52;
+  --musgo:#3E4A36;
+  --musgo-deep:#313B2B;
+
+  --mel-pale:#F4E6CF;
+  --mel:#D9A86C;
+  --mel-deep:#8E6326;
+
+  --ink:#2B2A28;
+  --ink-soft:#5C5A55;
+  --ink-mute:#8C8880;
+
+  --line:rgba(43,42,40,.10);
+  --line-soft:rgba(43,42,40,.06);
+
+  --shadow-soft:0 20px 48px rgba(60,45,35,.08);
+  --shadow-hover:0 26px 56px rgba(60,45,35,.13);
+  --shadow-cta:0 12px 28px rgba(168,89,75,.26);
+
+  --ff:'Poppins',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+
+  --container:1240px;
+  --pad-x:clamp(20px,5vw,64px);
+  --pad-section:clamp(64px,8.5vw,128px);
+
+  --radius-card:24px;
+  --radius-pill:999px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+body{
+  font-family:var(--ff);
+  background:var(--off-white);
+  color:var(--ink-soft);
+  font-weight:400;
+  line-height:1.7;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font:inherit;background:none;border:none;cursor:pointer;color:inherit;}
+svg{display:block;flex-shrink:0;}
+
+.wrap{max-width:var(--container);margin:0 auto;padding-inline:var(--pad-x);position:relative;}
+.section{padding-block:var(--pad-section);position:relative;}
+
+h1,h2,h3{font-family:var(--ff);font-weight:600;letter-spacing:-.015em;color:var(--ink);text-wrap:balance;overflow-wrap:break-word;}
+h1{font-size:clamp(2.05rem,3.7vw,3.35rem);line-height:1.1;}
+h2{font-size:clamp(1.65rem,3.5vw,2.7rem);line-height:1.16;}
+h3{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.32;}
+p{font-size:clamp(1rem,1.05vw,1.08rem);color:var(--ink-soft);}
+strong{color:var(--ink);font-weight:600;}
+
+.eyebrow{
+  font-family:var(--ff);font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--rosa-deep);display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--rosa);flex-shrink:0;border-radius:2px;}
+.eyebrow.salvia{color:var(--salvia-deep);}
+.eyebrow.salvia::before{background:var(--salvia);}
+.eyebrow.mel{color:var(--mel-deep);}
+.eyebrow.mel::before{background:var(--mel);}
+.eyebrow.on-dark{color:var(--blush);}
+.eyebrow.on-dark::before{background:var(--rosa);}
+
+.section-head{max-width:660px;}
+.section-head.center{margin-inline:auto;text-align:center;}
+.section-head p{margin-top:14px;max-width:54ch;}
+
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible{outline:2px solid var(--rosa-deep);outline-offset:3px;border-radius:8px;}
+
+/* ============================================================
+   MOTION
+   ============================================================ */
+.reveal,.reveal-scale{opacity:1;transform:none;}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s var(--ease),transform .75s var(--ease);}
+.js .reveal.in{opacity:1;transform:translateY(0);}
+.js .reveal-scale{opacity:0;transform:scale(.965);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.js .reveal-scale.in{opacity:1;transform:scale(1);}
+.stagger>*{transition-delay:calc(var(--i,0)*90ms);}
+
+.drift{animation:driftY 10s ease-in-out infinite;}
+.drift.d2{animation-duration:13s;animation-delay:.8s;}
+.drift.d3{animation-duration:8s;animation-delay:1.4s;}
+@keyframes driftY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.sway{animation:sway 16s ease-in-out infinite;transform-origin:50% 50%;}
+@keyframes sway{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-8deg)}}
+.morph{animation:morph 18s ease-in-out infinite;}
+@keyframes morph{
+  0%,100%{border-radius:42% 58% 60% 40% / 46% 42% 58% 54%;}
+  50%{border-radius:55% 45% 48% 52% / 40% 55% 45% 60%;}
+}
+.wave-drift{animation:waveDrift 22s ease-in-out infinite;}
+@keyframes waveDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(-3.5%)}}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal,.reveal-scale{opacity:1!important;transform:none!important;transition:none!important;}
+  .drift,.sway,.morph,.wave-drift{animation:none!important;}
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+a.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--ff);
+  min-height:56px;padding:15px 32px;border-radius:var(--radius-pill);font-weight:700;font-size:1rem;line-height:1.2;
+  white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease),color .3s var(--ease);
+  border:0 !important;text-transform:none;letter-spacing:0;text-decoration:none !important;
+}
+a.btn-primary{background:var(--rosa-deep);color:var(--off-white);box-shadow:var(--shadow-cta);}
+a.btn-primary:hover{background:var(--rosa-ink);color:var(--off-white);transform:translateY(-2px);box-shadow:0 18px 36px rgba(168,89,75,.32);}
+a.btn svg{transition:transform .3s var(--ease);}
+a.btn:hover svg{transform:translateX(3px);}
+a.btn-light{background:var(--off-white);color:var(--rosa-deep);box-shadow:0 14px 30px rgba(0,0,0,.18);}
+a.btn-light:hover{background:var(--paper);color:var(--rosa-ink);transform:translateY(-2px);}
+
+/* ============================================================
+   ORGANIC LANGUAGE
+   ============================================================ */
+.blob{border-radius:42% 58% 60% 40% / 46% 42% 58% 54%;}
+.deco{position:absolute;z-index:0;pointer-events:none;}
+.dot-deco{position:absolute;border-radius:50%;pointer-events:none;z-index:3;}
+
+/* Pinceladas — mesmo traço do Curso Livre, usado só em transições-chave */
+.brush-divider{position:absolute;left:0;right:0;z-index:2;pointer-events:none;line-height:0;}
+.brush-divider.top{top:0;transform:translateY(-62%);}
+.brush-divider.bottom{bottom:0;transform:translateY(62%);}
+.brush-divider svg{display:block;width:100%;height:clamp(24px,4.2vw,50px);}
+.brush-divider.bottom svg{transform:scaleY(-1);}
+
+/* ============================================================
+   01 HERO
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;background:var(--off-white);
+  padding-top:clamp(12px,2.5vh,28px);padding-bottom:clamp(64px,7.5vw,104px);
+}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(28px,4vw,64px);align-items:center;position:relative;z-index:2;}
+.hero-copy{position:relative;max-width:640px;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;
+  font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-deep);
+  background:var(--salvia-pale);padding:8px 16px 8px 12px;border-radius:var(--radius-pill);
+}
+.hero-eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--rosa);box-shadow:12px 0 0 -1px var(--salvia);margin-right:12px;}
+.hero h1{margin-bottom:22px;font-size:clamp(2rem,3.3vw,2.95rem);line-height:1.14;}
+.hero h1 em{font-style:normal;color:var(--rosa-deep);position:relative;white-space:nowrap;}
+.hero h1 em::after{
+  content:'';position:absolute;left:-2%;right:-2%;bottom:.02em;height:.2em;z-index:-1;
+  background:var(--blush);border-radius:40% 60% 55% 45% / 60% 50% 50% 40%;
+}
+.hero-lede{max-width:none;text-wrap:pretty;margin-bottom:32px;font-size:clamp(1rem,1.05vw,1.08rem);}
+.hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-bottom:0;}
+
+
+/* Visual: blob + recorte das coordenadoras + bambolês */
+.hero-visual{position:relative;height:clamp(500px,47vw,660px);}
+.hero-blob{
+  position:absolute;left:15%;right:9%;top:27%;bottom:5%;z-index:1;
+  background:linear-gradient(150deg,var(--salvia-pale) 0%,#EDE3D6 55%,var(--blush) 100%);
+}
+.hero-ring{position:absolute;z-index:0;pointer-events:none;}
+.hero-ring.r1{left:4%;right:0;top:18%;bottom:-2%;}
+.hero-ring.r2{width:30%;aspect-ratio:1/1;right:-2%;top:6%;}
+.hero-cutout{
+  position:absolute;left:-14%;right:-14%;top:-24%;bottom:5%;z-index:2;overflow:hidden;
+  border-radius:0 0 46% 54% / 0 0 26% 22%;
+}
+.hero-photo{
+  position:absolute !important;left:0 !important;bottom:0 !important;width:100% !important;height:auto !important;max-width:100% !important;
+  transform:translateY(9%);display:block !important;margin:0 !important;border-radius:0 !important;box-shadow:none !important;
+}
+.badge-vagas{
+  position:absolute;top:10%;left:0;z-index:4;width:104px;height:104px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:700;font-size:.66rem;letter-spacing:.1em;line-height:1.3;text-transform:uppercase;color:var(--off-white);
+  background:var(--rosa-deep);box-shadow:0 14px 30px rgba(168,89,75,.30);
+}
+.badge-vagas::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:1.5px dashed rgba(168,89,75,.45);}
+.hero-dot-a{width:16px;height:16px;background:var(--rosa);top:22%;right:6%;}
+.hero-dot-b{width:10px;height:10px;background:var(--salvia);top:16%;right:13%;}
+.hero-dot-c{width:22px;height:22px;background:var(--mel);bottom:12%;left:0;}
+
+/* Onda dupla na saída do hero (assinatura da Pós) */
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;z-index:3;line-height:0;pointer-events:none;overflow:hidden;}
+.hero-wave svg{width:107%;height:clamp(34px,5.4vw,70px);display:block;}
+.hero-wave .back{position:absolute;left:0;bottom:10px;opacity:1;}
+.hero-wave .front{position:relative;}
+
+/* ============================================================
+   01b INFORMAÇÕES RÁPIDAS — segundo bloco logo abaixo do banner
+   ============================================================ */
+.quickinfo{position:relative;background:var(--paper);padding-top:clamp(24px,3.2vw,40px);padding-bottom:clamp(44px,5.5vw,68px);}
+.quickinfo-grid{display:grid;grid-template-columns:repeat(3,1fr);}
+.quickinfo-item{padding:0 clamp(16px,3vw,40px);position:relative;}
+.quickinfo-item:first-child{padding-left:0;}
+.quickinfo-item+.quickinfo-item{border-left:1px solid var(--line);}
+.quickinfo-icon{
+  width:54px;height:54px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;
+  margin-bottom:18px;color:var(--salvia-deep);transition:transform .4s var(--ease);
+}
+.quickinfo-item:hover .quickinfo-icon{transform:translateY(-3px) rotate(-6deg);}
+.quickinfo-item.destaque .quickinfo-icon{background:var(--blush);color:var(--rosa-deep);}
+.quickinfo-item h3{margin-bottom:6px;font-size:clamp(1.1rem,1.4vw,1.25rem);}
+.quickinfo-item p{font-size:1.02rem;margin:0;}
+.quickinfo-item.destaque p{color:var(--rosa-deep);font-weight:600;}
+
+/* ============================================================
+   02 CONCEITO
+   ============================================================ */
+.concept{background:var(--off-white);position:relative;overflow:hidden;padding-top:clamp(56px,7vw,100px);}
+.concept-bg-words{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:space-between;
+  padding-block:5%;pointer-events:none;user-select:none;}
+.concept-bg-words span{
+  font-weight:700;font-size:clamp(3.2rem,11vw,9rem);line-height:1;color:var(--salvia-deep);
+  opacity:.06;white-space:nowrap;letter-spacing:-.02em;padding-inline:2vw;
+}
+.concept-bg-words span:nth-child(2){align-self:flex-end;color:var(--rosa-deep);}
+.concept-bg-words span:nth-child(3){color:var(--mel-deep);}
+.concept-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,88px);align-items:center;position:relative;z-index:2;}
+.concept-copy h2{margin-bottom:22px;}
+.concept-copy p{max-width:50ch;}
+.concept-copy p+p{margin-top:16px;}
+.concept-visual{position:relative;height:clamp(340px,38vw,460px);}
+.concept-shadow{position:absolute;inset:6% -2% -5% 6%;background:var(--sand);border-radius:var(--radius-card);transform:rotate(3deg);z-index:0;}
+.concept-frame{position:absolute;inset:0 4% 0 0;overflow:hidden;border-radius:var(--radius-card);box-shadow:var(--shadow-soft);z-index:1;}
+.concept-photo{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:100% !important;object-fit:cover !important;object-position:center 42% !important;display:block !important;margin:0 !important;}
+.concept-dot{width:64px;height:64px;background:var(--rosa);bottom:-4%;left:-3%;opacity:.9;}
+.concept-dot2{width:14px;height:14px;background:var(--salvia-deep);top:4%;right:1%;}
+
+/* ============================================================
+   03 NA PRÁTICA — trajetória de 4 verbos
+   ============================================================ */
+.transform{background:var(--off-white);position:relative;padding-top:clamp(24px,3vw,40px);}
+.transform-head{margin-bottom:clamp(40px,5vw,64px);}
+.transform-list{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px);}
+.transform-path{position:absolute;left:4%;right:4%;top:6px;height:60px;z-index:0;pointer-events:none;}
+.transform-path path{fill:none;stroke:var(--rosa);stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round;opacity:.7;}
+.transform-row{position:relative;z-index:1;}
+.transform-num{
+  width:72px;height:72px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;
+  font-weight:700;font-size:1.35rem;font-variant-numeric:tabular-nums;background:var(--off-white);
+  box-shadow:0 0 0 8px var(--off-white), var(--shadow-soft);
+  transition:transform .4s var(--ease),background .4s var(--ease),color .4s var(--ease);
+}
+.transform-row:nth-child(2) .transform-num{color:var(--rosa-deep);border-radius:42% 58% 60% 40% / 46% 42% 58% 54%;}
+.transform-row:nth-child(3) .transform-num{color:var(--salvia-deep);border-radius:55% 45% 48% 52% / 40% 55% 45% 60%;}
+.transform-row:nth-child(4) .transform-num{color:var(--mel-deep);border-radius:48% 52% 40% 60% / 55% 45% 55% 45%;}
+.transform-row:nth-child(5) .transform-num{color:var(--musgo);border-radius:58% 42% 52% 48% / 45% 58% 42% 55%;}
+.transform-row:hover .transform-num{transform:translateY(-4px) rotate(-4deg);}
+.transform-row:nth-child(2):hover .transform-num{background:var(--blush);}
+.transform-row:nth-child(3):hover .transform-num{background:var(--salvia-pale);}
+.transform-row:nth-child(4):hover .transform-num{background:var(--mel-pale);}
+.transform-row:nth-child(5):hover .transform-num{background:var(--sand);}
+.transform-body h3{font-size:clamp(1.1rem,1.5vw,1.3rem);margin-bottom:8px;}
+.transform-body p{margin:0;max-width:30ch;font-size:.97rem;}
+.transform-tag{display:none;}
+
+/* ============================================================
+   04 METODOLOGIA
+   ============================================================ */
+.method{background:var(--sand);position:relative;padding-bottom:0;z-index:2;}
+.method-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+.method-deco .ring{position:absolute;right:-120px;top:12%;width:380px;height:380px;border-radius:50%;border:2px solid rgba(95,110,82,.14);}
+.method-deco .ring.small{right:60px;top:calc(12% + 250px);width:120px;height:120px;border-color:rgba(168,89,75,.18);}
+.method .wrap{z-index:1;}
+.method-head{margin-bottom:clamp(40px,5.5vw,64px);}
+.method-items{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,6vw,88px);align-items:start;}
+.method-col{display:flex;flex-direction:column;}
+.method-item{display:grid;grid-template-columns:52px 1fr;gap:20px;padding-block:22px;border-top:1px solid rgba(43,42,40,.12);}
+.method-col .method-item:first-child{border-top:none;padding-top:0;}
+.method-dot{
+  width:44px;height:44px;border-radius:50%;background:var(--off-white);position:relative;margin-top:2px;
+}
+.method-dot::after{content:'';position:absolute;inset:14px;border-radius:50%;background:var(--salvia-deep);}
+.method-col:nth-child(1) .method-item:nth-child(2) .method-dot::after{background:var(--rosa-deep);}
+.method-col:nth-child(1) .method-item:nth-child(3) .method-dot::after{background:var(--mel);}
+.method-col:nth-child(2) .method-item:nth-child(1) .method-dot::after{background:var(--rosa);}
+.method-col:nth-child(2) .method-item:nth-child(2) .method-dot::after{background:var(--musgo);}
+.method-item h3{margin-bottom:6px;}
+.method-item p{max-width:52ch;margin:0;font-size:.98rem;}
+
+/* Painel de números — sobreposto à transição para a matriz */
+.method-stats{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(48px,6vw,72px);
+  background:var(--musgo);border-radius:28px;overflow:hidden;margin-bottom:calc(-1 * clamp(56px,7vw,90px));z-index:3;
+  box-shadow:0 30px 60px rgba(49,59,43,.22);
+}
+.method-stats::before{
+  content:'';position:absolute;width:320px;height:320px;right:-90px;bottom:-170px;border-radius:50%;
+  border:2px solid rgba(243,218,212,.18);pointer-events:none;
+}
+.method-stat{padding:clamp(28px,4vw,44px) clamp(26px,4vw,48px);position:relative;}
+.method-stat+.method-stat{border-left:1px solid rgba(251,248,244,.14);}
+.method-stat .num{font-weight:600;font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:var(--off-white);
+  font-variant-numeric:tabular-nums;display:block;margin-bottom:10px;letter-spacing:-.02em;}
+.method-stat:first-child .num::before,.method-stat:last-child .num::before{
+  content:'';display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:14px;vertical-align:.22em;background:var(--rosa);
+}
+.method-stat:last-child .num::before{background:var(--mel);}
+.method-stat p{margin:0;font-size:.98rem;color:rgba(251,248,244,.8);max-width:40ch;}
+
+/* ============================================================
+   05 MATRIZ CURRICULAR (accordion)
+   ============================================================ */
+.curriculum{background:var(--off-white);padding-top:calc(var(--pad-section) + clamp(56px,7vw,90px));}
+.curriculum-head{margin-bottom:clamp(36px,5vw,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;}
+.curriculum-head .section-head{max-width:620px;}
+.curriculum-count{display:flex;gap:28px;}
+.curriculum-count div{display:flex;flex-direction:column;}
+.curriculum-count b{font-weight:600;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1;color:var(--rosa-deep);letter-spacing:-.02em;}
+.curriculum-count span{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin-top:6px;}
+.modules{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start;}
+.modules-col{display:flex;flex-direction:column;gap:14px;}
+.module{
+  --m:var(--rosa-deep);--m-pale:var(--blush);
+  border:1px solid var(--line);border-radius:var(--radius-card);background:var(--off-white);overflow:hidden;position:relative;
+  transition:border-color .35s var(--ease),box-shadow .35s var(--ease),background .35s var(--ease),transform .35s var(--ease);
+}
+.modules-col .module:nth-child(4n+2){--m:var(--salvia-deep);--m-pale:var(--salvia-pale);}
+.modules-col .module:nth-child(4n+3){--m:var(--mel-deep);--m-pale:var(--mel-pale);}
+.modules-col .module:nth-child(4n+4){--m:var(--musgo);--m-pale:var(--sand);}
+.modules-col:nth-child(2) .module:nth-child(1){--m:var(--salvia-deep);--m-pale:var(--salvia-pale);}
+.modules-col:nth-child(2) .module:nth-child(2){--m:var(--rosa-deep);--m-pale:var(--blush);}
+.modules-col:nth-child(2) .module:nth-child(3){--m:var(--mel-deep);--m-pale:var(--mel-pale);}
+.module::before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--m);transform:scaleY(0);transition:transform .45s var(--ease);}
+.module:hover{border-color:rgba(43,42,40,.16);box-shadow:var(--shadow-soft);transform:translateY(-2px);}
+.module.open{background:var(--paper);border-color:transparent;box-shadow:var(--shadow-soft);transform:none;}
+.module.open::before{transform:scaleY(1);}
+.module-head{
+  display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,2vw,22px);align-items:center;
+  padding:clamp(20px,2.4vw,28px) clamp(20px,2.6vw,30px);cursor:pointer;
+}
+.module-num{
+  width:54px;height:54px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums;color:var(--m);background:var(--m-pale);
+  border-radius:42% 58% 60% 40% / 46% 42% 58% 54%;transition:border-radius .6s var(--ease),transform .45s var(--ease);
+}
+.module:hover .module-num,.module.open .module-num{border-radius:55% 45% 48% 52% / 40% 55% 45% 60%;transform:rotate(-6deg);}
+.module-title-group h3{margin-bottom:4px;font-size:clamp(1.02rem,1.3vw,1.15rem);}
+.module-title-group p{margin:0;font-size:.9rem;line-height:1.55;max-width:52ch;color:var(--ink-mute);}
+.module-toggle{
+  display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-mute);white-space:nowrap;text-align:center;
+}
+.module-toggle svg{
+  width:36px;height:36px;padding:9px;border-radius:50%;background:var(--paper);color:var(--m);box-sizing:border-box;
+  transition:transform .4s var(--ease),background .3s var(--ease),color .3s var(--ease);
+}
+.module:hover .module-toggle svg{background:var(--m-pale);}
+.module.open .module-toggle svg{transform:rotate(45deg);background:var(--m);color:var(--off-white);}
+.module-body{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);}
+.module-body-inner{padding:0 clamp(20px,2.6vw,30px) clamp(22px,2.8vw,30px) calc(clamp(20px,2.6vw,30px) + 54px + clamp(14px,2vw,22px));}
+.module-disciplines{display:grid;grid-template-columns:1fr;gap:10px;padding-top:16px;border-top:1px dashed rgba(43,42,40,.16);}
+.module-disciplines li{display:flex;align-items:flex-start;gap:12px;font-size:.93rem;line-height:1.5;color:var(--ink);font-weight:500;}
+.module-disciplines li::before{
+  content:'';width:18px;height:18px;flex-shrink:0;margin-top:2px;border-radius:50%;background:var(--m-pale);
+  -webkit-mask:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%232B2A28' stroke-opacity='.7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size:12px;background-position:center;background-repeat:no-repeat;
+}
+.curriculum-cta{display:flex;justify-content:center;margin-top:clamp(40px,5vw,56px);}
+
+/* ============================================================
+   06 PARA QUEM É
+   ============================================================ */
+.audience{background:var(--blush);position:relative;}
+.audience-clip{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.audience-clip .ring{position:absolute;left:-230px;bottom:-310px;width:460px;height:460px;border-radius:50%;border:2px solid rgba(168,89,75,.16);}
+.audience-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,72px);align-items:center;position:relative;z-index:1;}
+.audience-copy h2{margin-bottom:20px;}
+.audience-copy p{max-width:44ch;}
+.audience-visual{position:relative;height:clamp(420px,44vw,540px);}
+.audience-blob{position:absolute;inset:6% 14% 6% 14%;overflow:hidden;border-radius:var(--radius-card);box-shadow:0 30px 60px rgba(60,30,25,.16);background:var(--sand);}
+.audience-photo{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:100% !important;object-fit:cover !important;object-position:100% 35% !important;display:block !important;margin:0 !important;}
+.chip-cloud{position:absolute;inset:0;z-index:2;}
+.chip{
+  position:absolute;font-weight:600;font-size:.86rem;line-height:1.2;color:var(--ink);
+  background:var(--off-white);padding:11px 18px;border-radius:var(--radius-pill);
+  box-shadow:0 10px 26px rgba(60,30,25,.12);white-space:nowrap;
+  transition:transform .35s var(--ease);
+}
+.chip:hover{transform:translateY(-3px);}
+.chip.acc{background:var(--salvia-deep);color:var(--off-white);}
+.chip.acc2{background:var(--rosa-deep);color:var(--off-white);}
+.chip.acc3{background:var(--mel);color:var(--ink);}
+
+/* ============================================================
+   07 CORPO DOCENTE
+   ============================================================ */
+.faculty{background:var(--off-white);}
+.faculty-head{margin-bottom:clamp(36px,5vw,56px);}
+.faculty-coord{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.faculty-card{
+  position:relative;background:var(--paper);border-radius:var(--radius-card);overflow:hidden;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .4s var(--ease);
+}
+.faculty-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);background:var(--off-white);}
+.faculty-photo-frame{position:relative;overflow:hidden;background:var(--sand);}
+.faculty-photo{width:100% !important;max-width:100% !important;height:100% !important;object-fit:cover !important;object-position:center 22% !important;display:block !important;margin:0 !important;transition:transform .6s var(--ease);}
+.faculty-card:hover .faculty-photo{transform:scale(1.04);}
+/* Aproxima fotos com o rosto mais distante (ex.: Bárbara Travassos) */
+.faculty-photo.photo-zoom{--zoom:1.45;transform:scale(var(--zoom));transform-origin:50% 22%;}
+.faculty-card:hover .faculty-photo.photo-zoom{transform:scale(calc(var(--zoom) * 1.04));}
+.faculty-mono{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:2.2rem;color:var(--off-white);letter-spacing:.02em;
+}
+.faculty-info{padding:18px 20px 22px;}
+.faculty-role{font-weight:700;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa-deep);margin-bottom:6px;display:block;}
+.faculty-info h3{font-size:1rem;line-height:1.35;margin-bottom:4px;}
+.faculty-info small{display:block;color:var(--ink-mute);font-size:.8rem;line-height:1.45;}
+
+/* Coordenação em destaque */
+.faculty-card.lead{display:grid;grid-template-columns:minmax(150px,42%) 1fr;align-items:stretch;background:var(--salvia-pale);}
+.faculty-card.lead:hover{background:#DDE3D4;}
+.faculty-card.lead .faculty-photo-frame{aspect-ratio:4/5;border-radius:0 44% 0 0 / 0 26% 0 0;}
+.faculty-card.lead .faculty-info{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,3vw,34px);}
+.faculty-card.lead .faculty-role{color:var(--salvia-deep);display:inline-flex;align-items:center;gap:8px;}
+.faculty-card.lead .faculty-role::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--rosa);}
+.faculty-card.lead h3{font-size:clamp(1.15rem,1.8vw,1.45rem);margin-bottom:8px;}
+.faculty-card.lead small{font-size:.86rem;}
+
+/* Demais docentes */
+.faculty-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+.faculty-grid .faculty-photo-frame{aspect-ratio:1/1;margin:10px 10px 0;border-radius:18px;}
+.faculty-grid .faculty-info{padding:16px 16px 20px;}
+.faculty-grid .faculty-info h3{font-size:.95rem;}
+
+/* ============================================================
+   08 INVESTIMENTO
+   ============================================================ */
+.invest{background:var(--paper);position:relative;}
+.invest-clip{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.invest-clip .blob-a{position:absolute;left:-300px;top:30%;width:420px;height:420px;background:var(--salvia-pale);opacity:.7;}
+.invest-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center;}
+.invest-copy h2{margin-bottom:18px;}
+.invest-copy p{max-width:42ch;margin-bottom:32px;}
+.invest-panel{
+  position:relative;overflow:hidden;background:var(--musgo);border-radius:32px;color:var(--off-white);
+  padding:clamp(30px,4vw,48px);box-shadow:0 34px 70px rgba(49,59,43,.26);
+}
+.invest-panel::before{content:'';position:absolute;width:300px;height:300px;right:-110px;top:-120px;border-radius:50%;background:rgba(243,218,212,.08);}
+.invest-panel::after{content:'';position:absolute;width:180px;height:180px;right:-40px;top:-50px;border-radius:50%;border:2px solid rgba(243,218,212,.2);}
+.invest-panel>*{position:relative;z-index:1;}
+.invest-course{font-weight:600;font-size:.88rem;line-height:1.45;color:rgba(251,248,244,.72);margin-bottom:24px;max-width:30ch;padding-right:60px;}
+.invest-price-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px;}
+.invest-price-main .num{font-weight:700;font-size:clamp(2.8rem,5.2vw,4rem);line-height:1;color:var(--off-white);font-variant-numeric:tabular-nums;letter-spacing:-.03em;}
+.invest-price-main .unit{font-weight:600;font-size:clamp(1.2rem,2vw,1.5rem);color:var(--off-white);}
+.invest-price-alt{font-size:.98rem;color:rgba(251,248,244,.78);margin-bottom:22px;}
+.invest-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-top:20px;border-top:1px solid rgba(251,248,244,.16);margin-bottom:28px;}
+.invest-fee{font-size:.9rem;color:rgba(251,248,244,.78);}
+.invest-turma{display:inline-flex;align-items:center;gap:10px;background:rgba(251,248,244,.1);border:1px solid rgba(251,248,244,.22);
+  border-radius:var(--radius-pill);padding:8px 16px;font-weight:600;font-size:.84rem;color:var(--off-white);}
+.invest-turma .dot{width:7px;height:7px;border-radius:50%;background:var(--mel);box-shadow:0 0 0 4px rgba(217,168,108,.25);}
+.invest-panel a.btn{width:100%;}
+
+/* ============================================================
+   STICKY CTA
+   ============================================================ */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:100;transform:translateY(120%);transition:transform .5s var(--ease);pointer-events:none;}
+.sticky-cta.show{transform:translateY(0);}
+.sticky-cta-inner{
+  pointer-events:auto;max-width:980px;margin:0 auto 16px;background:var(--musgo);color:var(--off-white);
+  display:none;align-items:center;justify-content:space-between;gap:24px;
+  padding:10px 10px 10px 28px;border-radius:var(--radius-pill);box-shadow:0 20px 44px rgba(49,59,43,.3);
+}
+@media (min-width:760px){ .sticky-cta-inner{display:flex;} }
+.sticky-cta-info{display:flex;align-items:center;gap:16px;font-size:.88rem;min-width:0;}
+.sticky-cta-info b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(42vw,440px);}
+.sticky-cta-info .dot{width:6px;height:6px;border-radius:50%;background:var(--mel);flex-shrink:0;}
+.sticky-cta-info span:last-child{white-space:nowrap;color:rgba(251,248,244,.8);}
+.sticky-cta a.btn-primary{padding:12px 24px;min-height:46px;font-size:.9rem;box-shadow:none;}
+
+.sticky-cta-mobile{
+  display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:100;
+  transform:translateY(140%);transition:transform .5s var(--ease);
+}
+.sticky-cta-mobile.show{transform:translateY(0);}
+@media (min-width:760px){ .sticky-cta-mobile{display:none;} }
+.sticky-cta-mobile a{
+  width:100%;justify-content:center;background:var(--rosa-deep);color:var(--off-white);
+  padding:16px;min-height:54px;border-radius:var(--radius-pill);font-weight:700;box-shadow:0 14px 30px rgba(168,89,75,.36);
+  display:flex;align-items:center;gap:10px;
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width:1100px){
+  .faculty-grid{grid-template-columns:repeat(2,1fr);}
+  .faculty-grid .faculty-card{display:grid;grid-template-columns:96px 1fr;align-items:center;}
+  .faculty-grid .faculty-photo-frame{margin:12px 0 12px 12px;border-radius:16px;}
+  .faculty-grid .faculty-info{padding:14px 18px 14px 16px;}
+}
+
+
+@media (max-width:760px){
+  .quickinfo-grid{grid-template-columns:1fr;gap:24px;}
+  .quickinfo-item{padding:0;display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:center;}
+  .quickinfo-icon{width:48px;height:48px;margin-bottom:0;grid-row:span 2;}
+  .quickinfo-item h3{margin-bottom:2px;align-self:end;}
+  .quickinfo-item p{align-self:start;}
+  .quickinfo-item+.quickinfo-item{border-left:none;border-top:1px solid var(--line);padding-top:24px;}
+}
+
+@media (min-width:901px) and (max-width:1180px){
+  .hero-cutout{left:-9%;right:-4%;}
+}
+
+@media (max-width:980px){
+  .transform-list{grid-template-columns:1fr 1fr;row-gap:44px;}
+  .transform-path{display:none;}
+}
+
+@media (max-width:900px){
+  .hero{padding-top:14px;}
+  .hero-grid,.concept-grid,.audience-grid,.invest-grid{grid-template-columns:1fr;}
+  .hero-copy{max-width:none;}
+  .hero-cutout{left:-7%;right:-7%;top:-16%;}
+  .hero-visual{height:min(104vw,540px);max-width:520px;width:100%;margin-inline:auto;}
+  .concept-visual{height:min(76vw,380px);order:-1;}
+  .method-items{grid-template-columns:1fr;}
+  .method-col+.method-col .method-item:first-child{border-top:1px solid rgba(43,42,40,.12);padding-top:22px;}
+  .modules{grid-template-columns:1fr;}
+  .faculty-card.lead .faculty-photo-frame{aspect-ratio:auto;min-height:230px;}
+  .modules-col+.modules-col{margin-top:14px;}
+  .audience-visual{height:min(92vw,460px);max-width:520px;width:100%;margin-inline:auto;}
+}
+
+@media (max-width:640px){
+
+  .badge-vagas{width:84px;height:84px;font-size:.58rem;top:6%;}
+  .hero-ring.r2{display:none;}
+  .hero-dot-c{width:16px;height:16px;}
+
+  .concept-bg-words span{font-size:clamp(2.6rem,15vw,4rem);}
+  .concept-dot{width:44px;height:44px;}
+
+  .transform-list{grid-template-columns:1fr;row-gap:0;}
+  .transform-row{display:grid;grid-template-columns:60px 1fr;gap:18px;padding-bottom:28px;}
+  .transform-row:not(:last-of-type)::after{
+    content:'';position:absolute;left:29px;top:64px;bottom:4px;border-left:2px dotted rgba(201,127,114,.55);
+  }
+  .transform-num{width:58px;height:58px;font-size:1.1rem;margin-bottom:0;box-shadow:0 0 0 6px var(--off-white), var(--shadow-soft);}
+  .transform-body p{max-width:none;}
+
+  .method-item{grid-template-columns:40px 1fr;gap:16px;}
+  .method-dot{width:38px;height:38px;}
+  .method-dot::after{inset:12px;}
+  .method-stats{grid-template-columns:1fr;border-radius:24px;}
+  .method-stat+.method-stat{border-left:none;border-top:1px solid rgba(251,248,244,.14);}
+  /* menos grafismo no mobile: nenhuma linha decorativa cruzando texto */
+  .method-deco,.audience-clip,.method-stats::before,.invest-panel::after{display:none;}
+  .concept-bg-words span:nth-child(2){display:none;}
+  .concept-bg-words span{opacity:.045;}
+
+  .curriculum-count{gap:22px;}
+  .module-head{grid-template-columns:auto 1fr;gap:14px;padding:18px 18px 16px;}
+  .module-num{width:44px;height:44px;font-size:.98rem;align-self:start;}
+  .module-toggle{grid-column:2;flex-direction:row;justify-content:flex-start;gap:10px;margin-top:4px;}
+  .module-toggle svg{width:30px;height:30px;padding:7px;order:-1;}
+  .module-body-inner{padding:0 18px 22px 18px;}
+
+  .audience-visual{height:auto;}
+  .audience-blob{position:relative;inset:auto;height:min(84vw,380px);margin:0 6%;}
+  .chip-cloud{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:-28px;padding-inline:4px;}
+  .chip{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;font-size:.82rem;padding:10px 16px;}
+
+  .faculty-coord{grid-template-columns:1fr;}
+  .faculty-card.lead{grid-template-columns:120px 1fr;}
+  .faculty-card.lead .faculty-photo-frame{aspect-ratio:auto;height:100%;min-height:150px;border-radius:0;}
+  .faculty-card.lead .faculty-info{padding:18px 18px 18px 18px;justify-content:center;}
+  .faculty-grid{grid-template-columns:1fr;gap:12px;}
+  .faculty-grid .faculty-card{grid-template-columns:84px 1fr;}
+  .faculty-grid .faculty-photo-frame{margin:10px 0 10px 10px;}
+
+  .invest-panel{border-radius:26px;}
+  .invest-course{padding-right:40px;}
+  .invest-copy a.btn{width:100%;}
+  .curriculum-cta a.btn{width:100%;}
+
+}
+
+@media (max-width:400px){
+  a.btn{padding:15px 22px;font-size:.96rem;}
+  .hero h1 em{white-space:normal;}
+  .curriculum-count{gap:18px;}
+}
+/* ============================================================
+   AJUSTES — Registro e Documentação Pedagógica
+   ============================================================ */
+.preview-note{background:var(--musgo);color:var(--off-white);text-align:center;font-size:.78rem;font-weight:600;letter-spacing:.04em;padding:8px 16px;}
+.hero{padding-top:clamp(40px,6vw,80px);}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+.hero-badges li{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.84rem;line-height:1.2;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);padding:9px 16px;border-radius:var(--radius-pill);}
+.hero-badges li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--salvia-deep);}
+.hero-badges li.hot{background:var(--blush);border-color:transparent;color:var(--rosa-ink);}
+.hero-badges li.hot::before{background:var(--rosa-deep);}
+.hero-photo-frame{position:absolute;left:12%;right:6%;top:8%;bottom:7%;z-index:2;overflow:hidden;
+  border-radius:46% 54% 44% 56% / 38% 40% 60% 62%;box-shadow:var(--shadow-soft);background:var(--sand);}
+.hero-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 25%;}
+.badge-vagas{font-size:.62rem;}
+
+/* Vídeos (Shorts verticais e vídeos horizontais) */
+.video-frame{position:relative;border-radius:var(--radius-card);overflow:hidden;background:var(--ink);box-shadow:var(--shadow-soft);}
+.video-frame.vertical{aspect-ratio:9/16;max-width:340px;width:100%;}
+.video-frame.horizontal{aspect-ratio:16/9;width:100%;}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.video-caption{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.92rem;font-weight:600;color:var(--ink);max-width:340px;}
+.video-caption::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--rosa);margin-top:7px;flex-shrink:0;}
+
+.concept-quote{font-weight:600;font-size:clamp(1.45rem,2.7vw,2.15rem);line-height:1.25;color:var(--ink);margin-bottom:24px;letter-spacing:-.01em;}
+.concept-quote::before{content:'“';display:block;font-size:3.4em;line-height:.6;color:var(--rosa);margin-bottom:6px;}
+.concept-video{display:flex;flex-direction:column;align-items:center;position:relative;}
+.concept-video .concept-shadow{inset:4% 10% -3% 16%;}
+.concept-video .video-frame{z-index:1;}
+
+.transform-video{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(48px,6vw,72px);
+  background:var(--paper);border-radius:28px;padding:clamp(22px,3vw,36px);}
+.transform-video .video-frame.vertical{max-width:260px;}
+.transform-video h3{font-size:clamp(1.2rem,2vw,1.6rem);margin-bottom:10px;}
+
+.method-head{max-width:820px;}
+.method-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,6vw,88px);align-items:start;}
+.method-layout .method-col .method-item:first-child{border-top:none;padding-top:0;}
+.method-side{display:flex;flex-direction:column;align-items:center;}
+.method-stat h3{color:var(--off-white);font-size:clamp(1.3rem,2.2vw,1.7rem);margin-bottom:10px;display:flex;align-items:center;}
+.method-stat h3::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:14px;background:var(--rosa);}
+.method-stat:last-child h3::before{background:var(--mel);}
+.method-stat .num::before{display:none!important;}
+
+.modules-static .module{padding:clamp(22px,2.6vw,30px);display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2vw,22px);align-items:start;}
+.modules-static .module::before{transform:scaleY(1);}
+.modules-static .module-label{display:block;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin-bottom:4px;}
+.modules-static .module h3{font-size:clamp(1.02rem,1.3vw,1.15rem);margin-bottom:8px;}
+.modules-static .module p{font-size:.95rem;line-height:1.6;margin:0;}
+.modules-static{grid-template-columns:1fr 1fr;gap:16px;display:grid;}
+.modules-static .module:nth-child(4n+2){--m:var(--salvia-deep);--m-pale:var(--salvia-pale);}
+.modules-static .module:nth-child(4n+3){--m:var(--mel-deep);--m-pale:var(--mel-pale);}
+.modules-static .module:nth-child(4n+4){--m:var(--musgo);--m-pale:var(--sand);}
+.modules-static .module-num{width:54px;height:54px;}
+
+.cert{background:var(--salvia-pale);}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:clamp(32px,4vw,48px);}
+.cert-card{background:var(--off-white);border-radius:var(--radius-card);padding:clamp(26px,3.4vw,40px);box-shadow:var(--shadow-soft);}
+.cert-card h3{margin-bottom:14px;}
+.cert-card ul{display:flex;flex-direction:column;gap:12px;margin-top:14px;}
+.cert-card li{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-weight:500;}
+.cert-card li::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--rosa-deep);margin-top:9px;flex-shrink:0;}
+
+.audience-copy .audience-lead{font-weight:600;color:var(--ink);margin-top:8px;}
+.audience-list{display:none;}
+
+.faculty-card.lead.coord-bio{grid-column:1/-1;grid-template-columns:minmax(150px,24%) 1fr;}
+.faculty-card.lead .faculty-photo-frame{min-height:220px;}
+.faculty-bio{margin-top:10px;font-size:.92rem;line-height:1.65;color:var(--ink-soft);}
+.faculty-bio+.faculty-bio{margin-top:8px;}
+.faculty-coord{grid-template-columns:1fr;}
+.faculty-sub{margin:clamp(32px,4vw,48px) 0 20px;}
+.faculty-grid .faculty-mono{font-size:1.6rem;}
+.audience-photo{object-position:28% 50% !important;}
+/* Conteúdo pendente de validação */
+.pendente{outline:2px dashed var(--mel-deep);outline-offset:8px;border-radius:8px;}
+.pendente-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--ff);font-weight:700;font-size:.62rem;line-height:1;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--mel);color:var(--ink);padding:6px 10px;border-radius:var(--radius-pill);margin-bottom:12px;}
+.pendente-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ink);}
+.video-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--sand);color:var(--ink-soft);font-weight:600;font-size:.9rem;text-align:center;padding:20px;}
+.faculty-grid .faculty-card.pendente .faculty-mono{background:var(--sand)!important;color:var(--ink-mute);}
+
+.testimonials{background:var(--paper);}
+.testimonial-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:clamp(32px,4vw,48px);}
+
+.invest-quote{font-weight:600;font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.25;color:var(--ink);margin-bottom:20px;letter-spacing:-.01em;}
+.invest-quote::before{content:'“';display:block;font-size:3em;line-height:.6;color:var(--rosa);margin-bottom:6px;}
+.invest-label{display:block;font-weight:700;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mel);margin-bottom:10px;}
+
+@media (max-width:900px){
+  .method-layout,.cert-grid,.testimonial-grid,.modules-static{grid-template-columns:1fr;}
+  .faculty-card.lead.coord-bio{grid-template-columns:1fr;}
+}
+@media (max-width:640px){
+  .transform-video{grid-template-columns:1fr;justify-items:center;text-align:center;}
+  .transform-video .video-caption{margin-inline:auto;}
+  .hero-badges li{font-size:.78rem;padding:8px 13px;}
+  .faculty-card.lead .faculty-photo-frame{min-height:150px;}
+}
+
+/* ---------- Revisão mobile ---------- */
+.faculty-coord{grid-template-columns:1fr 1fr;}
+.faculty-grid .faculty-card.pendente{outline-offset:-2px;}
+.method-side{align-self:center;}
+@media (max-width:900px){
+  .faculty-card.lead.coord-bio{grid-template-columns:minmax(120px,30%) 1fr;}
+  .method-side{margin-top:40px;}
+}
+@media (max-width:759px){
+  body{padding-bottom:84px;}
+  .video-frame.vertical{max-width:250px;margin-inline:auto;}
+  .concept-video .concept-shadow{display:none;}
+  .video-caption{margin-inline:auto;text-align:left;max-width:280px;}
+}
+@media (max-width:640px){
+  .faculty-coord{grid-template-columns:1fr;}
+  .faculty-card.lead,.faculty-card.lead.coord-bio{grid-template-columns:96px 1fr;}
+  .faculty-card.lead .faculty-photo-frame{min-height:0;height:auto;}
+  .faculty-card.lead.coord-bio .faculty-photo-frame{height:120px;align-self:start;border-radius:0 0 24px 0;}
+  .faculty-card.lead .faculty-mono{font-size:1.6rem;}
+  .faculty-card.lead.coord-bio .faculty-info{padding:18px 18px 22px 16px;}
+  .modules-static .module{grid-template-columns:1fr;gap:12px;padding:20px 20px 22px;}
+  .modules-static .module-num{width:44px;height:44px;font-size:.98rem;}
+  .curriculum-head{flex-direction:column;align-items:flex-start;}
+  .concept-quote{font-size:1.35rem;}
+  .concept-quote::before{font-size:2.6em;}
+  .invest-quote{font-size:1.35rem;}
+  .hero-visual{height:min(96vw,420px);}
+  .method-stat h3{font-size:1.2rem;}
+  .pendente{outline-offset:5px;}
+  .testimonial-grid{gap:14px;}
+  .cert-card{padding:22px;}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-note">Prévia para validação · Faculdade Phorte</div>
+
+<!-- ============================================================ 01 HERO ============================================================ -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal in">
+      <span class="hero-eyebrow">Especialização · Educação</span>
+      <h1>Pós-graduação em <em>Registro</em> e Documentação Pedagógica</h1>
+      <p class="hero-lede">Aprimore a escrita pedagógica e os diários de bordo com uma rotina de registros intencional e eficiente que qualifica seu trabalho sem afastar você das crianças.</p>
+      <ul class="hero-badges" aria-label="Condições da turma">
+        <li>Turma confirmada</li>
+        <li class="hot">Últimas 10 vagas</li>
+        <li>Início imediato</li>
+        <li class="hot">Inscrições até 28 de outubro</li>
+      </ul>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#investimento">
+          Garantir minha vaga
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <span class="brand-caption">Pós-graduação</span>
-        <nav aria-label="Navegação da página">
-          <a href="#curso">O curso</a>
-          <a href="#programa">Programa</a>
-        </nav>
-        <a class="button button-small" href="https://posphorte.com.br/pos-graduacao/registro-e-documentacao-pedagogica-2/" target="_blank" rel="noopener noreferrer">Ver turma e inscrição <span aria-hidden="true">↗</span></a>
       </div>
-    </header>
+    </div>
 
-    <main id="conteudo">
-      <section class="hero" id="topo">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">Pós-graduação · Educação</p>
-            <h1>Registro e <em>Documentação Pedagógica</em></h1>
-            <p class="hero-lead">Aprenda a observar, documentar e comunicar percursos de aprendizagem, integrando o registro ao cotidiano escolar.</p>
-            <ul class="hero-facts" aria-label="Informações do curso">
-              <li><strong>380h</strong><span>Carga horária</span></li>
-              <li><strong>18 meses</strong><span>Duração</span></li>
-              <li><strong>MEC</strong><span>Curso registrado</span></li>
-            </ul>
-            <div class="hero-actions">
-              <a class="button" href="https://posphorte.com.br/pos-graduacao/registro-e-documentacao-pedagogica-2/" target="_blank" rel="noopener noreferrer">Ver turma e inscrição <span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="#programa">Ver programa</a>
-            </div>
-          </div>
-          <figure class="hero-visual">
-            <img src="hero-registro.webp" width="1448" height="1086" alt="Educadora registra observações em um caderno enquanto crianças realizam atividades" fetchpriority="high" decoding="async">
-          </figure>
-        </div>
-      </section>
-
-      <section class="section course-intro" id="curso">
-        <div class="container intro-grid">
-          <div>
-            <p class="eyebrow">A formação</p>
-            <h2>Registrar para refletir e qualificar a prática.</h2>
-          </div>
-          <div class="intro-copy">
-            <p>A especialização apresenta recursos para tornar visíveis as experiências das crianças e apoiar a reflexão e o planejamento pedagógico.</p>
-            <p class="key-terms">Observação <span>·</span> Reflexão <span>·</span> Comunicação</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section program" id="programa">
-        <div class="container program-inner">
-          <div>
-            <p class="eyebrow">Percurso formativo</p>
-            <h2>Programa do curso</h2>
-          </div>
-          <details class="module-details">
-            <summary>Ver os nove módulos</summary>
-            <ol>
-              <li>Conceitos Básicos em Registro e Documentação Pedagógica</li>
-              <li>Contornos legais do registro do trabalho pedagógico</li>
-              <li>Design para a Estética e Documentação</li>
-              <li>Diário de bordo</li>
-              <li>Fotografia e infâncias</li>
-              <li>Mini-histórias</li>
-              <li>Portfólio</li>
-              <li>Relatórios de Aprendizagem</li>
-              <li>Documentação Pedagógica: Observação, Reflexão e Comunicação</li>
-            </ol>
-          </details>
-        </div>
-      </section>
-
-      <section class="section format">
-        <div class="container format-inner">
-          <div>
-            <p class="eyebrow">Formato</p>
-            <h2>Encontros online e presenciais.</h2>
-          </div>
-          <p>Os encontros acontecem pelo Webex, aos sábados, duas vezes por mês, das 8h às 14h. A formação também prevê dois encontros presenciais, com transmissão para quem não puder comparecer.</p>
-        </div>
-      </section>
-
-      <section class="final-cta">
-        <div class="container final-cta-inner">
-          <div>
-            <p class="eyebrow">Próximo passo</p>
-            <h2>Consulte a turma e as condições atuais de inscrição.</h2>
-          </div>
-          <a class="button" href="https://posphorte.com.br/pos-graduacao/registro-e-documentacao-pedagogica-2/" target="_blank" rel="noopener noreferrer">Acessar informações oficiais <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <img src="https://posphorte.com.br/wp-content/uploads/2026/10/logo-phorte.webp" alt="Faculdade Phorte">
-        <p>Prévia para validação · Faculdade Phorte</p>
-        <a href="#topo">Voltar ao início ↑</a>
+    <div class="hero-visual reveal-scale in" style="transition-delay:.15s">
+      <svg class="hero-ring r1 sway" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
+        <ellipse cx="300" cy="300" rx="288" ry="190" fill="none" stroke="#C97F72" stroke-width="2.5" stroke-opacity=".55"/>
+      </svg>
+      <svg class="hero-ring r2 drift d2" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#8B9A7C" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+      </svg>
+      <span class="dot-deco hero-dot-a drift" aria-hidden="true"></span>
+      <span class="dot-deco hero-dot-b drift d2" aria-hidden="true"></span>
+      <span class="dot-deco hero-dot-c drift d3" aria-hidden="true"></span>
+      <div class="badge-vagas drift d3">Últimas<br>10 vagas</div>
+      <div class="hero-photo-frame">
+        <img src="img/hero-educadora.jpg" alt="Educadora segurando seu caderno de registros pedagógicos" fetchpriority="high">
       </div>
-    </footer>
-  </body>
+    </div>
+  </div>
+
+  <div class="hero-wave" aria-hidden="true">
+    <svg class="back wave-drift" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,70 C40,52 80,86 130,64 C180,44 210,80 260,58 C310,38 340,70 390,48 C440,26 470,74 520,52 C570,32 600,64 650,42 C700,22 730,58 780,36 C830,16 860,54 910,32 C960,12 990,48 1040,26 C1090,8 1120,44 1170,22 C1220,4 1250,38 1300,16 C1335,4 1365,32 1400,12 L1440,8 L1440,100 L0,100 Z" fill="#F3DAD4"/></svg>
+    <svg class="front" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,80 C40,60 80,92 130,72 C180,52 210,88 260,66 C310,46 340,78 390,56 C440,34 470,82 520,60 C570,40 600,72 650,50 C700,30 730,66 780,44 C830,24 860,62 910,40 C960,20 990,56 1040,34 C1090,16 1120,52 1170,30 C1220,10 1250,46 1300,24 C1335,10 1365,40 1400,20 L1440,14 L1440,100 L0,100 Z" fill="#F5F0E8"/></svg>
+  </div>
+</section>
+
+<!-- ============================================================ 01b INFORMAÇÕES RÁPIDAS ============================================================ -->
+<section class="quickinfo" aria-label="Informações rápidas do curso">
+  <div class="wrap">
+    <div class="quickinfo-grid stagger">
+      <div class="quickinfo-item reveal" style="--i:0">
+        <span class="quickinfo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>Carga Horária</h3>
+        <p>380h / 18 meses</p>
+      </div>
+      <div class="quickinfo-item reveal" style="--i:1">
+        <span class="quickinfo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>Modalidade</h3>
+        <p>Ao vivo / Online</p>
+      </div>
+      <div class="quickinfo-item destaque reveal" style="--i:2">
+        <span class="quickinfo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Reconhecimento</h3>
+        <p>Curso registrado no e-MEC</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 02 CONCEITO + VÍDEO ============================================================ -->
+<section class="section concept" id="conceito">
+  <div class="concept-bg-words" aria-hidden="true">
+    <span>ESCUTA</span>
+    <span>REGISTRO</span>
+    <span>REFLEXÃO</span>
+  </div>
+  <div class="wrap concept-grid">
+    <div class="concept-copy reveal">
+      <span class="eyebrow salvia">O conceito</span>
+      <h2 class="concept-quote">O registro é o mais poderoso instrumento na construção da consciência pedagógica do educador.</h2>
+      <p>O trabalho pedagógico se constrói a partir da escuta das vozes infantis, do diálogo com as famílias, da reflexão, da criatividade e da investigação. Nesse processo, vivências e narrativas ganham forma em documentações que acompanham o desenvolvimento das crianças e também do educador.</p>
+      <p>A Pós-graduação em Registro e Documentação Pedagógica foi concebida para qualificar essa produção, tornando-a um instrumento intencional de análise, aprimoramento e pesquisa.</p>
+    </div>
+    <div class="concept-video reveal-scale" style="transition-delay:.1s">
+      <div class="concept-shadow" aria-hidden="true"></div>
+      <div class="video-frame vertical">
+        <iframe src="https://www.youtube-nocookie.com/embed/U2Svj8lfNG8" title="Conheça a Pós-graduação em Registro e Documentação Pedagógica" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+      <span class="dot-deco concept-dot drift" aria-hidden="true"></span>
+      <span class="dot-deco concept-dot2 drift d2" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 IMPACTO NA PRÁTICA ============================================================ -->
+<section class="section transform" id="transformacao">
+  <div class="wrap">
+    <div class="transform-head section-head reveal">
+      <span class="eyebrow">Na prática</span>
+      <h2>Como essa pós impacta a sua prática?</h2>
+    </div>
+
+    <div class="transform-list stagger">
+      <svg class="transform-path" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,30 C80,-5 170,65 250,30 C330,-5 420,65 500,30 C580,-5 670,65 750,30 C830,-5 920,65 1000,30"/>
+      </svg>
+      <div class="transform-row reveal" style="--i:0">
+        <div class="transform-num">01</div>
+        <div class="transform-body">
+          <h3>Integração à rotina</h3>
+          <p>Compreenda a organicidade que deve existir entre o registro e a prática para que eles se conectem em reflexões e transformações reais no cotidiano.</p>
+        </div>
+      </div>
+      <div class="transform-row reveal" style="--i:1">
+        <div class="transform-num">02</div>
+        <div class="transform-body">
+          <h3>Intencionalidade</h3>
+          <p>Entenda como equilibrar objetivo e realidade para filtrar o que acontece e elaborar registros que foquem em reflexões planejadas.</p>
+        </div>
+      </div>
+      <div class="transform-row reveal" style="--i:2">
+        <div class="transform-num">03</div>
+        <div class="transform-body">
+          <h3>Observação</h3>
+          <p>Favoreça um olhar que busca experiências de aprendizagem de forma clínica, com base no que você busca alcançar com seus registros.</p>
+        </div>
+      </div>
+      <div class="transform-row reveal" style="--i:3">
+        <div class="transform-num">04</div>
+        <div class="transform-body">
+          <h3>Escrita</h3>
+          <p>Organize intenções, observações e reflexões para narrar os acontecimentos do seu cotidiano com clareza e riqueza de recursos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="transform-video reveal">
+      <div class="video-frame vertical">
+        <iframe src="https://www.youtube-nocookie.com/embed/cJUF3oCltIw" title="Descubra como esses pontos constroem sua experiência nessa especialização" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div>
+        <span class="eyebrow mel">Assista</span>
+        <h3>Descubra como esses pontos constroem sua experiência nessa especialização.</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 METODOLOGIA ============================================================ -->
+<section class="section method" id="metodologia">
+  <div class="brush-divider top" style="color:#EEE4D8" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,80 C40,60 80,92 130,72 C180,52 210,88 260,66 C310,46 340,78 390,56 C440,34 470,82 520,60 C570,40 600,72 650,50 C700,30 730,66 780,44 C830,24 860,62 910,40 C960,20 990,56 1040,34 C1090,16 1120,52 1170,30 C1220,10 1250,46 1300,24 C1335,10 1365,40 1400,20 L1440,14 L1440,100 L0,100 Z" fill="currentColor"/></svg>
+  </div>
+  <div class="method-deco" aria-hidden="true"><span class="ring"></span><span class="ring small"></span></div>
+  <div class="wrap">
+    <div class="method-head section-head reveal">
+      <span class="eyebrow salvia">Como você vai aprender</span>
+      <span class="pendente-tag">Pendente</span>
+      <h2 class="pendente">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</h2>
+      <p>Estude de casa, unindo a flexibilidade do EAD e a potencialidade das interações com seus professores.</p>
+    </div>
+
+    <div class="method-layout">
+      <div class="method-col">
+        <div class="method-item reveal">
+          <div class="method-dot"></div>
+          <div><h3>Coordenação e docência especializada</h3><p>Equipe formada por profissionais com vasta formação e experiência em registro, diário de bordo, gestão escolar e coordenação pedagógica.</p></div>
+        </div>
+        <div class="method-item reveal" style="transition-delay:.08s">
+          <div class="method-dot"></div>
+          <div><h3>Metodologia participativa e prática</h3><p>Aulas que conectam teoria e prática para orientar o planejamento das atividades educativas com foco em decisões pedagógicas direcionadas.</p></div>
+        </div>
+        <div class="method-item reveal" style="transition-delay:.16s">
+          <div class="method-dot"></div>
+          <div><h3>Conteúdo reflexivo</h3><p>Uma formação que orienta análises aprofundadas de registros, práticas e acontecimentos para promover um desenvolvimento contínuo da prática pedagógica.</p></div>
+        </div>
+      </div>
+      <div class="method-side reveal-scale" style="transition-delay:.1s">
+        <div class="video-frame vertical">
+          <iframe src="https://www.youtube-nocookie.com/embed/l3EFtp4Xz1Q" title="Quais são os benefícios dessa pós para o seu currículo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <p class="video-caption">Quais são os benefícios dessa pós para o seu currículo</p>
+      </div>
+    </div>
+
+    <div class="method-stats reveal">
+      <div class="method-stat">
+        <h3>Aulas online</h3>
+        <p>Encontros ministrados de forma síncrona pela plataforma Webex.</p>
+      </div>
+      <div class="method-stat">
+        <span class="num">8h às 14h</span>
+        <p>Os encontros ocorrem em sábados alternados, entre as 8h e às 14h, duas vezes por mês.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 ESTRUTURA / MÓDULOS ============================================================ -->
+<section class="section curriculum" id="curriculo">
+  <div class="wrap">
+    <div class="curriculum-head reveal">
+      <div class="section-head">
+        <span class="eyebrow">Estrutura do curso</span>
+        <h2>Descubra a estrutura desta pós-graduação</h2>
+        <p class="pendente" style="margin-top:14px"><span class="pendente-tag">Pendente</span><br>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+      </div>
+      <div class="curriculum-count"><div><b>8</b><span>Módulos</span></div><div><b>380h</b><span>Carga horária</span></div></div>
+    </div>
+
+    <div class="modules-static stagger">
+      <article class="module reveal" style="--i:0">
+        <span class="module-num">01</span>
+        <div><span class="module-label">Módulo I</span><h3>Conceitos Básicos em Registro e Documentação Pedagógica</h3>
+        <p>Explore os fundamentos para criar registros pedagógicos que capturem a realidade da sala de aula. Compreenda as melhores estratégias para documentar o desenvolvimento dos pequenos e aplique esses conceitos no seu cotidiano educacional.</p></div>
+      </article>
+      <article class="module reveal" style="--i:1">
+        <span class="module-num">02</span>
+        <div><span class="module-label">Módulo II</span><h3>Contornos Legais do Registro do Trabalho Pedagógico</h3>
+        <p>Saiba quais são as regulamentações e requisitos legais relacionados ao registro do trabalho pedagógico. Este módulo garante que seus registros atendem às exigências legislativas da área da educação.</p></div>
+      </article>
+      <article class="module reveal" style="--i:2">
+        <span class="module-num">03</span>
+        <div><span class="module-label">Módulo III</span><h3>Design para a Estética e Documentação</h3>
+        <p>Entenda os princípios do design para criar documentos pedagógicos informativos e visualmente atraentes. Descubra técnicas para melhorar a apresentação dos seus registros, tornando-os mais lúcidos na apresentação para pais, colegas e outros profissionais da educação.</p></div>
+      </article>
+      <article class="module reveal pendente" style="--i:3">
+        <span class="module-num">04</span>
+        <div><span class="module-label">Módulo IV</span><span class="pendente-tag">Pendente</span><h3>Lorem ipsum dolor sit amet</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div>
+      </article>
+      <article class="module reveal" style="--i:0">
+        <span class="module-num">05</span>
+        <div><span class="module-label">Módulo V</span><h3>Diário de bordo</h3>
+        <p>Aprenda a criar e a utilizar o diário de bordo para refletir sobre sua prática, registrar observações significativas e planejar melhorias na sua atuação docente.</p></div>
+      </article>
+      <article class="module reveal" style="--i:1">
+        <span class="module-num">06</span>
+        <div><span class="module-label">Módulo VI</span><h3>Mini-Histórias</h3>
+        <p>Desenvolva mini-histórias que registram e destacam as experiências e conquistas dos pequenos. Descubra como essas narrativas curtas podem ser usadas para refletir sobre o aprendizado e proporcionar uma visão rica e detalhada do desenvolvimento infantil.</p></div>
+      </article>
+      <article class="module reveal" style="--i:2">
+        <span class="module-num">07</span>
+        <div><span class="module-label">Módulo VII</span><h3>Portfólio</h3>
+        <p>Construa portfólios pedagógicos que evidenciam as habilidades e conhecimentos dos alunos, oferecendo uma visão holística do desenvolvimento deles.</p></div>
+      </article>
+      <article class="module reveal" style="--i:3">
+        <span class="module-num">08</span>
+        <div><span class="module-label">Módulo VIII</span><h3>Relatórios de Aprendizagem</h3>
+        <p>Saiba como estruturar relatórios que, além de documentar o crescimento das crianças, proporcionam reflexões que refinam sua prática pedagógica.</p></div>
+      </article>
+    </div>
+
+    <div class="curriculum-cta reveal">
+      <a class="btn btn-primary" href="#investimento">
+        Garantir minha vaga
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05b AVALIAÇÃO E CRONOGRAMA ============================================================ -->
+<section class="section cert" id="certificacao">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow salvia">Certificação</span>
+      <h2>Processo de Avaliação para a Certificação do Curso</h2>
+    </div>
+    <div class="cert-grid stagger">
+      <div class="cert-card reveal" style="--i:0">
+        <h3>Para a conclusão do curso, é necessário:</h3>
+        <ul>
+          <li>Frequência mínima de 75%;</li>
+          <li>Nota igual ou superior a 7,0 em todos os módulos e nas duas avaliações realizadas ao longo do curso.</li>
+        </ul>
+      </div>
+      <div class="cert-card reveal" style="--i:1">
+        <h3>Cronograma das aulas</h3>
+        <p>As aulas ocorrerão dois sábados por mês, das 8h às 14h, na modalidade ao vivo/online (síncronas). Em caso de feriados no final de semana, poderá haver três encontros no mês, sendo o ajuste realizado no mês anterior ou posterior.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 PARA QUEM É ============================================================ -->
+<section class="section audience" id="para-quem-e">
+  <div class="brush-divider top" style="color:#F3DAD4" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,80 C40,60 80,92 130,72 C180,52 210,88 260,66 C310,46 340,78 390,56 C440,34 470,82 520,60 C570,40 600,72 650,50 C700,30 730,66 780,44 C830,24 860,62 910,40 C960,20 990,56 1040,34 C1090,16 1120,52 1170,30 C1220,10 1250,46 1300,24 C1335,10 1365,40 1400,20 L1440,14 L1440,100 L0,100 Z" fill="currentColor"/></svg>
+  </div>
+  <div class="audience-clip" aria-hidden="true"><span class="ring"></span></div>
+  <div class="wrap audience-grid">
+    <div class="audience-copy reveal">
+      <span class="eyebrow">Essa formação é para você?</span>
+      <h2>Para quem é a Pós em Registro e Documentação Pedagógica?</h2>
+      <p class="audience-lead">Ela se destina a profissionais graduados que trabalham ou desejam atuar com:</p>
+    </div>
+    <div class="audience-visual reveal-scale" style="transition-delay:.1s">
+      <div class="audience-blob">
+        <img class="audience-photo" src="img/registro-criancas.jpg" alt="Professora observa crianças brincando e anota em seu caderno de registros" loading="lazy">
+      </div>
+      <div class="chip-cloud">
+        <span class="chip acc" style="top:6%;left:0%;">Pedagogia</span>
+        <span class="chip" style="top:24%;right:0%;">Gestão escolar</span>
+        <span class="chip acc2" style="top:44%;left:0%;">Coordenação pedagógica</span>
+        <span class="chip acc3" style="top:64%;right:0%;">Educação Infantil e anos iniciais</span>
+        <span class="chip" style="top:84%;left:6%;">E profissionais interessados em Educação Infantil</span>
+      </div>
+    </div>
+  </div>
+  <div class="brush-divider bottom" style="color:#F3DAD4" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,80 C40,60 80,92 130,72 C180,52 210,88 260,66 C310,46 340,78 390,56 C440,34 470,82 520,60 C570,40 600,72 650,50 C700,30 730,66 780,44 C830,24 860,62 910,40 C960,20 990,56 1040,34 C1090,16 1120,52 1170,30 C1220,10 1250,46 1300,24 C1335,10 1365,40 1400,20 L1440,14 L1440,100 L0,100 Z" fill="currentColor"/></svg>
+  </div>
+</section>
+
+<!-- ============================================================ 07 CORPO DOCENTE ============================================================ -->
+<section class="section faculty" id="docentes">
+  <div class="wrap">
+    <div class="faculty-head section-head reveal">
+      <span class="eyebrow salvia">Corpo docente</span>
+      <h2>Conheça o corpo docente dessa especialização</h2>
+    </div>
+
+    <h3 class="faculty-sub reveal" style="margin-top:0">Coordenação</h3>
+    <div class="faculty-coord stagger">
+      <div class="faculty-card lead reveal" style="--i:0">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--rosa),var(--rosa-deep))">AB</div></div>
+        <div class="faculty-info">
+          <span class="faculty-role">Coordenação</span>
+          <h3>Profª. Drª. Ana Lúcia Borges</h3>
+        </div>
+      </div>
+      <div class="faculty-card lead reveal" style="--i:1">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--mel),var(--mel-deep))">MB</div></div>
+        <div class="faculty-info">
+          <span class="faculty-role">Coordenação</span>
+          <h3>Profª. Drª. Maria Carmen Barbosa</h3>
+        </div>
+      </div>
+      <div class="faculty-card lead coord-bio reveal" style="--i:2">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--salvia),var(--salvia-deep))">CA</div></div>
+        <div class="faculty-info">
+          <span class="faculty-role">Coordenação</span>
+          <h3>Prof. Dr. Cristiano Alcântara</h3>
+          <p class="faculty-bio">Pós-Doutor em Psicologia da Educação, Doutor em Língua Portuguesa, Mestre em Ciência da Informação e Documentação, Bacharel em Letras - Português e Literaturas de Língua Portuguesa e Pedagogo em Gestão Escolar. Especialista em PROEJA, Letramento e Alfabetização e Supervisão Escolar.</p>
+          <p class="faculty-bio">Atualmente é Coordenador Pedagógico na Cidade de São Paulo e Coordenador dos cursos de graduação em Pedagogia e pós-graduação em Educação Infantil e Registro e Documentação Pedagógica da Faculdade Phorte. Suas principais áreas de atuação são: formação de professores, assessoramento pedagógico e gestão escolar.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="faculty-sub reveal">Professores</h3>
+    <div class="faculty-grid stagger">
+      <div class="faculty-card reveal pendente" style="--i:1">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--salvia),var(--salvia-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:2">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--mel),var(--mel-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:3">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--salvia),var(--musgo))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:4">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--rosa),var(--rosa-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:0">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--salvia),var(--salvia-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:1">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--mel),var(--mel-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:2">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--salvia),var(--musgo))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:3">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--rosa),var(--rosa-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:4">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--salvia),var(--salvia-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:0">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--mel),var(--mel-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:1">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--salvia),var(--musgo))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:2">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--rosa),var(--rosa-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:3">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--salvia),var(--salvia-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+      <div class="faculty-card reveal pendente" style="--i:4">
+        <div class="faculty-photo-frame"><div class="faculty-mono" style="background:linear-gradient(150deg,var(--mel),var(--mel-deep))">?</div></div>
+        <div class="faculty-info">
+          <span class="pendente-tag">Pendente</span>
+          <h3>Lorem Ipsum Dolor</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 DEPOIMENTOS ============================================================ -->
+<section class="section testimonials" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Depoimentos</span>
+      <span class="pendente-tag">Pendente</span>
+      <h2 class="pendente">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</h2>
+    </div>
+    <div class="testimonial-grid stagger">
+      <div class="video-frame horizontal video-placeholder reveal pendente" style="--i:0"><span class="pendente-tag">Pendente</span><span>Vídeo de depoimento 1 · aguardando vídeo de alunos desta pós</span></div>
+      <div class="video-frame horizontal video-placeholder reveal pendente" style="--i:1"><span class="pendente-tag">Pendente</span><span>Vídeo de depoimento 2 · aguardando vídeo de alunos desta pós</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 09 INVESTIMENTO ============================================================ -->
+<section class="section invest" id="investimento">
+  <div class="invest-clip" aria-hidden="true"><span class="blob-a blob morph"></span></div>
+  <div class="wrap invest-grid">
+    <div class="invest-copy reveal">
+      <span class="pendente-tag">Pendente</span>
+      <h2 class="invest-quote pendente">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor</h2>
+      <p class="pendente" style="margin-top:20px">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="btn btn-primary" href="#investimento">
+        Garantir minha vaga
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="invest-panel reveal-scale" style="transition-delay:.1s">
+      <span class="pendente-tag">Pendente · nome e valores</span>
+      <div class="invest-course">Lorem ipsum dolor sit amet</div>
+      <span class="invest-label">Entenda o investimento:</span>
+      <div class="invest-price-main"><span class="num">00x</span><span class="unit">de R$ 000,00</span></div>
+      <div class="invest-meta">
+        <div class="invest-fee">Taxa de inscrição: R$ 100,00</div>
+        <div class="invest-turma"><span class="dot"></span>Início imediato</div>
+      </div>
+      <a class="btn btn-light" href="#investimento">
+        Garantir minha vaga
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ STICKY CTA ============================================================ -->
+<div class="sticky-cta" data-sticky>
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-info">
+      <b>Registro e Documentação Pedagógica</b>
+      <span class="dot"></span>
+      <span>Inscrições até 28 de outubro</span>
+    </div>
+    <a class="btn btn-primary" href="#investimento">Garantir minha vaga</a>
+  </div>
+</div>
+<div class="sticky-cta-mobile" data-sticky>
+  <a href="#investimento">
+    Garantir minha vaga
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  var revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.15, rootMargin:'0px 0px -60px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+  setTimeout(function(){ revealEls.forEach(function(el){ el.classList.add('in'); }); }, 2500);
+
+  var hero = document.getElementById('hero');
+  var stickyEls = document.querySelectorAll('[data-sticky]');
+  if(hero && 'IntersectionObserver' in window){
+    var heroIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        stickyEls.forEach(function(s){ s.classList.toggle('show', !e.isIntersecting); });
+      });
+    },{threshold:0});
+    heroIO.observe(hero);
+  }
+})();
+</script>
+</body>
 </html>
