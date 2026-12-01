@@ -65,6 +65,6 @@ Conferida com medição automática em 360, 390 e 768px: sem rolagem horizontal 
 
 - Fotos dos docentes trocadas pelas da pasta DOCENTES do Drive (as "da direita" nos comparativos do card): Tânia Fukelmann Landau, Suzana Macedo Soares, Patrícia Bignardi Torres, Paula Nabinger, Mariana Queiroz Americano e Luanna Nascimento. Valéria e Maria Helena já estavam com as fotos certas.
 - Correção: a foto usada antes para Luanna (`assets/luanna.webp`) é na verdade da Paula Nabinger.
-- Hero: o bebê de banco de imagens foi trocado pela foto original da criança com as caixas de madeira (Drive, "6.HEIC", 5712x4284), só recortada e comprimida, sem edição por IA (`../assets/pikler-crianca-caixa.webp`). A versão "ChatGPT Image" do mesmo Drive não foi usada.
+- Hero: o bebê de banco de imagens foi trocado pela foto original da criança com as caixas de madeira (Drive, "6.HEIC", 5712x4284), recortada e comprimida (`../assets/pikler-crianca-caixa.webp`). O cubo de madeira à direita foi removido no Magnific (retoque com máscara só sobre o móvel; criança, caixa e mão intactas). A versão "ChatGPT Image" do mesmo Drive não foi usada.
 - "Para quem é": mesmo formato da Pós em Registro (foto com áreas em etiquetas), com a foto do módulo IV do site.
 - "Por dentro do curso": título acima, vídeo e foto lado a lado com a mesma altura. Centralizado a pedido do Marcelo (a Brenda sugeriu alinhado à esquerda).
