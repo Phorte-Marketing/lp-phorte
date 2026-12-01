@@ -935,3 +935,14 @@ details:not([open]) .bio-toggle .t-close{display:none;}
 .annex-photo{margin:22px 0 0;border-radius:22px;overflow:hidden;aspect-ratio:804/553;box-shadow:var(--shadow-soft);}
 .annex-photo img{width:100%;height:100%;object-fit:cover;display:block;}
 @media (max-width:640px){.annex-photo{margin-top:16px;border-radius:18px;}}
+
+/* Ajustes 01/12: "Por dentro do curso" centralizado, vídeo e foto alinhados; "Para quem é" igual à Pós em Registro */
+.method-annex{display:block;}
+.annex-head{text-align:center;max-width:720px;margin:0 auto clamp(22px,3vw,34px);}
+.annex-head .eyebrow{justify-content:center;}
+.annex-head h3{margin-bottom:0;}
+.annex-media{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,32px);align-items:stretch;}
+.annex-media .yt,.annex-media .annex-photo{aspect-ratio:16/10;margin:0;width:100%;height:auto;}
+.audience-copy .audience-lead{font-weight:600;color:var(--ink);margin-top:8px;}
+.audience-photo{object-position:50% 50% !important;}
+@media (max-width:760px){.annex-media{grid-template-columns:1fr;}}
