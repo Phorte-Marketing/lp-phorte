@@ -946,3 +946,4 @@ details:not([open]) .bio-toggle .t-close{display:none;}
 .audience-copy .audience-lead{font-weight:600;color:var(--ink);margin-top:8px;}
 .audience-photo{object-position:50% 50% !important;}
 @media (max-width:760px){.annex-media{grid-template-columns:1fr;}}
+.hero-frame img{object-position:68% 50% !important;}

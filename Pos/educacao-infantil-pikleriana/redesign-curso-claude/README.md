@@ -60,3 +60,11 @@ Conferida com medição automática em 360, 390 e 768px: sem rolagem horizontal 
 - Datas: hero, selo, investimento e CTA fixo passam a usar "Inscrições abertas para a turma 2027/01" e "Início das aulas em 13/03/2027". Saíram "Turma confirmada", "últimas 10 vagas" e "início imediato".
 - Fotos mais recentes (recorte 4:5, WebP): Cristiano Alcântara (mesma foto da Pós em Registro, do Drive DOCENTES), Maria Helena Pelizon, Luanna Nascimento e Valéria Pasetchny (fotos usadas nas LPs de 2026).
 - O hero continua com a foto do bebê que já está no site desde 2022 (foto de banco, não gerada por IA). As imagens geradas por IA já tinham sido trocadas pelas fotos enviadas pelas coordenadoras.
+
+## Comentários da Brenda no card (01/12/2026, tarde)
+
+- Fotos dos docentes trocadas pelas da pasta DOCENTES do Drive (as "da direita" nos comparativos do card): Tânia Fukelmann Landau, Suzana Macedo Soares, Patrícia Bignardi Torres, Paula Nabinger, Mariana Queiroz Americano e Luanna Nascimento. Valéria e Maria Helena já estavam com as fotos certas.
+- Correção: a foto usada antes para Luanna (`assets/luanna.webp`) é na verdade da Paula Nabinger.
+- Hero: o bebê de banco de imagens foi trocado pela foto da criança na caixa de madeira que já está na página do curso no site (`../assets/pikler-crianca-caixa.webp`).
+- "Para quem é": mesmo formato da Pós em Registro (foto com áreas em etiquetas), com a foto do módulo IV do site.
+- "Por dentro do curso": título acima, vídeo e foto lado a lado com a mesma altura. Centralizado a pedido do Marcelo (a Brenda sugeriu alinhado à esquerda).
