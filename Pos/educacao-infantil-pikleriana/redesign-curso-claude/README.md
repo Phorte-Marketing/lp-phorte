@@ -30,6 +30,12 @@ Não publicar, enviar ou integrar esta prévia à produção.
 - CTA "Garantir minha vaga" aponta para o pré-cadastro atual do curso (4740).
 - Pendente: complemento da biografia de Bete Godoy (a frase termina em "É coordenadora e professora da", sinalizada na página).
 
+## Fotos dos docentes (01/12/2026)
+
+- Bete Godoy e Cíntia Manieri Marciano usam as fotos enviadas pela equipe no Drive (`../assets/docente-*.webp`, recortadas em 4:5 no mesmo enquadramento das demais).
+- A copy atualizada no Google Docs é igual à versão já aplicada; a biografia de Bete Godoy continua terminando em "É coordenadora e professora da".
+- A pasta também tem uma foto de "Jonathan Muller", que não está na lista de docentes da copy: não foi incluída.
+
 ## Revisão de responsividade (30/11/2026)
 
 Conferida com medição automática em 360, 390 e 768px: sem rolagem horizontal e com textos de no mínimo 12px.
