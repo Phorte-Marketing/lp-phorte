@@ -26,7 +26,7 @@ Não publicar, enviar ou integrar esta prévia à produção.
 - Página reconstruída sobre o sistema visual da referência de Psicomotricidade (`referencia.html`): hero, informações rápidas, conceito, apresentação em vídeo, na prática, metodologia, programa (acordeão), avaliação, público, docentes, depoimentos e investimento, com CTA fixo.
 - 100% da copy `REESTRUTURAÇÃO DE LP I EDUCAÇÃO INFANTIL NUMA PERSPECTIVA PIKLERIANA I COPY COMPLETA.md` está na página (conferência automática frase a frase). Correções: "Pikker" → "Pikler", "Módulo l" → "Módulo I", "Garantir minha vagaq" → "Garantir minha vaga".
 - Os 8 vídeos da copy são públicos e carregam sob clique (youtube-nocookie). O link do YouTube Studio foi convertido para o vídeo público `P8EVGJF1xAE`.
-- Fotos dos docentes vêm do site institucional (mapeadas pelos nomes da página atual). Denise Beraldo Valente não tem foto lá: aparece com iniciais.
+- Fotos dos docentes vêm do site institucional (mapeadas pelos nomes da página atual). Denise Beraldo Valente usa a foto enviada pela equipe (`../assets/docente-denise-beraldo-valente.webp`).
 - CTA "Garantir minha vaga" aponta para o pré-cadastro atual do curso (4740).
 - Pendente: complemento da biografia de Bete Godoy (a frase termina em "É coordenadora e professora da", sinalizada na página).
 
@@ -49,3 +49,4 @@ Conferida com medição automática em 360, 390 e 768px: sem rolagem horizontal 
 
 - Conceito: a foto histórica de Emmi Pikler com um bebê (`../assets/pikler-emmi-bebe.webp`, de "Módulo III.png") substitui a ilustração genérica de crianças.
 - Metodologia: a foto do encontro presencial (`../assets/pikler-encontro-presencial.webp`, de "Módulo I (2).png") acompanha o bloco "Como funciona a Pós".
+- Docentes: Denise Beraldo Valente ganhou a foto enviada pela equipe (antes aparecia com as iniciais "DV").
