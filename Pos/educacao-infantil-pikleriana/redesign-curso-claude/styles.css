@@ -947,3 +947,10 @@ details:not([open]) .bio-toggle .t-close{display:none;}
 .audience-photo{object-position:50% 50% !important;}
 @media (max-width:760px){.annex-media{grid-template-columns:1fr;}}
 .hero-frame img{object-position:50% 45% !important;}
+/* 01/12: 5 depoimentos curtos em linha; cartão de CTA abaixo, na largura toda */
+@media (min-width:901px){
+  .voices-shorts{grid-template-columns:repeat(5,1fr);}
+  .voices-shorts .yt{max-height:none;}
+  .voices-shorts .voices-card{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:28px;}
+  .voices-shorts .voices-card .big{max-width:34ch;}
+}
