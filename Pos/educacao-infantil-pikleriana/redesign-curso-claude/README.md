@@ -54,3 +54,9 @@ Conferida com medição automática em 360, 390 e 768px: sem rolagem horizontal 
 ## Imagens em WebP (01/12/2026)
 
 - Todas as imagens da página são WebP locais com até 200 KB: fotos do site em `../assets/site/`, capas dos vídeos do YouTube em `../assets/yt/` e as demais em `../assets/`. A página não carrega mais imagens de posphorte.com.br nem de i.ytimg.com.
+
+## Ajustes do card (01/12/2026, comentários da Brenda)
+
+- Datas: hero, selo, investimento e CTA fixo passam a usar "Inscrições abertas para a turma 2027/01" e "Início das aulas em 13/03/2027". Saíram "Turma confirmada", "últimas 10 vagas" e "início imediato".
+- Fotos mais recentes (recorte 4:5, WebP): Cristiano Alcântara (mesma foto da Pós em Registro, do Drive DOCENTES), Maria Helena Pelizon, Luanna Nascimento e Valéria Pasetchny (fotos usadas nas LPs de 2026).
+- O hero continua com a foto do bebê que já está no site desde 2022 (foto de banco, não gerada por IA). As imagens geradas por IA já tinham sido trocadas pelas fotos enviadas pelas coordenadoras.
