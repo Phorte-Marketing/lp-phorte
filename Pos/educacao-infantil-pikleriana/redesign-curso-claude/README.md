@@ -44,3 +44,8 @@ Conferida com medição automática em 360, 390 e 768px: sem rolagem horizontal 
 - Depoimentos viram carrossel horizontal com snap até 900px, com a dica "Deslize para ver mais".
 - O CTA fixo respeita a área segura do iPhone, some na seção de investimento (evita CTA duplicado) e não cobre o fim da página.
 - Hover desativado em telas de toque. Em telas de até 400px, os cartões de avaliação mostram o ícone acima do texto.
+
+## Imagens do Drive da equipe (01/12/2026)
+
+- Conceito: a foto histórica de Emmi Pikler com um bebê (`../assets/pikler-emmi-bebe.webp`, de "Módulo III.png") substitui a ilustração genérica de crianças.
+- Metodologia: a foto do encontro presencial (`../assets/pikler-encontro-presencial.webp`, de "Módulo I (2).png") acompanha o bloco "Como funciona a Pós".

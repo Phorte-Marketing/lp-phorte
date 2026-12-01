@@ -929,3 +929,9 @@ details:not([open]) .bio-toggle .t-close{display:none;}
 .faculty-card.lead .faculty-photo.local{position:absolute;inset:0;height:100%!important;object-position:center 30%!important;}
 .faculty-grid .faculty-photo.local{object-position:center 20%!important;}
 @media (hover:none){.faculty-card:hover .faculty-photo.local{transform:none;}}
+
+/* fotos do Drive da equipe (01/12) */
+.crop-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;}
+.annex-photo{margin:22px 0 0;border-radius:22px;overflow:hidden;aspect-ratio:804/553;box-shadow:var(--shadow-soft);}
+.annex-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+@media (max-width:640px){.annex-photo{margin-top:16px;border-radius:18px;}}
