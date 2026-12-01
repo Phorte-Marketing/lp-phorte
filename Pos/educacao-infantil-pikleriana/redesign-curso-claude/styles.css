@@ -924,3 +924,8 @@ details:not([open]) .bio-toggle .t-close{display:none;}
   .eval-step{grid-template-columns:1fr;gap:12px;}
   .eval-step .ico{width:40px;height:40px;}
 }
+
+/* fotos enviadas pela equipe (sem moldura a recortar) */
+.faculty-card.lead .faculty-photo.local{position:absolute;inset:0;height:100%!important;object-position:center 30%!important;}
+.faculty-grid .faculty-photo.local{object-position:center 20%!important;}
+@media (hover:none){.faculty-card:hover .faculty-photo.local{transform:none;}}
