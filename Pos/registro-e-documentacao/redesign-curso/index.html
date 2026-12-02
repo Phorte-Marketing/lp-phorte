@@ -780,6 +780,12 @@ a.btn-light:hover{background:var(--paper);color:var(--rosa-ink);transform:transl
   .invest-quote{font-size:1.22rem;line-height:1.32;}
   .invest-course{font-size:1rem;color:var(--off-white);}
 }
+/* 02/12: 3 depoimentos (Expedita de Lima) */
+.testimonial-grid{grid-template-columns:repeat(3,1fr);max-width:980px;}
+@media (max-width:640px){
+  .testimonial-grid{grid-template-columns:1fr 1fr;}
+  .testimonial-grid .video-frame.vertical:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);}
+}
 </style>
 </head>
 <body>
@@ -1188,6 +1194,9 @@ a.btn-light:hover{background:var(--paper);color:var(--rosa-ink);transform:transl
       </div>
       <div class="video-frame vertical reveal" style="--i:1">
         <iframe src="https://www.youtube-nocookie.com/embed/Sg039cJ1M78" title="Depoimento de aluno da Pós em Registro e Documentação Pedagógica" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div class="video-frame vertical reveal" style="--i:2">
+        <iframe src="https://www.youtube-nocookie.com/embed/60068eiepGs" title="Depoimento de Expedita de Lima: as aulas são dinâmicas e os professores compartilham seus saberes" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
       </div>
     </div>
   </div>
