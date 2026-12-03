@@ -16,9 +16,19 @@ Antes de adicionar ou enviar qualquer arquivo para este repositório, faça uma 
 Na raiz do repositório, execute:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1
+# antes de commitar: só o que mudou em relação ao HEAD (incluindo arquivos novos)
+powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -ApenasAlteracoes
+
+# auditoria do repositório inteiro (pode gravar o relatório em Markdown)
+powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -Saida relatorio.md
 ```
 
-O script retorna erro quando encontra arquivos sensíveis ou padrões suspeitos. A revisão manual continua obrigatória: ferramentas automáticas podem gerar falsos positivos e não identificam todos os tipos de segredo.
+O script examina os arquivos que o Git conhece (rastreados e novos não ignorados) e **nunca imprime o valor encontrado**: mostra só arquivo, linha, regra e uma máscara. Códigos de saída: `0` sem bloqueios, `1` há bloqueios, `2` erro de uso.
 
-Não faça `git add` ou `git push` enquanto a verificação apresentar ocorrências não justificadas.
+**BLOQUEIA** (corrija antes de `git add` ou `git push`): chave AWS, token do GitHub, Slack ou de modelo de IA, chave privada, webhook, JWT, credencial atribuída em texto (`api_key`, `secret`, `password`, `authorization` com valor), token na URL, chave de integração do RD Station, CPF com dígito verificador válido, nome de arquivo sensível (`.env`, `.pem`, `wp-config`, `.sql`, `.har`…) e arquivo acima de 50 MB.
+
+**AVISO** (decida e registre, não bloqueia): chave do Google (só pode ficar se for de navegador, restrita por referência HTTP e a APIs específicas), embed de formulário RD Station de produção (o script `RDStationForms` com os identificadores reais; em protótipo use placeholder), e-mail que parece de pessoa, `.env.example` e pastas de material interno (`clickup-attachments*`, exportações do Drive e do Canva).
+
+Valores placeholder (`SEU_TOKEN_AQUI`, `exemplo`, `<...>`) não são acusados. A revisão manual continua obrigatória: nenhuma ferramenta automática identifica todos os tipos de segredo.
+
+Não faça `git add` ou `git push` enquanto a verificação apresentar bloqueios não justificados.

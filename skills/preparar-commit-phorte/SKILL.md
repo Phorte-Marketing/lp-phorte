@@ -11,7 +11,7 @@ Nunca crie commit ou faça push apenas porque há alterações pendentes. Exija 
 
 1. Execute `git status --short --branch`, `git diff --stat` e revise o diff.
 2. Confirme que o escopo pertence ao pedido e que não há arquivos incidentais.
-3. Execute `powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1`.
+3. Execute `powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -ApenasAlteracoes`, trate os BLOQUEIOS e decida e registre os AVISOS.
 4. Pare se houver segredo, dado pessoal, `.env`, chave, token ou arquivo sensível sem justificativa.
 5. Execute validações relevantes: `git diff --check`, links do índice e verificação estática disponível.
 6. Faça `git add` somente dos arquivos aprovados.
