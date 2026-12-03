@@ -4,6 +4,7 @@ Protótipo estático para revisão (curso de extensão, Medicina Veterinária, 2
 
 - `v1-veterinaria-verde/`: pasta com `index.html` + `assets/`, otimizada para celular (HTML pré-renderizado, CSS e fontes enxutos, imagens responsivas, carregamento sob demanda). A imagem do topo é gerada por IA e provisória.
 - `v1-veterinaria-verde-preco/`: a mesma página com valor no topo e no fim (cartão do hero, Investimento, chamada final, barra do celular e FAQ) e botão "Quero me inscrever". **O valor (R$ 2.490,00 ou 12x de R$ 207,50) é ilustrativo**, não vem do briefing, e está marcado na tela como "Valor ilustrativo da prévia".
+- `v2-veterinaria-verde-preco-link/`: versão com preço **sem formulário**: todos os botões "Quero me inscrever" abrem um link externo de inscrição em nova aba. **O valor é ilustrativo e o link é provisório** (catálogo de cursos da Phorte); ambos estão marcados na tela. Trocar `LINK_INSCRICAO` e `PRECO` no código-fonte quando forem definidos.
 
 Navbar e rodapé estão fora do escopo. O corpo docente é um carrossel (rolagem por toque no celular, setas e teclado no desktop).
 
