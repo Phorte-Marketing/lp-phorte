@@ -1,0 +1,1011 @@
+{
+ "backup_created": "2026-12-02",
+ "post_id": 2101,
+ "notes": [
+  "O _elementor_data bruto NÃO está acessível: angie/execute-php exige super admin, que está desativado (enabled:false), e não há ability de leitura de post meta.",
+  "elementor_tree_staged / elementor_content_staged refletem a CÓPIA STAGED (rascunho MCP já existente antes deste backup), que contém no topo um e-flexbox vazio \"nova pagina\" (e7f997f) que não está no ar.",
+  "post.content.rendered é o HTML VIVO publicado (status publish, template elementor_header_footer), obtido via REST pública /wp-json/wp/v2/pos-graduacao/2101; inclui acf e yoast_head_json.",
+  "Para restaurar o layout V3 original, use o histórico de revisões do WordPress/Elementor do post 2101 (a versão publicada permanece intacta enquanto as edições MCP estão em staging)."
+ ],
+ "post": {
+  "id": 2101,
+  "date": "2022-07-28T13:28:44",
+  "date_gmt": "2022-07-28T16:28:44",
+  "guid": {
+   "rendered": "https://wordpress.faculdadephorte.com.br/?post_type=pos-graduacao&#038;p=2101"
+  },
+  "modified": "2026-11-11T18:38:20",
+  "modified_gmt": "2026-11-11T21:38:20",
+  "slug": "educacao-infantil-numa-perspectiva-pikleriana",
+  "status": "publish",
+  "type": "pos-graduacao",
+  "link": "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/",
+  "title": {
+   "rendered": "Educação Infantil numa Perspectiva Pikleriana"
+  },
+  "content": {
+   "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"2101\" class=\"elementor elementor-2101\" data-elementor-post-type=\"pos-graduacao\">\n\t\t\t\t<div class=\"elementor-element elementor-element-53750f0 e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"53750f0\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t<div class=\"elementor-element elementor-element-22ab6a4 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"22ab6a4\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t<div class=\"elementor-element elementor-element-624b467 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"624b467\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t<div class=\"elementor-element elementor-element-2c79969 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"2c79969\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Educação Infantil numa \nPerspectiva Pikleriana</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-f3aad05 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"f3aad05\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<span style=\"font-weight: 400;\">Capacite-se para cuidar, respeitando o ritmo natural das crianças, e diferencie a sua prática dos métodos tradicionais.</span>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-fc68a27 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"fc68a27\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-9438487 jltma-glass-effect-no elementor-widget elementor-widget-button\" data-id=\"9438487\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<div class=\"elementor-button-wrapper\">\n\t\t\t\t\t<a class=\"elementor-button elementor-size-sm\" role=\"button\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">Inscrições abertas para a turma 2027/01</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-ed6be0c elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile jltma-glass-effect-no elementor-widget elementor-widget-button\" data-id=\"ed6be0c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<div class=\"elementor-button-wrapper\">\n\t\t\t\t\t<a class=\"elementor-button elementor-size-sm\" role=\"button\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">últimas 10 vagas</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-adf2a8d e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"adf2a8d\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-0eb5ec2 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"0eb5ec2\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Início em 13/03/2027</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-fe0eed0 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"fe0eed0\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-99d0668 elementor-align-justify jltma-glass-effect-no elementor-widget elementor-widget-button\" data-id=\"99d0668\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<div class=\"elementor-button-wrapper\">\n\t\t\t\t\t<a class=\"elementor-button elementor-button-link elementor-size-sm\" href=\"https://inscricao.posphorte.com.br/inscricao/pre-cadastro/educacao-infantil-numa-perspectiva-pikleriana/4740/1\" target=\"_blank\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">Faça sua Inscrição!</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-4542651 e-con-full elementor-hidden-desktop e-flex jltma-glass-effect-no e-con e-child\" data-id=\"4542651\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-42848d5 jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"42848d5\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img fetchpriority=\"high\" decoding=\"async\" width=\"1369\" height=\"788\" src=\"https://posphorte.com.br/wp-content/uploads/2022/07/prof-pikler.webp\" class=\"attachment-full size-full wp-image-51555\" alt=\"\" srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/prof-pikler.webp 1369w, https://posphorte.com.br/wp-content/uploads/2022/07/prof-pikler-300x173.webp 300w, https://posphorte.com.br/wp-content/uploads/2022/07/prof-pikler-1024x589.webp 1024w, https://posphorte.com.br/wp-content/uploads/2022/07/prof-pikler-768x442.webp 768w\" sizes=\"(max-width: 1369px) 100vw, 1369px\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-5034fb5 e-con-full e-flex jltma-glass-effect-no e-con e-parent\" data-id=\"5034fb5\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t<div class=\"elementor-element elementor-element-ee82b8d e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"ee82b8d\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t<div class=\"elementor-element elementor-element-a98a2c2 jltma-glass-effect-no elementor-widget elementor-widget-icon-box\" data-id=\"a98a2c2\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_animation&quot;:&quot;none&quot;}\" data-widget_type=\"icon-box.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"elementor-icon-box-wrapper\">\n\n\t\t\t\n\t\t\t\t\t\t<div class=\"elementor-icon-box-content\">\n\n\t\t\t\t\t\t\t\t\t<h3 class=\"elementor-icon-box-title\">\n\t\t\t\t\t\t<span  >\n\t\t\t\t\t\t\tCarga Horária: 380h/18 meses \t\t\t\t\t\t</span>\n\t\t\t\t\t</h3>\n\t\t\t\t\n\t\t\t\t\n\t\t\t</div>\n\t\t\t\n\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-631f824 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"631f824\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t<div class=\"elementor-element elementor-element-15ddf3b jltma-glass-effect-no elementor-widget elementor-widget-icon-box\" data-id=\"15ddf3b\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_animation&quot;:&quot;none&quot;}\" data-widget_type=\"icon-box.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"elementor-icon-box-wrapper\">\n\n\t\t\t\n\t\t\t\t\t\t<div class=\"elementor-icon-box-content\">\n\n\t\t\t\t\t\t\t\t\t<h3 class=\"elementor-icon-box-title\">\n\t\t\t\t\t\t<span  >\n\t\t\t\t\t\t\tModalidade: Ao vivo / Online \t\t\t\t\t\t</span>\n\t\t\t\t\t</h3>\n\t\t\t\t\n\t\t\t\t\n\t\t\t</div>\n\t\t\t\n\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-93099dc e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"93099dc\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t<div class=\"elementor-element elementor-element-542fbfa jltma-glass-effect-no elementor-widget elementor-widget-icon-box\" data-id=\"542fbfa\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_animation&quot;:&quot;none&quot;}\" data-widget_type=\"icon-box.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"elementor-icon-box-wrapper\">\n\n\t\t\t\n\t\t\t\t\t\t<div class=\"elementor-icon-box-content\">\n\n\t\t\t\t\t\t\t\t\t<h3 class=\"elementor-icon-box-title\">\n\t\t\t\t\t\t<span  >\n\t\t\t\t\t\t\tCurso reconhecido pelo MEC \t\t\t\t\t\t</span>\n\t\t\t\t\t</h3>\n\t\t\t\t\n\t\t\t\t\n\t\t\t</div>\n\t\t\t\n\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-e275ef9 e-con-full e-flex jltma-glass-effect-no e-con e-parent\" data-id=\"e275ef9\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t<div class=\"elementor-element elementor-element-e4a2801 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"e4a2801\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-7e9d62f jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"7e9d62f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"1024\" height=\"1024\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/1-1024x1024.png\" class=\"attachment-large size-large wp-image-44000 lazyload\" alt=\"Professores e especialistas participam de encontros virtuais do curso de Educação Infantil na Perspectiva Pikleriana, promovendo discussões, estudos e trocas de experiências sobre o desenvolvimento e o cuidado na primeira infância.\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/1-1024x1024.png 1024w, https://posphorte.com.br/wp-content/uploads/2022/07/1-300x300.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/1-150x150.png 150w, https://posphorte.com.br/wp-content/uploads/2022/07/1-768x768.png 768w, https://posphorte.com.br/wp-content/uploads/2022/07/1-1536x1536.png 1536w, https://posphorte.com.br/wp-content/uploads/2022/07/1.png 2048w\" data-sizes=\"(max-width: 1024px) 100vw, 1024px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 1024px; --smush-placeholder-aspect-ratio: 1024/1024;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-c54076b e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"c54076b\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-97022aa elementor-widget__width-initial elementor-widget-mobile__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"97022aa\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Ao Vivo/Online \n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-3bec4cd jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"3bec4cd\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><b>36 encontros</b><span style=\"font-weight: 400;\"> ministrados pelos docentes na modalidade Ao vivo/Online pela </span><b>plataforma Webex</b><span style=\"font-weight: 400;\">, permitindo que você os assista de sua casa. Ocorrendo aos sábados, duas vezes ao mês, das 08h às 14h.</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-c9ca64c elementor-widget__width-initial elementor-widget-mobile__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"c9ca64c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Presencial \n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-aa85beb jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"aa85beb\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\"><strong>2 encontros presenciais</strong>, aos sábados, das 08h às 14h, com transmissão ao vivo por meio da plataforma Webex para quem não puder comparecer. </span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-979b46e e-con-full elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile e-flex jltma-glass-effect-no e-con e-parent\" data-id=\"979b46e\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-50d699b jltma-glass-effect-no elementor-widget elementor-widget-menu-anchor\" data-id=\"50d699b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"menu-anchor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"elementor-menu-anchor\" id=\"aula-inaugural\"></div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-237a18b jltma-glass-effect-no elementor-widget elementor-widget-html\" data-id=\"237a18b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"html.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<!--\r\n  Fragmento para colar em um Widget HTML do Elementor.\r\n  A imagem já está configurada com a URL pública da Biblioteca de Mídia do WordPress.\r\n-->\r\n<style>\r\n  @import url(\"https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap\");\r\n\r\n  .phorte-palestrante-block,\r\n  .phorte-palestrante-block * {\r\n    box-sizing: border-box;\r\n  }\r\n\r\n  .phorte-palestrante-block {\r\n    --pp-cream: #faecdc;\r\n    --pp-yellow: #ffa70b;\r\n    --pp-cyan: #08b7c3;\r\n    --pp-magenta: #ef4e9d;\r\n    --pp-pink: #d45b7c;\r\n    --pp-slate: #43566b;\r\n    position: relative;\r\n    isolation: isolate;\r\n    overflow: hidden;\r\n    width: 100%;\r\n    padding: clamp(58px, 8vw, 96px) 24px;\r\n    color: #000000;\r\n    background: var(--pp-ink);\r\n    font-family: \"Poppins\", Arial, Helvetica, sans-serif;\r\n    -webkit-font-smoothing: antialiased;\r\n  }\r\n\r\n  .phorte-palestrante-block::before,\r\n  .phorte-palestrante-block::after {\r\n    content: \"\";\r\n    position: absolute;\r\n    z-index: -1;\r\n    border-radius: 50%;\r\n    pointer-events: none;\r\n  }\r\n\r\n  .phorte-palestrante-block::after {\r\n    width: 240px;\r\n    height: 240px;\r\n    right: -80px;\r\n    bottom: -150px;\r\n    background: var(--pp-magenta);\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-container {\r\n    width: min(100%, 1110px);\r\n    margin: 0 auto;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-intro {\r\n    display: grid;\r\n    grid-template-columns: minmax(0, 0.84fr) minmax(380px, 1.16fr);\r\n    align-items: center;\r\n    gap: clamp(40px, 6vw, 68px);\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-copy {\r\n    max-width: 500px;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-label {\r\n    margin: 0 0 14px;\r\n    color: var(--pp-yellow);\r\n    font-size: 0.69rem;\r\n    font-weight: 800;\r\n    letter-spacing: 0.13em;\r\n    line-height: 1.3;\r\n    text-transform: uppercase;\r\n  }\r\n\r\n  .phorte-palestrante-block h2,\r\n  .phorte-palestrante-block h3,\r\n  .phorte-palestrante-block p {\r\n    font-family: \"Poppins\", Arial, Helvetica, sans-serif;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-copy h2 {\r\n    margin: 0 0 18px;\r\n    color: #000000;\r\n    font-size: clamp(1.75rem, 3.3vw, 2.85rem);\r\n    font-weight: 700;\r\n    letter-spacing: -0.06em;\r\n    line-height: 1.02;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-copy > p:not(.pp-label) {\r\n    margin: 0;\r\n    color: rgba(0, 0, 0, 0.78);\r\n    font-size: 0.95rem;\r\n    line-height: 1.8;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-copy strong {\r\n    color: #000000;\r\n    font-weight: 700;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-mediator {\r\n    display: flex;\r\n    align-items: flex-start;\r\n    gap: 13px;\r\n    margin-top: 28px;\r\n    padding: 16px 18px;\r\n    border-left: 3px solid var(--pp-yellow);\r\n    background: rgba(255, 255, 255, 0.07);\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-mediator-mark {\r\n    flex: 0 0 auto;\r\n    color: var(--pp-yellow);\r\n    font-size: 1.15rem;\r\n    line-height: 1.2;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-mediator p {\r\n    margin: 0;\r\n    color: rgba(0, 0, 0, 0.7);\r\n    font-size: 0.8rem;\r\n    line-height: 1.65;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-speaker-card {\r\n    overflow: hidden;\r\n    display: grid;\r\n    grid-template-columns: minmax(220px, 0.76fr) minmax(0, 1fr);\r\n    border-radius: 18px;\r\n    color: var(--pp-ink);\r\n    background: #ffffff;\r\n    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-photo {\r\n    position: relative;\r\n    min-height: 390px;\r\n    overflow: hidden;\r\n    background: #15151b;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-photo::after {\r\n    content: \"\";\r\n    position: absolute;\r\n    inset: auto 0 0;\r\n    height: 36%;\r\n    background: linear-gradient(transparent, rgba(0, 0, 0, 0.58));\r\n    pointer-events: none;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-photo img {\r\n    display: block;\r\n    width: 100%;\r\n    height: 100%;\r\n    max-width: none;\r\n    object-fit: cover;\r\n    object-position: 63% center;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-badge {\r\n    position: absolute;\r\n    z-index: 1;\r\n    bottom: 16px;\r\n    left: 16px;\r\n    padding: 7px 10px;\r\n    border-radius: 999px;\r\n    color: var(--pp-ink);\r\n    background: var(--pp-yellow);\r\n    font-size: 0.62rem;\r\n    font-weight: 800;\r\n    letter-spacing: 0.06em;\r\n    line-height: 1.3;\r\n    text-transform: uppercase;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-speaker-body {\r\n    display: flex;\r\n    flex-direction: column;\r\n    justify-content: center;\r\n    padding: 38px 34px;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-speaker-body .pp-label {\r\n    margin-bottom: 11px;\r\n    color: var(--pp-pink);\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-speaker-body h3 {\r\n    margin: 0 0 8px;\r\n    color: var(--pp-ink);\r\n    font-size: clamp(1.5rem, 2.4vw, 2.15rem);\r\n    font-weight: 700;\r\n    letter-spacing: -0.06em;\r\n    line-height: 1;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-role {\r\n    margin: 0;\r\n    color: #62636b;\r\n    font-size: 0.84rem;\r\n    line-height: 1.6;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-credentials {\r\n    display: grid;\r\n    gap: 10px;\r\n    margin-top: 25px;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-credentials span {\r\n    position: relative;\r\n    padding-left: 17px;\r\n    color: var(--pp-slate);\r\n    font-size: 0.75rem;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-credentials span::before {\r\n    content: \"\";\r\n    position: absolute;\r\n    top: 0.48em;\r\n    left: 0;\r\n    width: 7px;\r\n    height: 7px;\r\n    border-radius: 50%;\r\n    background: var(--pp-magenta);\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-profile {\r\n    display: grid;\r\n    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);\r\n    gap: clamp(35px, 7vw, 82px);\r\n    margin-top: 92px;\r\n    padding-top: 82px;\r\n    border-top: 1px solid rgba(255, 255, 255, 0.13);\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-profile h2 {\r\n    max-width: 450px;\r\n    margin: 0;\r\n    color: #161616;\r\n    font-size: clamp(2rem, 4vw, 3.35rem);\r\n    font-weight: 700;\r\n    letter-spacing: -0.06em;\r\n    line-height: 1.02;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-profile-copy {\r\n    color: rgba(0, 0, 0, 0.72);\r\n    font-size: 0.88rem;\r\n    line-height: 1.78;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-profile-copy p {\r\n    margin: 0 0 17px;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-profile-copy p:last-child {\r\n    margin-bottom: 0;\r\n  }\r\n\r\n  .phorte-palestrante-block .pp-profile-copy strong {\r\n    color: #161616;\r\n    font-weight: 700;\r\n  }\r\n\r\n  @media (max-width: 900px) {\r\n    .phorte-palestrante-block .pp-intro,\r\n    .phorte-palestrante-block .pp-profile {\r\n      grid-template-columns: 1fr;\r\n    }\r\n\r\n    .phorte-palestrante-block .pp-copy {\r\n      max-width: 680px;\r\n    }\r\n\r\n    .phorte-palestrante-block .pp-profile {\r\n      gap: 35px;\r\n    }\r\n  }\r\n\r\n  @media (max-width: 640px) {\r\n    .phorte-palestrante-block {\r\n      padding-right: 16px;\r\n      padding-left: 16px;\r\n    }\r\n\r\n    .phorte-palestrante-block .pp-copy h2 {\r\n      font-size: 1.9rem;\r\n    }\r\n\r\n    .phorte-palestrante-block .pp-speaker-card {\r\n      grid-template-columns: 1fr;\r\n    }\r\n\r\n    .phorte-palestrante-block .pp-photo {\r\n      min-height: 330px;\r\n    }\r\n\r\n    .phorte-palestrante-block .pp-speaker-body {\r\n      padding: 29px 25px 31px;\r\n    }\r\n\r\n    .phorte-palestrante-block .pp-profile {\r\n      gap: 28px;\r\n      margin-top: 60px;\r\n      padding-top: 60px;\r\n    }\r\n\r\n    .phorte-palestrante-block .pp-profile-copy {\r\n      font-size: 0.84rem;\r\n    }\r\n  }\r\n</style>\r\n\r\n<section class=\"phorte-palestrante-block\" aria-labelledby=\"pp-event-title\">\r\n  <div class=\"pp-container\">\r\n    <div class=\"pp-intro\">\r\n      <div class=\"pp-copy\">\r\n        <p class=\"pp-label\">Aula inaugural · 19 de setembro</p>\r\n        <h2 id=\"pp-event-title\">\r\n          Aula inaugural no dia 19 de setembro com a palestrante convidada Drª. Elvira Souza Lima\r\n        </h2>\r\n        <p>\r\n          Um encontro mediado pela docente Ma. Marta Lúcia da Silva que <strong>integra a proposta acadêmica da pós-graduação com uma perspectiva prática</strong> desenvolvida ao longo de <strong>quatro décadas de experiência profissional e acadêmica</Strong> em Educação.\r\n        </p>\r\n\r\n      </div>\r\n\r\n      <article class=\"pp-speaker-card\" aria-labelledby=\"pp-speaker-name\">\r\n        <div class=\"pp-photo\">\r\n          <img\r\n            data-src=\"https://posphorte.com.br/wp-content/uploads/2026/09/dr-Elvira-Souza-Lima.jpeg\"\r\n            alt=\"Drª. Elvira Souza Lima em uma palestra\"\r\n           \r\n            decoding=\"async\"\r\n src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" class=\"lazyload\" style=\"--smush-placeholder-width: 1280px; --smush-placeholder-aspect-ratio: 1280/1273;\" />\r\n          <span class=\"pp-badge\">Convidada especial</span>\r\n        </div>\r\n\r\n        <div class=\"pp-speaker-body\">\r\n          <p class=\"pp-label\">Palestrante convidada</p>\r\n          <h3 id=\"pp-speaker-name\">Elvira Souza Lima</h3>\r\n          <p class=\"pp-role\">\r\n            <strong>Elvira Souza Lima</strong> é <strong>doutora</strong> pela Sorbonne, em Paris, e <strong>pós-doutora</strong> pela Stanford University, University of New Jersey e University of New Mexico. É <strong>pesquisadora e professora universitária</strong>, com atuação no Brasil, nos Estados Unidos e na Europa.\r\n            <br /><br />\r\n            Atuou junto a <strong>Secretarias de Educação</strong> de estados como Paraná, São Paulo, Minas Gerais, Mato Grosso e Pernambuco. Há 40 anos, atua como <strong>consultora de Secretarias Municipais de Educação</strong> em diferentes regiões do Brasil.\r\n          </p>\r\n        </div>\r\n      </article>\r\n    </div>\r\n\r\n  </div>\r\n</section>\r\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-fc270b3 e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"fc270b3\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-55bc1b1 elementor-widget__width-initial elementor-widget-mobile__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"55bc1b1\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Crie vínculos afetivos e garanta a segurança emocional e física dos bebês e crianças pequenas.\n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-0245cf9 e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"0245cf9\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-f4481ad elementor-widget__width-initial elementor-widget-mobile__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"f4481ad\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">O que você vai aprender?</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-6d04193 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"6d04193\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>A Pós-graduação fundamentada na abordagem da Drª Emmi Pikler propõe qualificar as práticas de cuidado e educação dos profissionais que atuam em espaços coletivos, garantindo um <strong>desenvolvimento integral e integrado </strong>das crianças de 0 a 3 anos para que exerçam, progressivamente, atitudes cada vez mais <strong>autônomas</strong>. Aprenda os princípios que norteiam a proposta Pikleriana para planejar ambientes e acompanhar o desenvolvimento das crianças respeitando as suas singularidades e como <strong>sujeitos de direitos.</strong></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-e419bcc e-con-full e-flex jltma-glass-effect-no e-con e-parent\" data-id=\"e419bcc\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t<div class=\"elementor-element elementor-element-aa835d4 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"aa835d4\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-8eef178 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"8eef178\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"1024\" height=\"1024\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/☺-1024x1024.png\" class=\"attachment-large size-large wp-image-54659 lazyload\" alt=\"Um menino de 2 a a3 anos, usando blusa de manga comprida azul e calça de moletom escura brinca em um labirinto pikleriano.\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/☺-1024x1024.png 1024w, https://posphorte.com.br/wp-content/uploads/2022/07/☺-300x300.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/☺-150x150.png 150w, https://posphorte.com.br/wp-content/uploads/2022/07/☺-768x768.png 768w, https://posphorte.com.br/wp-content/uploads/2022/07/☺-1536x1536.png 1536w, https://posphorte.com.br/wp-content/uploads/2022/07/☺.png 2048w\" data-sizes=\"(max-width: 1024px) 100vw, 1024px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 1024px; --smush-placeholder-aspect-ratio: 1024/1024;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-214b040 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"214b040\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-02d8bd5 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"02d8bd5\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Objetivo do curso \n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-6e7a3c9 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"6e7a3c9\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">O curso tem como objetivo formar profissionais da educação infantil aptos a atuar de maneira </span><b>reflexiva </b><span style=\"font-weight: 400;\">e inovadora em instituições de cuidado e educação, com base nos princípios da abordagem pikleriana. Para isso, oferece:</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-990f7fe e-n-tabs-mobile jltma-glass-effect-no elementor-widget elementor-widget-n-tabs\" data-id=\"990f7fe\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;tabs_justify_horizontal&quot;:&quot;start&quot;,&quot;horizontal_scroll&quot;:&quot;disable&quot;}\" data-widget_type=\"nested-tabs.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"e-n-tabs\" data-widget-number=\"160495614\" aria-label=\"Abas. Abra itens com &quot;Enter&quot; ou &quot;Espaço&quot;, feche com &quot;Escape&quot; e navegue usando as teclas de &quot;Seta&quot;.\">\n\t\t\t<div class=\"e-n-tabs-heading\" role=\"tablist\">\n\t\t\t\t\t<button id=\"e-n-tab-title-1604956141\" data-tab-title-id=\"e-n-tab-title-1604956141\" class=\"e-n-tab-title\" aria-selected=\"true\" data-tab-index=\"1\" role=\"tab\" tabindex=\"0\" aria-controls=\"e-n-tab-content-1604956141\" style=\"--n-tabs-title-order: 1;\">\n\t\t\t\t\t\t<span class=\"e-n-tab-title-text\">\n\t\t\t\tCoordenação e docência especializadas: \t\t\t</span>\n\t\t</button>\n\t\t\t\t<button id=\"e-n-tab-title-1604956142\" data-tab-title-id=\"e-n-tab-title-1604956142\" class=\"e-n-tab-title\" aria-selected=\"false\" data-tab-index=\"2\" role=\"tab\" tabindex=\"-1\" aria-controls=\"e-n-tab-content-1604956142\" style=\"--n-tabs-title-order: 2;\">\n\t\t\t\t\t\t<span class=\"e-n-tab-title-text\">\n\t\t\t\tConteúdo abrangente e integrador: \t\t\t</span>\n\t\t</button>\n\t\t\t\t<button id=\"e-n-tab-title-1604956143\" data-tab-title-id=\"e-n-tab-title-1604956143\" class=\"e-n-tab-title\" aria-selected=\"false\" data-tab-index=\"3\" role=\"tab\" tabindex=\"-1\" aria-controls=\"e-n-tab-content-1604956143\" style=\"--n-tabs-title-order: 3;\">\n\t\t\t\t\t\t<span class=\"e-n-tab-title-text\">\n\t\t\t\tMetodologia participativa e prática:\t\t\t</span>\n\t\t</button>\n\t\t\t\t<button id=\"e-n-tab-title-1604956144\" data-tab-title-id=\"e-n-tab-title-1604956144\" class=\"e-n-tab-title\" aria-selected=\"false\" data-tab-index=\"4\" role=\"tab\" tabindex=\"-1\" aria-controls=\"e-n-tab-content-1604956144\" style=\"--n-tabs-title-order: 4;\">\n\t\t\t\t\t\t<span class=\"e-n-tab-title-text\">\n\t\t\t\tProdução acadêmica relevante:\t\t\t</span>\n\t\t</button>\n\t\t\t\t\t</div>\n\t\t\t<div class=\"e-n-tabs-content\">\n\t\t\t\t<div id=\"e-n-tab-content-1604956141\" role=\"tabpanel\" aria-labelledby=\"e-n-tab-title-1604956141\" data-tab-index=\"1\" style=\"--n-tabs-title-order: 1;\" class=\"e-active elementor-element elementor-element-c450306 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"c450306\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-d115631 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"d115631\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">Equipe formada por profissionais com vasta experiência na gestão e docência em educação infantil, com ênfase na perspectiva pikleriana.</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div id=\"e-n-tab-content-1604956142\" role=\"tabpanel\" aria-labelledby=\"e-n-tab-title-1604956142\" data-tab-index=\"2\" style=\"--n-tabs-title-order: 2;\" class=\" elementor-element elementor-element-96bec50 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"96bec50\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t<div class=\"elementor-element elementor-element-73ec786 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"73ec786\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-660e970 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"660e970\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">Foco no desenvolvimento infantil integral, abordando aspectos neuropsicossociológicos que favorecem uma visão holística da criança.</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div id=\"e-n-tab-content-1604956143\" role=\"tabpanel\" aria-labelledby=\"e-n-tab-title-1604956143\" data-tab-index=\"3\" style=\"--n-tabs-title-order: 3;\" class=\" elementor-element elementor-element-d3c1738 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"d3c1738\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-f090c88 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"f090c88\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">Abordagem pedagógica que combina teorias fundamentais com atividades práticas individuais e em grupo, promovendo a aplicação dos conhecimentos adquiridos.</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div id=\"e-n-tab-content-1604956144\" role=\"tabpanel\" aria-labelledby=\"e-n-tab-title-1604956144\" data-tab-index=\"4\" style=\"--n-tabs-title-order: 4;\" class=\" elementor-element elementor-element-cf1ef7d e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"cf1ef7d\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-03773c7 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"03773c7\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">Conclusão do curso com a elaboração de um artigo que contribua para o avanço dos estudos e das práticas pedagógicas voltadas à educação infantil.</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-e9a761f e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"e9a761f\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-63a4d27 elementor-widget__width-initial elementor-widget-mobile__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"63a4d27\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Com todo esse acompanhamento, você será capaz de:\n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-f3be471 e-con-full e-flex jltma-glass-effect-no e-con e-parent\" data-id=\"f3be471\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t<div class=\"elementor-element elementor-element-702b167 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"702b167\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t<div class=\"elementor-element elementor-element-017f9f0 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"017f9f0\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">Proporcionar segurança e pertencimento para facilitar o desenvolvimento dos bebês e das crianças pequenas. </span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-ab3a75b e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"ab3a75b\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t<div class=\"elementor-element elementor-element-a46f5c1 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"a46f5c1\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">Estabelecer vínculos significativos com as crianças para compreender as suas necessidades.</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-5c6668a e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"5c6668a\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t<div class=\"elementor-element elementor-element-8310caf jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"8310caf\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">Fomentar a autonomia,  reduzindo a necessidade de supervisão constante. Isso incentiva a independência e a autoconfiança.</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-826a62b e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"826a62b\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t<div class=\"elementor-element elementor-element-ed97fdd jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"ed97fdd\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">Criar um espaço físico propício para a aprendizagem e o desenvolvimento. Oferecer uma atmosfera receptiva ajuda a reduzir o desconforto dos pequenos.</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-7d67284 e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"7d67284\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-00649a6 elementor-widget__width-initial elementor-widget-mobile__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"00649a6\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Em apenas 8 módulos você transformará a visão que você tem sobre os bebês e as crianças pequenas</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-9ba6c84 e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"9ba6c84\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-0fc9cc5 elementor-pagination-type-bullets elementor-arrows-position-inside elementor-pagination-position-outside jltma-glass-effect-no elementor-widget elementor-widget-n-carousel\" data-id=\"0fc9cc5\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;carousel_items&quot;:[{&quot;_id&quot;:&quot;6f067b0&quot;,&quot;slide_title&quot;:&quot;Slide #3&quot;},{&quot;_id&quot;:&quot;2ad664c&quot;,&quot;slide_title&quot;:&quot;Slide #4&quot;},{&quot;_id&quot;:&quot;f114aeb&quot;,&quot;slide_title&quot;:&quot;Slide #5&quot;},{&quot;_id&quot;:&quot;a4b362f&quot;,&quot;slide_title&quot;:&quot;Slide #6&quot;},{&quot;slide_title&quot;:&quot;Slide #1&quot;,&quot;_id&quot;:&quot;82d1383&quot;},{&quot;slide_title&quot;:&quot;Slide #2&quot;,&quot;_id&quot;:&quot;e20582a&quot;},{&quot;_id&quot;:&quot;7a9b869&quot;,&quot;slide_title&quot;:&quot;Slide #7&quot;},{&quot;_id&quot;:&quot;31628fc&quot;,&quot;slide_title&quot;:&quot;Slide #8&quot;},{&quot;_id&quot;:&quot;abfa80b&quot;,&quot;slide_title&quot;:&quot;Slide #9&quot;}],&quot;slides_to_show&quot;:&quot;2&quot;,&quot;slides_to_show_tablet&quot;:&quot;2&quot;,&quot;slides_to_show_mobile&quot;:&quot;1&quot;,&quot;autoplay&quot;:&quot;yes&quot;,&quot;autoplay_speed&quot;:5000,&quot;pause_on_hover&quot;:&quot;yes&quot;,&quot;pause_on_interaction&quot;:&quot;yes&quot;,&quot;infinite&quot;:&quot;yes&quot;,&quot;speed&quot;:500,&quot;offset_sides&quot;:&quot;none&quot;,&quot;arrows&quot;:&quot;yes&quot;,&quot;pagination&quot;:&quot;bullets&quot;,&quot;image_spacing_custom&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;image_spacing_custom_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;image_spacing_custom_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}\" data-widget_type=\"nested-carousel.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"e-n-carousel swiper\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Carrossel\" dir=\"ltr\">\n\t\t\t<div class=\"swiper-wrapper\" aria-live=\"off\">\n\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"1\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"1 de 9\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-cc6826b e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"cc6826b\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-31242fe jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"31242fe\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"804\" height=\"553\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/Design-Sem-Nome-Modulo-I-Editado.png\" class=\"attachment-large size-large wp-image-44007 lazyload\" alt=\"Fotografia histórica mostra Emmi Pikler com um grupo de crianças, simbolizando o início de uma abordagem inovadora que valoriza a observação atenta, a autonomia e o respeito ao tempo de cada criança no desenvolvimento infantil.\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/Design-Sem-Nome-Modulo-I-Editado.png 804w, https://posphorte.com.br/wp-content/uploads/2022/07/Design-Sem-Nome-Modulo-I-Editado-300x206.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/Design-Sem-Nome-Modulo-I-Editado-768x528.png 768w\" data-sizes=\"(max-width: 804px) 100vw, 804px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 804px; --smush-placeholder-aspect-ratio: 804/553;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-2e3781a jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"2e3781a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Módulo I\n\n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-8ca5732 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"8ca5732\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Histórico da Educação Infantil no\nBrasil e as Primeiras Aproximações com a Abordagem Pikleriana\n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-46ef53c jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"46ef53c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Conheça a história da <strong>Educação Infantil no Brasil</strong>: da luta pelos direitos das mulheres à inclusão de creches na <strong>Educação Básica</strong> pela Constituição Brasileira de 1988.  Aprenda a origem dos princípios <strong>Piklerianos</strong> e como eles ajudam a construir uma vivência educacional respeitosa e acolhedora.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"2\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"2 de 9\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-18477ba e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"18477ba\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-8bede9a jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"8bede9a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"804\" height=\"553\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-II.png\" class=\"attachment-large size-large wp-image-44008 lazyload\" alt=\"Mão de um adulto segura delicadamente a mão de um bebê, simbolizando o vínculo, a confiança e o cuidado que são base da relação entre educador e criança na abordagem Pikleriana.\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-II.png 804w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-II-300x206.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-II-768x528.png 768w\" data-sizes=\"(max-width: 804px) 100vw, 804px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 804px; --smush-placeholder-aspect-ratio: 804/553;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-a0d3886 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"a0d3886\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Módulo II:</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-7bd8e6a jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"7bd8e6a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Princípios que fundamentam\na Abordagem Pikleriana\n\n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-3496c9d jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"3496c9d\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Com uma profunda <strong>compreensão dos conceitos-chave da abordagem</strong> você vai <strong>aprender como promover</strong> a <strong>motricidade livre dos bebês</strong>, a <strong>autonomia</strong>, <strong>segurança</strong> e <strong>desenvolvimento natural</strong> das crianças sob seus cuidados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"3\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"3 de 9\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-0edfbc8 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"0edfbc8\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-c6d0fff jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"c6d0fff\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"804\" height=\"553\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/e3ec38da-fd0a-41ed-bff3-84f2e3010e99.png\" class=\"attachment-large size-large wp-image-44010 lazyload\" alt=\"Emmi Pikler segura um bebê em seus braços, trocando olhares e sorrisos que expressam afeto e respeito — princípios fundamentais de sua abordagem sobre o cuidado e o desenvolvimento autônomo na primeira infância.\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/e3ec38da-fd0a-41ed-bff3-84f2e3010e99.png 804w, https://posphorte.com.br/wp-content/uploads/2022/07/e3ec38da-fd0a-41ed-bff3-84f2e3010e99-300x206.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/e3ec38da-fd0a-41ed-bff3-84f2e3010e99-768x528.png 768w\" data-sizes=\"(max-width: 804px) 100vw, 804px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 804px; --smush-placeholder-aspect-ratio: 804/553;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-fd92086 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"fd92086\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Módulo III:</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-6a7150a jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"6a7150a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Atenção Pessoal e as Práticas\nde cuidado na Educação Infantil\n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-8145e42 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"8145e42\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Saiba a <strong>importância da atenção individualizada </strong>e das <strong>práticas de cuidado, </strong>elementos essenciais para <strong>promover </strong>um <strong>ambiente</strong> seguro, acolhedor e estimulante.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"4\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"4 de 9\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-40bffd5 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"40bffd5\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-80bf288 jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"80bf288\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"804\" height=\"553\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-IV-Os-organizadores-do-desenvolvimento-infantil-numa-perspectiva-neuropsicossociologica-segundo-a-Dr.-Myrtha-Chokler.png\" class=\"attachment-large size-large wp-image-44061 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-IV-Os-organizadores-do-desenvolvimento-infantil-numa-perspectiva-neuropsicossociologica-segundo-a-Dr.-Myrtha-Chokler.png 804w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-IV-Os-organizadores-do-desenvolvimento-infantil-numa-perspectiva-neuropsicossociologica-segundo-a-Dr.-Myrtha-Chokler-300x206.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-IV-Os-organizadores-do-desenvolvimento-infantil-numa-perspectiva-neuropsicossociologica-segundo-a-Dr.-Myrtha-Chokler-768x528.png 768w\" data-sizes=\"(max-width: 804px) 100vw, 804px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 804px; --smush-placeholder-aspect-ratio: 804/553;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-b40600e jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"b40600e\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Módulo IV:</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-504d90c jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"504d90c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Os organizadores do Desenvolvimento Infantil\nnuma Perspectiva Neuropsicossociológica, segundo a Drª Myrtha Chokler\n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-079743c jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"079743c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Conheça os <strong>cinco principais organizadores</strong> do desenvolvimento humano e como operam na protoinfância para construir os processos de <strong>gênese, organização, estruturação e transformação evolutiva</strong> do indivíduo e de suas especificidades.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"5\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"5 de 9\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-c155eb2 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"c155eb2\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-d714ea2 jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"d714ea2\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"804\" height=\"553\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-VII.png\" class=\"attachment-large size-large wp-image-44013 lazyload\" alt=\"Criança planta uma muda em um canteiro de terra, com regador e ferramentas de jardinagem ao redor, vivenciando o cuidado, a paciência e o respeito pela vida — valores essenciais da educação inspirada na abordagem Pikleriana.\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-VII.png 804w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-VII-300x206.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-VII-768x528.png 768w\" data-sizes=\"(max-width: 804px) 100vw, 804px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 804px; --smush-placeholder-aspect-ratio: 804/553;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-ec3ea3f jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"ec3ea3f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Módulo V:</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-2d95162 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"2d95162\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Observação e Registro na Perspectiva Pikleriana</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-1cbb9db jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"1cbb9db\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Aprenda <strong>o que observar</strong>, <strong>como observar</strong> e <strong>por que observar</strong> para <strong>descrever e analisar posturas</strong>, <strong>pensamentos</strong> e <strong>estratégias de ações dos bebês</strong> em suas explorações e movimentos livres.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"6\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"6 de 9\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-faad6b9 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"faad6b9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-dc5f5e7 jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"dc5f5e7\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"804\" height=\"553\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-IV.png\" class=\"attachment-large size-large wp-image-44011 lazyload\" alt=\"Criança caminha descalça em um ambiente preparado com cestos, objetos e materiais do cotidiano, explorando com liberdade — prática inspirada na abordagem Pikleriana, que valoriza o movimento espontâneo e o aprendizado pela descoberta.\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-IV.png 804w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-IV-300x206.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-IV-768x528.png 768w\" data-sizes=\"(max-width: 804px) 100vw, 804px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 804px; --smush-placeholder-aspect-ratio: 804/553;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-db5a45f jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"db5a45f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Módulo VI:</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-2b0de65 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"2b0de65\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Brinquedos, brincadeiras e o brincar livre</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-83b55ae jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"83b55ae\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Aprenda a selecionar os <strong>objetos e brinquedos</strong> de acordo com o <strong>nível do desenvolvimento dos bebês e das crianças pequenas</strong> que promovam a <strong>manipulação</strong>, <strong>exploração, criatividade e a investigação</strong>.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"7\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"7 de 9\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-8dca0c4 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"8dca0c4\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-db7f19a jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"db7f19a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"804\" height=\"553\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-VI.png\" class=\"attachment-large size-large wp-image-44014 lazyload\" alt=\"Bebê brinca sobre uma toalha de piquenique em um gramado, explorando objetos e alimentos com curiosidade — um momento que representa a liberdade, o prazer e a autonomia valorizados na abordagem Pikleriana.\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-VI.png 804w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-VI-300x206.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-VI-768x528.png 768w\" data-sizes=\"(max-width: 804px) 100vw, 804px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 804px; --smush-placeholder-aspect-ratio: 804/553;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-57d5d20 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"57d5d20\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Módulo VII:</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-1c29e92 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"1c29e92\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Cotidiano: Tempos, Espaços, Interações e Materiais</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-cf459d0 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"cf459d0\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Aprenda a organizar <strong>rotinas e espaços coletivos</strong> para criar ambientes que garantam o <strong>brincar e a exploração livres</strong>, assim como momentos de <strong>cuidados pessoais e interações entre crianças</strong> de todas as idades e adultos.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"8\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"8 de 9\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-ed03627 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"ed03627\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-8166254 jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"8166254\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"804\" height=\"553\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-I-2.png\" class=\"attachment-large size-large wp-image-44015 lazyload\" alt=\"Módulo VIII: Aportes teóricos que fundamentam um currículo na educação infantil: possibilidades e dificuldades de viver a abordagem Pikleriana nos documentos curriculares vigentes\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-I-2.png 804w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-I-2-300x206.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/Modulo-I-2-768x528.png 768w\" data-sizes=\"(max-width: 804px) 100vw, 804px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 804px; --smush-placeholder-aspect-ratio: 804/553;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-dea74b6 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"dea74b6\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Módulo VIII:</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-3976e4c jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"3976e4c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Aportes teóricos que fundamentam um\nCurrículo na Educação Infantil: Possibilidades e Dificuldades de vivenciar a Abordagem Pikleriana nos Documentos Curriculares Vigentes</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-fd138c3 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"fd138c3\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><strong>Explore e analise</strong> documentos oficiais em busca de <strong>fundamentos teóricos </strong>que sustentem e colaborem na elaboração de um currículo para a <strong>Educação Infantil</strong> que integre os aportes da <strong>Abordagem Pikleriana.</strong></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"9\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"9 de 9\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-79d9f37 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"79d9f37\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;motion_fx_motion_fx_scrolling&quot;:&quot;yes&quot;,&quot;motion_fx_devices&quot;:[&quot;desktop&quot;,&quot;tablet&quot;,&quot;mobile&quot;]}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-61c627c jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"61c627c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"804\" height=\"553\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/ca04c679-8f98-4d08-95bc-1580e9e18eda.png\" class=\"attachment-large size-large wp-image-44016 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/ca04c679-8f98-4d08-95bc-1580e9e18eda.png 804w, https://posphorte.com.br/wp-content/uploads/2022/07/ca04c679-8f98-4d08-95bc-1580e9e18eda-300x206.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/ca04c679-8f98-4d08-95bc-1580e9e18eda-768x528.png 768w\" data-sizes=\"(max-width: 804px) 100vw, 804px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 804px; --smush-placeholder-aspect-ratio: 804/553;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-50acd69 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"50acd69\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Processo de Avaliação para a Certificação do Curso:</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-9af02d5 jltma-glass-effect-no elementor-widget elementor-widget-n-accordion\" data-id=\"9af02d5\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}\" data-widget_type=\"nested-accordion.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"e-n-accordion\" aria-label=\"Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys\">\n\t\t\t\t\t\t<details id=\"e-n-accordion-item-1620\" class=\"e-n-accordion-item\" >\n\t\t\t\t<summary class=\"e-n-accordion-item-title\" data-accordion-index=\"1\" tabindex=\"0\" aria-expanded=\"false\" aria-controls=\"e-n-accordion-item-1620\" >\n\t\t\t\t\t<span class='e-n-accordion-item-title-header'><div class=\"e-n-accordion-item-title-text\"> <strong>•</strong> Ao final de cada módulo, os alunos serão avaliados pelos professores, com o propósito de verificar a aplicação prática dos conteúdos ministrados.  A cada quatro módulos, os alunos...<br><br> <strong>Clique para ver mais+</strong> </div></span>\n\t\t\t\t\t\t\t\t\t</summary>\n\t\t\t\t<div role=\"region\" aria-labelledby=\"e-n-accordion-item-1620\" class=\"elementor-element elementor-element-894083d e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"894083d\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-6c3ca29 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"6c3ca29\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<ul><li><ul><li><p data-start=\"226\" data-end=\"368\">serão avaliados numa aula (virtual/ síncrona), a partir de consultas, questões individuais e em duplas.</p><p data-start=\"370\" data-end=\"412\">Para a conclusão do curso, é necessário:</p><ul data-start=\"413\" data-end=\"547\"><li data-start=\"413\" data-end=\"442\"><p data-start=\"415\" data-end=\"442\">Frequência mínima de 75%;</p></li><li data-start=\"443\" data-end=\"547\"><p data-start=\"445\" data-end=\"547\">Nota igual ou superior a 7,0 em todos os módulos e nas duas avaliações realizadas ao longo do curso.</p></li></ul><p data-start=\"549\" data-end=\"807\"><strong data-start=\"549\" data-end=\"574\">Cronograma das aulas:</strong><br data-start=\"574\" data-end=\"577\" /><strong>As aulas ocorrerão dois sábados por mês, das 8h às 14h, na modalidade ao vivo/online (síncronas). Em caso de feriados no final de semana, poderá haver três encontros no mês, sendo o ajuste realizado no mês anterior ou posterior.</strong></p></li></ul></li></ul>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</details>\n\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t<div class=\"elementor-swiper-button elementor-swiper-button-prev\" role=\"button\" tabindex=\"0\" aria-label=\"Anterior\">\n\t\t\t\t<i aria-hidden=\"true\" class=\"eicon-chevron-left\"></i>\t\t\t</div>\n\t\t\t<div class=\"elementor-swiper-button elementor-swiper-button-next\" role=\"button\" tabindex=\"0\" aria-label=\"Próximo\">\n\t\t\t\t<i aria-hidden=\"true\" class=\"eicon-chevron-right\"></i>\t\t\t</div>\n\t\t\t\t\t<div class=\"swiper-pagination\"></div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-50f56e8 e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"50f56e8\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-fb84844 elementor-align-center jltma-glass-effect-no elementor-widget elementor-widget-button\" data-id=\"fb84844\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<div class=\"elementor-button-wrapper\">\n\t\t\t\t\t<a class=\"elementor-button elementor-button-link elementor-size-sm\" href=\"https://inscricao.posphorte.com.br/inscricao/pre-cadastro/educacao-infantil-numa-perspectiva-pikleriana/4740/1\" target=\"_blank\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">Faça sua Inscrição!</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-93c8aeb e-con-full e-flex jltma-glass-effect-no e-con e-parent\" data-id=\"93c8aeb\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t<div class=\"elementor-element elementor-element-8c8431f e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"8c8431f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-289cc86 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"289cc86\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Para quem é a Pós em Abordagem Pikler? </h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-98cc6a7 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"98cc6a7\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">Ela se destina a graduados que fizeram qualquer curso nas áreas de</span><span style=\"font-weight: 400;\">:</span></p><ul><li><strong>Pedagogia </strong></li><li><strong>Fisioterapia</strong></li><li><strong>Medicina Pediatra</strong></li><li><strong>Psicologia</strong></li><li><strong>E profissionais interessados em Educação Infantil</strong></li></ul>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-b46f280 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"b46f280\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-f822a1a elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"f822a1a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"1024\" height=\"1024\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/2-1024x1024.png\" class=\"attachment-large size-large wp-image-43998 lazyload\" alt=\"Professores e estudantes participam de atividades práticas e rodas de conversa durante as aulas presenciais do curso de Educação Infantil na Perspectiva Pikleriana, promovendo reflexão e troca de experiências sobre o cuidado e a observação das crianças.\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/2-1024x1024.png 1024w, https://posphorte.com.br/wp-content/uploads/2022/07/2-300x300.png 300w, https://posphorte.com.br/wp-content/uploads/2022/07/2-150x150.png 150w, https://posphorte.com.br/wp-content/uploads/2022/07/2-768x768.png 768w, https://posphorte.com.br/wp-content/uploads/2022/07/2-1536x1536.png 1536w, https://posphorte.com.br/wp-content/uploads/2022/07/2.png 2048w\" data-sizes=\"(max-width: 1024px) 100vw, 1024px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 1024px; --smush-placeholder-aspect-ratio: 1024/1024;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-732e143 e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"732e143\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t<div class=\"elementor-element elementor-element-5e40dc4 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"5e40dc4\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-c63695d elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-price-table\" data-id=\"c63695d\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"price-table.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\n\t\t<div class=\"elementor-price-table\">\n\t\t\t\t\t\t\t<div class=\"elementor-price-table__header\">\n\t\t\t\t\t\t\t\t\t\t\t<h3 class=\"elementor-price-table__heading\">\n\t\t\t\t\t\tPós em Educação Infantil numa perspectiva Pikleriana\t\t\t\t\t\t</h3>\n\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"elementor-price-table__subheading\">\n\t\t\t\t\t\t\tConfira o valor abaixo:\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\n\t\t\t<div class=\"elementor-price-table__price\">\n\t\t\t\t\t\t\t\t<span class=\"elementor-price-table__currency\">R$</span>\t\t\t\t\t\t\t\t\t<span class=\"elementor-price-table__integer-part\">\n\t\t\t\t\t\t407,00\t\t\t\t\t</span>\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-price-table__period elementor-typo-excluded\">Mensal</span>\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<ul class=\"elementor-price-table__features-list\">\n\t\t\t\t\t\t\t\t\t\t\t<li class=\"elementor-repeater-item-15d54d6\">\n\t\t\t\t\t\t\t<div class=\"elementor-price-table__feature-inner\">\n\t\t\t\t\t\t\t\t<i aria-hidden=\"true\" class=\"fas fa-money-bill\"></i>\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span >\n\t\t\t\t\t\t\t\t\t\t24 x de R$407,00\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t\t\t\t<li class=\"elementor-repeater-item-42f7ba1\">\n\t\t\t\t\t\t\t<div class=\"elementor-price-table__feature-inner\">\n\t\t\t\t\t\t\t\t<i aria-hidden=\"true\" class=\"fas fa-money-bill\"></i>\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span >\n\t\t\t\t\t\t\t\t\t\tTaxa de inscrição: R$100,00\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t\t\t\t<li class=\"elementor-repeater-item-ebea1ed\">\n\t\t\t\t\t\t\t<div class=\"elementor-price-table__feature-inner\">\n\t\t\t\t\t\t\t\t<i aria-hidden=\"true\" class=\"fas fa-calendar-alt\"></i>\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span >\n\t\t\t\t\t\t\t\t\t\tInscrições até 13/03/2027\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\n\t\t\t\t\t\t\t<div class=\"elementor-price-table__footer\">\n\t\t\t\t\t\t\t\t\t\t\t<a class=\"elementor-price-table__button elementor-button elementor-size-md\" href=\"https://inscricao.posphorte.com.br/inscricao/pre-cadastro/educacao-infantil-numa-perspectiva-pikleriana/4740/1\" target=\"_blank\">\n\t\t\t\t\t\t\tFaça sua Inscrição!\t\t\t\t\t\t</a>\n\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\n\t\t\t\t\t<div class=\"elementor-ribbon\">\n\t\t\t\t<div class=\"elementor-ribbon-inner\">\n\t\t\t\t\tdesconto\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-3881ab4 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"3881ab4\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-195f61c elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"195f61c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">E qual o investimento?</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-80cb214 jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"80cb214\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Confira aqui quanto você precisa investir para se tornar um especialista com aprimoramentos especificos na infancia e como pode ser pago e garantir um desconto exclusivo.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-789cc83 e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"789cc83\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-bb75dff elementor-widget__width-initial elementor-widget-mobile__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"bb75dff\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Com quem você vai aprender?</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-2e0475e e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"2e0475e\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-3f6930d elementor-arrows-position-outside elementor-pagination-type-bullets elementor-pagination-position-outside jltma-glass-effect-no elementor-widget elementor-widget-n-carousel\" data-id=\"3f6930d\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;carousel_items&quot;:[{&quot;slide_title&quot;:&quot;cristiano&quot;,&quot;_id&quot;:&quot;96aff91&quot;},{&quot;slide_title&quot;:&quot;Slide #10&quot;,&quot;_id&quot;:&quot;d82084e&quot;},{&quot;slide_title&quot;:&quot;Slide #3&quot;,&quot;_id&quot;:&quot;fb8be08&quot;},{&quot;_id&quot;:&quot;209d216&quot;,&quot;slide_title&quot;:&quot;Slide #4&quot;},{&quot;_id&quot;:&quot;e68324a&quot;,&quot;slide_title&quot;:&quot;Slide #5&quot;},{&quot;_id&quot;:&quot;fed56f7&quot;,&quot;slide_title&quot;:&quot;Slide #6&quot;},{&quot;_id&quot;:&quot;f299857&quot;,&quot;slide_title&quot;:&quot;Slide #7&quot;},{&quot;_id&quot;:&quot;441303c&quot;,&quot;slide_title&quot;:&quot;Slide #8&quot;},{&quot;_id&quot;:&quot;e5a7843&quot;,&quot;slide_title&quot;:&quot;Slide #9&quot;},{&quot;_id&quot;:&quot;21dc97d&quot;,&quot;slide_title&quot;:&quot;Slide #10&quot;},{&quot;slide_title&quot;:&quot;Slide #10&quot;,&quot;_id&quot;:&quot;9108d99&quot;},{&quot;slide_title&quot;:&quot;Slide #10&quot;,&quot;_id&quot;:&quot;81693ca&quot;},{&quot;slide_title&quot;:&quot;Slide #10&quot;,&quot;_id&quot;:&quot;a29ab11&quot;},{&quot;slide_title&quot;:&quot;Slide #10&quot;,&quot;_id&quot;:&quot;7311705&quot;},{&quot;slide_title&quot;:&quot;Slide #10&quot;,&quot;_id&quot;:&quot;ea4a43a&quot;},{&quot;slide_title&quot;:&quot;Slide #10&quot;,&quot;_id&quot;:&quot;8c264b4&quot;},{&quot;slide_title&quot;:&quot;Slide #10&quot;,&quot;_id&quot;:&quot;fc9cf1d&quot;},{&quot;slide_title&quot;:&quot;Denise Beraldo Valente&quot;,&quot;_id&quot;:&quot;0ee33c1&quot;}],&quot;slides_to_show&quot;:&quot;3&quot;,&quot;slides_to_show_tablet&quot;:&quot;2&quot;,&quot;slides_to_show_mobile&quot;:&quot;1&quot;,&quot;infinite&quot;:&quot;yes&quot;,&quot;speed&quot;:500,&quot;offset_sides&quot;:&quot;none&quot;,&quot;arrows&quot;:&quot;yes&quot;,&quot;pagination&quot;:&quot;bullets&quot;,&quot;image_spacing_custom&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;image_spacing_custom_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;image_spacing_custom_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}\" data-widget_type=\"nested-carousel.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"e-n-carousel swiper\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Carrossel\" dir=\"ltr\">\n\t\t\t<div class=\"swiper-wrapper\" aria-live=\"polite\">\n\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"1\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"1 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-acfb937 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"acfb937\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-f1f1e4c jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"f1f1e4c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"232\" height=\"300\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-rosa-1-232x300.webp\" class=\"attachment-medium size-medium wp-image-24168 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-rosa-1-232x300.webp 232w, https://posphorte.com.br/wp-content/uploads/2024/08/prof-rosa-1.webp 688w\" data-sizes=\"(max-width: 232px) 100vw, 232px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 232px; --smush-placeholder-aspect-ratio: 232/300;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-7a75344 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"7a75344\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Coordenador - Cristiano Alcântara </h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"2\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"2 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-5d8f05a e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"5d8f05a\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-b34ffd2 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"b34ffd2\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"232\" height=\"300\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-1-232x300.webp\" class=\"attachment-medium size-medium wp-image-41451 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-1-232x300.webp 232w, https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-1.webp 688w\" data-sizes=\"(max-width: 232px) 100vw, 232px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 232px; --smush-placeholder-aspect-ratio: 232/300;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-08368dc jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"08368dc\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Coordenadora - Bete Godoy</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"3\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"3 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-1bc5374 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"1bc5374\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-a612d16 jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"a612d16\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"232\" height=\"300\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-rosa-2-232x300.webp\" class=\"attachment-medium size-medium wp-image-24169 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-rosa-2-232x300.webp 232w, https://posphorte.com.br/wp-content/uploads/2024/08/prof-rosa-2.webp 688w\" data-sizes=\"(max-width: 232px) 100vw, 232px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 232px; --smush-placeholder-aspect-ratio: 232/300;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-c2d1e0f jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"c2d1e0f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Coordenadora - Maria Helena Pelizon\n\n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"4\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"4 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-116bb4e e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"116bb4e\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-649b576 jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"649b576\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"232\" height=\"300\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-6-232x300.webp\" class=\"attachment-medium size-medium wp-image-24302 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-6-232x300.webp 232w, https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-6.webp 688w\" data-sizes=\"(max-width: 232px) 100vw, 232px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 232px; --smush-placeholder-aspect-ratio: 232/300;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-fcfb771 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"fcfb771\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Prof.ª Me. Daniela João Vicari Mituti</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"5\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"5 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-d148da9 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"d148da9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-c0e523d elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"c0e523d\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"232\" height=\"300\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-2-232x300.webp\" class=\"attachment-medium size-medium wp-image-24303 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-2-232x300.webp 232w, https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-2.webp 688w\" data-sizes=\"(max-width: 232px) 100vw, 232px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 232px; --smush-placeholder-aspect-ratio: 232/300;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-1795d00 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"1795d00\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Prof.ª Esp. Patricia Bignardi Torres\n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"6\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"6 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-061f41a e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"061f41a\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-c7f493a elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"c7f493a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"232\" height=\"300\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-10-232x300.webp\" class=\"attachment-medium size-medium wp-image-24304 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-10-232x300.webp 232w, https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-10.webp 688w\" data-sizes=\"(max-width: 232px) 100vw, 232px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 232px; --smush-placeholder-aspect-ratio: 232/300;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-5942c13 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"5942c13\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Profª. Esp. Mariana Queiroz Americano</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"7\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"7 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-e528c8f e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"e528c8f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-f9819a8 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"f9819a8\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"232\" height=\"300\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-3-232x300.webp\" class=\"attachment-medium size-medium wp-image-24305 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-3-232x300.webp 232w, https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-3.webp 688w\" data-sizes=\"(max-width: 232px) 100vw, 232px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 232px; --smush-placeholder-aspect-ratio: 232/300;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-4887b2a jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"4887b2a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Profª. Me. Paula Nabinger</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"8\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"8 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-6f6449b e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"6f6449b\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-cdfa89d elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"cdfa89d\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"232\" height=\"300\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-5-232x300.webp\" class=\"attachment-medium size-medium wp-image-24306 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-5-232x300.webp 232w, https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-5.webp 688w\" data-sizes=\"(max-width: 232px) 100vw, 232px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 232px; --smush-placeholder-aspect-ratio: 232/300;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-3fc61d3 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"3fc61d3\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Prof.º Dr. Rafael Ferreira Kelleter</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"9\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"9 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-bcfa3c9 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"bcfa3c9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-21c63f4 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"21c63f4\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"232\" height=\"300\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-8-232x300.webp\" class=\"attachment-medium size-medium wp-image-24307 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-8-232x300.webp 232w, https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-8.webp 688w\" data-sizes=\"(max-width: 232px) 100vw, 232px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 232px; --smush-placeholder-aspect-ratio: 232/300;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-1315571 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"1315571\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Profª. Esp. Simone Dal Lago Carvalho</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"10\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"10 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-c2ce13e e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"c2ce13e\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-959c5e8 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"959c5e8\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"232\" height=\"300\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-12-232x300.webp\" class=\"attachment-medium size-medium wp-image-24308 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-12-232x300.webp 232w, https://posphorte.com.br/wp-content/uploads/2024/08/prof-final-12.webp 688w\" data-sizes=\"(max-width: 232px) 100vw, 232px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 232px; --smush-placeholder-aspect-ratio: 232/300;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-6f33047 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"6f33047\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Prof.ª Me. Marta Lúcia da Silva </h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"11\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"11 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-65198b7 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"65198b7\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-a80f0d0 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"a80f0d0\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"688\" height=\"891\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-2.webp\" class=\"attachment-full size-full wp-image-41452 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-2.webp 688w, https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-2-232x300.webp 232w\" data-sizes=\"(max-width: 688px) 100vw, 688px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 688px; --smush-placeholder-aspect-ratio: 688/891;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-56891b3 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"56891b3\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Profª. Esp. Cíntia Manieri Marciano \nConvidada Especial</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"12\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"12 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-814ca45 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"814ca45\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-c210b0d elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"c210b0d\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"688\" height=\"891\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-3.webp\" class=\"attachment-full size-full wp-image-41453 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-3.webp 688w, https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-3-232x300.webp 232w\" data-sizes=\"(max-width: 688px) 100vw, 688px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 688px; --smush-placeholder-aspect-ratio: 688/891;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-e927a95 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"e927a95\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Profª. Esp. Fabiana Marciano Xavier\nConvidada Especial</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"13\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"13 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-525cbdf e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"525cbdf\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-862c65b elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"862c65b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"688\" height=\"891\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-7.webp\" class=\"attachment-full size-full wp-image-41457 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-7.webp 688w, https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-7-232x300.webp 232w\" data-sizes=\"(max-width: 688px) 100vw, 688px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 688px; --smush-placeholder-aspect-ratio: 688/891;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-d8dd061 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"d8dd061\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Prof.º Esp. Jonathas Müller</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"14\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"14 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-b6807e5 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"b6807e5\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-a21b1ad elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"a21b1ad\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"688\" height=\"891\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-4.webp\" class=\"attachment-full size-full wp-image-41454 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-4.webp 688w, https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-4-232x300.webp 232w\" data-sizes=\"(max-width: 688px) 100vw, 688px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 688px; --smush-placeholder-aspect-ratio: 688/891;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-9f40831 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"9f40831\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Profª. Esp. Luanna Nascimento</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"15\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"15 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-3239f5a e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"3239f5a\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-ba11750 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"ba11750\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"688\" height=\"891\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-5.webp\" class=\"attachment-full size-full wp-image-41455 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-5.webp 688w, https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-5-232x300.webp 232w\" data-sizes=\"(max-width: 688px) 100vw, 688px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 688px; --smush-placeholder-aspect-ratio: 688/891;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-912a563 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"912a563\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Profª. Esp. Suzana  Macedo Soares</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"16\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"16 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-a7243ff e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"a7243ff\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-124e24c elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"124e24c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"688\" height=\"891\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-6.webp\" class=\"attachment-full size-full wp-image-41456 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-6.webp 688w, https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-6-232x300.webp 232w\" data-sizes=\"(max-width: 688px) 100vw, 688px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 688px; --smush-placeholder-aspect-ratio: 688/891;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-93886da jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"93886da\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Profª. Esp. Tânia Fukelmann Landau</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"17\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"17 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-40cf5b4 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"40cf5b4\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-3474864 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"3474864\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"688\" height=\"891\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-valeria.webp\" class=\"attachment-full size-full wp-image-41928 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-valeria.webp 688w, https://posphorte.com.br/wp-content/uploads/2022/07/professores-pikler-valeria-232x300.webp 232w\" data-sizes=\"(max-width: 688px) 100vw, 688px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 688px; --smush-placeholder-aspect-ratio: 688/891;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-99c89c5 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"99c89c5\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Prof.ª Me. Valéria Pasetchny</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"18\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"18 de 18\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-78f4252 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"78f4252\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-2250990 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"2250990\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"688\" height=\"891\" data-src=\"https://posphorte.com.br/wp-content/uploads/2022/07/Design-sem-nome.png\" class=\"attachment-full size-full wp-image-55146 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2022/07/Design-sem-nome.png 688w, https://posphorte.com.br/wp-content/uploads/2022/07/Design-sem-nome-232x300.png 232w\" data-sizes=\"(max-width: 688px) 100vw, 688px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 688px; --smush-placeholder-aspect-ratio: 688/891;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-adcab20 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"adcab20\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Prof.ª Esp. Denise Beraldo Valente</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t<div class=\"elementor-swiper-button elementor-swiper-button-prev\" role=\"button\" tabindex=\"0\" aria-label=\"Anterior\">\n\t\t\t\t<i aria-hidden=\"true\" class=\"eicon-chevron-left\"></i>\t\t\t</div>\n\t\t\t<div class=\"elementor-swiper-button elementor-swiper-button-next\" role=\"button\" tabindex=\"0\" aria-label=\"Próximo\">\n\t\t\t\t<i aria-hidden=\"true\" class=\"eicon-chevron-right\"></i>\t\t\t</div>\n\t\t\t\t\t<div class=\"swiper-pagination\"></div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-c6cff6a e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"c6cff6a\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-0779687 elementor-widget__width-initial elementor-widget-mobile__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"0779687\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">E você poderá aplicar os princípios piklerianos em escolas das redes pública e privada\n</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-7f06d7e e-con-full e-flex jltma-glass-effect-no e-con e-parent\" data-id=\"7f06d7e\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t<div class=\"elementor-element elementor-element-866d081 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"866d081\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-bb2e7a8 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"bb2e7a8\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><span style=\"font-weight: 400;\">Como a abordagem Pikler é uma filosofia, ela pode ser adaptada para uma variedade de contextos educacionais, como mostram os nossos alunos e ex-alunos:</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-f3c14f9 elementor-pagination-type-bullets elementor-arrows-position-inside elementor-pagination-position-outside jltma-glass-effect-no elementor-widget elementor-widget-n-carousel\" data-id=\"f3c14f9\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;carousel_items&quot;:[{&quot;slide_title&quot;:&quot;Slide #1&quot;,&quot;_id&quot;:&quot;45a2b6b&quot;},{&quot;slide_title&quot;:&quot;Slide #2&quot;,&quot;_id&quot;:&quot;c2b0972&quot;},{&quot;slide_title&quot;:&quot;Slide #3&quot;,&quot;_id&quot;:&quot;900eda2&quot;}],&quot;slides_to_show_tablet&quot;:&quot;2&quot;,&quot;slides_to_show_mobile&quot;:&quot;1&quot;,&quot;autoplay&quot;:&quot;yes&quot;,&quot;autoplay_speed&quot;:5000,&quot;pause_on_hover&quot;:&quot;yes&quot;,&quot;pause_on_interaction&quot;:&quot;yes&quot;,&quot;infinite&quot;:&quot;yes&quot;,&quot;speed&quot;:500,&quot;offset_sides&quot;:&quot;none&quot;,&quot;arrows&quot;:&quot;yes&quot;,&quot;pagination&quot;:&quot;bullets&quot;,&quot;image_spacing_custom&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;image_spacing_custom_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;image_spacing_custom_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}\" data-widget_type=\"nested-carousel.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"e-n-carousel swiper\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Carrossel\" dir=\"ltr\">\n\t\t\t<div class=\"swiper-wrapper\" aria-live=\"off\">\n\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"1\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"1 de 3\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-9430b72 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"9430b72\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-8b6edb3 jltma-glass-effect-no elementor-widget elementor-widget-video\" data-id=\"8b6edb3\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;youtube_url&quot;:&quot;https:\\/\\/youtu.be\\/z5sFiYw8H-I?si=1cZXHc9o3Iy1sEZ5&quot;,&quot;video_type&quot;:&quot;youtube&quot;,&quot;controls&quot;:&quot;yes&quot;}\" data-widget_type=\"video.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"elementor-wrapper elementor-open-inline\">\n\t\t\t<div class=\"elementor-video\"></div>\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-12e0441 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"12e0441\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Depoimento Aluna Rafaela Sampaio</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"2\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"2 de 3\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-403efc7 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"403efc7\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-b062b33 jltma-glass-effect-no elementor-widget elementor-widget-video\" data-id=\"b062b33\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;youtube_url&quot;:&quot;https:\\/\\/youtu.be\\/wrZ4t0rCSog?si=qqT89Lj9HKE2NOLV&quot;,&quot;video_type&quot;:&quot;youtube&quot;,&quot;controls&quot;:&quot;yes&quot;}\" data-widget_type=\"video.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"elementor-wrapper elementor-open-inline\">\n\t\t\t<div class=\"elementor-video\"></div>\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-a47eeea jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"a47eeea\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Depoimento da Diretora Patricia Torres</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\" data-slide=\"3\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"3 de 3\">\n\t\t\t\t\t\t\t<div class=\"elementor-element elementor-element-cbbee42 e-flex e-con-boxed jltma-glass-effect-no e-con e-child\" data-id=\"cbbee42\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-b9a9881 jltma-glass-effect-no elementor-widget elementor-widget-video\" data-id=\"b9a9881\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;youtube_url&quot;:&quot;https:\\/\\/youtu.be\\/JORIuDGFjjE?si=VP-X8B8yVHfSxY8y&quot;,&quot;video_type&quot;:&quot;youtube&quot;,&quot;controls&quot;:&quot;yes&quot;}\" data-widget_type=\"video.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"elementor-wrapper elementor-open-inline\">\n\t\t\t<div class=\"elementor-video\"></div>\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-0aa6b2f jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"0aa6b2f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Depoimento do Aluno - Pós Graduação em Educação Infantil numa perspectiva Pikleriana</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t<div class=\"elementor-swiper-button elementor-swiper-button-prev\" role=\"button\" tabindex=\"0\" aria-label=\"Anterior\">\n\t\t\t\t<i aria-hidden=\"true\" class=\"eicon-chevron-left\"></i>\t\t\t</div>\n\t\t\t<div class=\"elementor-swiper-button elementor-swiper-button-next\" role=\"button\" tabindex=\"0\" aria-label=\"Próximo\">\n\t\t\t\t<i aria-hidden=\"true\" class=\"eicon-chevron-right\"></i>\t\t\t</div>\n\t\t\t\t\t<div class=\"swiper-pagination\"></div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-535c7ca e-con-full e-flex jltma-glass-effect-no e-con e-parent\" data-id=\"535c7ca\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t<div class=\"elementor-element elementor-element-8122090 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"8122090\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-0b9ab1b elementor-widget__width-initial elementor-widget-mobile__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"0b9ab1b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Imagens exclusivas de alunos</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-d76bfcb elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"d76bfcb\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p style=\"text-align: left;\"><span style=\"font-weight: 400;\">Confira alguns momentos <br />dos nossos alunos em <br />aulas teóricas e práticas</span></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-385ee1c e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"385ee1c\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-a5aa0c9 jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"a5aa0c9\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"993\" height=\"927\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/08/imagens-pikler.png\" class=\"attachment-large size-large wp-image-24779 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/08/imagens-pikler.png 993w, https://posphorte.com.br/wp-content/uploads/2024/08/imagens-pikler-300x280.png 300w, https://posphorte.com.br/wp-content/uploads/2024/08/imagens-pikler-768x717.png 768w\" data-sizes=\"(max-width: 993px) 100vw, 993px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 993px; --smush-placeholder-aspect-ratio: 993/927;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-2098e10 e-con-full e-flex jltma-glass-effect-no e-con e-parent\" data-id=\"2098e10\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t<div class=\"elementor-element elementor-element-9c79317 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"9c79317\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-8fb4de6 elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"8fb4de6\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Sobre a Faculdade Phorte</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-71117ec jltma-glass-effect-no elementor-widget elementor-widget-text-editor\" data-id=\"71117ec\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>A Associação Phorte de Educação <strong>começou em 1996</strong>, com a Phorte Editora e, em 2007, <strong>expandiu suas atividades </strong>para incluir a <strong>Educação a Distância</strong>, tão necessária para o nova realidade educacional.</p><p>Em<strong> 2018</strong>, a <strong>faculdade Phorte foi inaugurada</strong>, oferecendo <strong>cursos extremamente relevantes</strong> e <strong>necessários</strong> para o <strong>mercado de trabalho</strong>, todos <strong>reconhecidos e certificados</strong> com notas altas pelo <strong>MEC</strong>. Posteriormente, os cursos de pós-graduação passaram a <strong>integrar a grade</strong> dessa grande instituição de ensino, <strong>recebendo as mesmas avaliações e prestígio</strong>.</p><p>Agora é a <strong>sua vez de fazer parte dessa instituição</strong> de ensino, que <strong>oferece um dos únicos cursos</strong> de pós-graduação <strong>na área da Educação Infantil Pikleriana </strong><strong>no Brasil.</strong></p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-7a6c030 e-con-full e-flex jltma-glass-effect-no e-con e-child\" data-id=\"7a6c030\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;slideshow&quot;,&quot;background_slideshow_gallery&quot;:[],&quot;background_slideshow_loop&quot;:&quot;yes&quot;,&quot;background_slideshow_slide_duration&quot;:5000,&quot;background_slideshow_slide_transition&quot;:&quot;fade&quot;,&quot;background_slideshow_transition_duration&quot;:500}\">\n\t\t\t\t<div class=\"elementor-element elementor-element-f66367f elementor-widget__width-initial jltma-glass-effect-no elementor-widget elementor-widget-image\" data-id=\"f66367f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" width=\"1024\" height=\"949\" data-src=\"https://posphorte.com.br/wp-content/uploads/2024/11/faculdade-final-1024x949.webp\" class=\"attachment-large size-large wp-image-23875 lazyload\" alt=\"\" data-srcset=\"https://posphorte.com.br/wp-content/uploads/2024/11/faculdade-final-1024x949.webp 1024w, https://posphorte.com.br/wp-content/uploads/2024/11/faculdade-final-300x278.webp 300w, https://posphorte.com.br/wp-content/uploads/2024/11/faculdade-final-768x712.webp 768w, https://posphorte.com.br/wp-content/uploads/2024/11/faculdade-final.webp 1276w\" data-sizes=\"(max-width: 1024px) 100vw, 1024px\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==\" style=\"--smush-placeholder-width: 1024px; --smush-placeholder-aspect-ratio: 1024/949;\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-2c4ff58 e-flex e-con-boxed jltma-glass-effect-no e-con e-parent\" data-id=\"2c4ff58\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t<div class=\"elementor-element elementor-element-a3eddf2 jltma-glass-effect-no elementor-widget elementor-widget-heading\" data-id=\"a3eddf2\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">Ainda tem dúvidas? Fale com nosso time pelo Whatsapp!</h2>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-6b8f17c elementor-align-center jltma-glass-effect-no elementor-widget elementor-widget-button\" data-id=\"6b8f17c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<div class=\"elementor-button-wrapper\">\n\t\t\t\t\t<a class=\"elementor-button elementor-button-link elementor-size-sm\" href=\"https://api.whatsapp.com/send/?phone=551122221222&#038;text=Olá%2CGostaria+de+saber+mais+sobre+os+cursos+de+Pós-graduação+da+Phorte.&#038;type=phone_number&#038;app_absent=0\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">FALAR COM UM DE NOSSOS ESPECIALISTAS</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t",
+   "protected": false
+  },
+  "featured_media": 10862,
+  "template": "elementor_header_footer",
+  "pos_graduacao": [
+   41,
+   170,
+   108,
+   176
+  ],
+  "class_list": [
+   "post-2101",
+   "pos-graduacao",
+   "type-pos-graduacao",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "pos_graduacao-educacao-ao-vivo-online",
+   "pos_graduacao-fisioterapia-ao-vivo-online",
+   "pos_graduacao-medicina-ao-vivo-online",
+   "pos_graduacao-psicologia-ao-vivo-online"
+  ],
+  "acf": [],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Educação Infantil numa Perspectiva Pikleriana - Faculdade Phorte</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/\" />\n<meta property=\"og:locale\" content=\"pt_BR\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Educação Infantil numa Perspectiva Pikleriana - Faculdade Phorte\" />\n<meta property=\"og:description\" content=\"Educação Infantil numa Perspectiva Pikleriana Capacite-se para cuidar, respeitando o ritmo natural das crianças, e diferencie a sua prática dos métodos tradicionais. Inscrições abertas para a turma 2027/01 últimas 10 vagas Início em 13/03/2027 Faça sua Inscrição! Carga Horária: 380h/18 meses Modalidade: Ao vivo / Online Curso reconhecido pelo MEC Ao Vivo/Online 36 encontros ministrados [&hellip;]\" />\n<meta property=\"og:url\" content=\"https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/\" />\n<meta property=\"og:site_name\" content=\"Faculdade Phorte\" />\n<meta property=\"article:modified_time\" content=\"2026-11-11T21:38:20+00:00\" />\n<meta property=\"og:image\" content=\"https://posphorte.com.br/wp-content/uploads/2022/07/Pikler--scaled.jpg\" />\n\t<meta property=\"og:image:width\" content=\"2560\" />\n\t<meta property=\"og:image:height\" content=\"1707\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Est. tempo de leitura\" />\n\t<meta name=\"twitter:data1\" content=\"25 minutos\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/posphorte.com.br\\/pos-graduacao\\/educacao-infantil-numa-perspectiva-pikleriana\\/\",\"url\":\"https:\\/\\/posphorte.com.br\\/pos-graduacao\\/educacao-infantil-numa-perspectiva-pikleriana\\/\",\"name\":\"Educação Infantil numa Perspectiva Pikleriana - Faculdade Phorte\",\"isPartOf\":{\"@id\":\"https:\\/\\/posphorte.com.br\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/posphorte.com.br\\/pos-graduacao\\/educacao-infantil-numa-perspectiva-pikleriana\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/posphorte.com.br\\/pos-graduacao\\/educacao-infantil-numa-perspectiva-pikleriana\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/posphorte.com.br\\/wp-content\\/uploads\\/2022\\/07\\/Pikler--scaled.jpg\",\"datePublished\":\"2022-07-28T16:28:44+00:00\",\"dateModified\":\"2026-11-11T21:38:20+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/posphorte.com.br\\/pos-graduacao\\/educacao-infantil-numa-perspectiva-pikleriana\\/#breadcrumb\"},\"inLanguage\":\"pt-BR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/posphorte.com.br\\/pos-graduacao\\/educacao-infantil-numa-perspectiva-pikleriana\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"pt-BR\",\"@id\":\"https:\\/\\/posphorte.com.br\\/pos-graduacao\\/educacao-infantil-numa-perspectiva-pikleriana\\/#primaryimage\",\"url\":\"https:\\/\\/posphorte.com.br\\/wp-content\\/uploads\\/2022\\/07\\/Pikler--scaled.jpg\",\"contentUrl\":\"https:\\/\\/posphorte.com.br\\/wp-content\\/uploads\\/2022\\/07\\/Pikler--scaled.jpg\",\"width\":2560,\"height\":1707,\"caption\":\"Pos graduação em educação infantil numa perspectiva pikleriana\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/posphorte.com.br\\/pos-graduacao\\/educacao-infantil-numa-perspectiva-pikleriana\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Início\",\"item\":\"https:\\/\\/posphorte.com.br\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Pós Graduações\",\"item\":\"https:\\/\\/posphorte.com.br\\/pos-graduacao\\/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Educação Infantil numa Perspectiva Pikleriana\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/posphorte.com.br\\/#website\",\"url\":\"https:\\/\\/posphorte.com.br\\/\",\"name\":\"Faculdade Phorte Pós Graduação\",\"description\":\"Pós-graduação e MBA com conteúdos práticos para a implementação imediata na sua rotina profissional\",\"publisher\":{\"@id\":\"https:\\/\\/posphorte.com.br\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/posphorte.com.br\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"pt-BR\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/posphorte.com.br\\/#organization\",\"name\":\"Faculdade Phorte\",\"alternateName\":\"Pós Graduação Phorte\",\"url\":\"https:\\/\\/posphorte.com.br\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"pt-BR\",\"@id\":\"https:\\/\\/posphorte.com.br\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/posphorte.com.br\\/wp-content\\/uploads\\/2022\\/01\\/Logo_Faculdade-Phorte1.png\",\"contentUrl\":\"https:\\/\\/posphorte.com.br\\/wp-content\\/uploads\\/2022\\/01\\/Logo_Faculdade-Phorte1.png\",\"width\":300,\"height\":150,\"caption\":\"Faculdade Phorte\"},\"image\":{\"@id\":\"https:\\/\\/posphorte.com.br\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+   "title": "Educação Infantil numa Perspectiva Pikleriana - Faculdade Phorte",
+   "robots": {
+    "index": "index",
+    "follow": "follow",
+    "max-snippet": "max-snippet:-1",
+    "max-image-preview": "max-image-preview:large",
+    "max-video-preview": "max-video-preview:-1"
+   },
+   "canonical": "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/",
+   "og_locale": "pt_BR",
+   "og_type": "article",
+   "og_title": "Educação Infantil numa Perspectiva Pikleriana - Faculdade Phorte",
+   "og_description": "Educação Infantil numa Perspectiva Pikleriana Capacite-se para cuidar, respeitando o ritmo natural das crianças, e diferencie a sua prática dos métodos tradicionais. Inscrições abertas para a turma 2027/01 últimas 10 vagas Início em 13/03/2027 Faça sua Inscrição! Carga Horária: 380h/18 meses Modalidade: Ao vivo / Online Curso reconhecido pelo MEC Ao Vivo/Online 36 encontros ministrados [&hellip;]",
+   "og_url": "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/",
+   "og_site_name": "Faculdade Phorte",
+   "article_modified_time": "2026-11-11T21:38:20+00:00",
+   "og_image": [
+    {
+     "width": 2560,
+     "height": 1707,
+     "url": "https://posphorte.com.br/wp-content/uploads/2022/07/Pikler--scaled.jpg",
+     "type": "image/jpeg"
+    }
+   ],
+   "twitter_card": "summary_large_image",
+   "twitter_misc": {
+    "Est. tempo de leitura": "25 minutos"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "@id": "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/",
+      "url": "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/",
+      "name": "Educação Infantil numa Perspectiva Pikleriana - Faculdade Phorte",
+      "isPartOf": {
+       "@id": "https://posphorte.com.br/#website"
+      },
+      "primaryImageOfPage": {
+       "@id": "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/#primaryimage"
+      },
+      "image": {
+       "@id": "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/#primaryimage"
+      },
+      "thumbnailUrl": "https://posphorte.com.br/wp-content/uploads/2022/07/Pikler--scaled.jpg",
+      "datePublished": "2022-07-28T16:28:44+00:00",
+      "dateModified": "2026-11-11T21:38:20+00:00",
+      "breadcrumb": {
+       "@id": "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/#breadcrumb"
+      },
+      "inLanguage": "pt-BR",
+      "potentialAction": [
+       {
+        "@type": "ReadAction",
+        "target": [
+         "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ImageObject",
+      "inLanguage": "pt-BR",
+      "@id": "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/#primaryimage",
+      "url": "https://posphorte.com.br/wp-content/uploads/2022/07/Pikler--scaled.jpg",
+      "contentUrl": "https://posphorte.com.br/wp-content/uploads/2022/07/Pikler--scaled.jpg",
+      "width": 2560,
+      "height": 1707,
+      "caption": "Pos graduação em educação infantil numa perspectiva pikleriana"
+     },
+     {
+      "@type": "BreadcrumbList",
+      "@id": "https://posphorte.com.br/pos-graduacao/educacao-infantil-numa-perspectiva-pikleriana/#breadcrumb",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://posphorte.com.br/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Pós Graduações",
+        "item": "https://posphorte.com.br/pos-graduacao/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Educação Infantil numa Perspectiva Pikleriana"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://posphorte.com.br/#website",
+      "url": "https://posphorte.com.br/",
+      "name": "Faculdade Phorte Pós Graduação",
+      "description": "Pós-graduação e MBA com conteúdos práticos para a implementação imediata na sua rotina profissional",
+      "publisher": {
+       "@id": "https://posphorte.com.br/#organization"
+      },
+      "potentialAction": [
+       {
+        "@type": "SearchAction",
+        "target": {
+         "@type": "EntryPoint",
+         "urlTemplate": "https://posphorte.com.br/?s={search_term_string}"
+        },
+        "query-input": {
+         "@type": "PropertyValueSpecification",
+         "valueRequired": true,
+         "valueName": "search_term_string"
+        }
+       }
+      ],
+      "inLanguage": "pt-BR"
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://posphorte.com.br/#organization",
+      "name": "Faculdade Phorte",
+      "alternateName": "Pós Graduação Phorte",
+      "url": "https://posphorte.com.br/",
+      "logo": {
+       "@type": "ImageObject",
+       "inLanguage": "pt-BR",
+       "@id": "https://posphorte.com.br/#/schema/logo/image/",
+       "url": "https://posphorte.com.br/wp-content/uploads/2022/01/Logo_Faculdade-Phorte1.png",
+       "contentUrl": "https://posphorte.com.br/wp-content/uploads/2022/01/Logo_Faculdade-Phorte1.png",
+       "width": 300,
+       "height": 150,
+       "caption": "Faculdade Phorte"
+      },
+      "image": {
+       "@id": "https://posphorte.com.br/#/schema/logo/image/"
+      }
+     }
+    ]
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://posphorte.com.br/wp-json/wp/v2/pos-graduacao/2101",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://posphorte.com.br/wp-json/wp/v2/pos-graduacao"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://posphorte.com.br/wp-json/wp/v2/types/pos-graduacao"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 207,
+     "href": "https://posphorte.com.br/wp-json/wp/v2/pos-graduacao/2101/revisions"
+    }
+   ],
+   "predecessor-version": [
+    {
+     "id": 64053,
+     "href": "https://posphorte.com.br/wp-json/wp/v2/pos-graduacao/2101/revisions/64053"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://posphorte.com.br/wp-json/wp/v2/media/10862"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://posphorte.com.br/wp-json/wp/v2/media?parent=2101"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "pos_graduacao",
+     "embeddable": true,
+     "href": "https://posphorte.com.br/wp-json/wp/v2/pos_graduacao?post=2101"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ "elementor_tree_staged": {
+  "elements": [
+   {
+    "id": "e7f997f",
+    "elType": "e-flexbox",
+    "title": "nova pagina"
+   },
+   {
+    "id": "53750f0",
+    "elType": "container",
+    "title": "HEADER",
+    "elements": [
+     {
+      "id": "22ab6a4",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "624b467",
+        "elType": "container",
+        "title": "text",
+        "elements": [
+         {
+          "id": "2c79969",
+          "elType": "widget",
+          "widgetType": "heading",
+          "title": "Título"
+         },
+         {
+          "id": "f3aad05",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "title": "Editor de texto"
+         },
+         {
+          "id": "fc68a27",
+          "elType": "container",
+          "title": "turma limite",
+          "elements": [
+           {
+            "id": "9438487",
+            "elType": "widget",
+            "widgetType": "button",
+            "title": "Botão"
+           },
+           {
+            "id": "ed6be0c",
+            "elType": "widget",
+            "widgetType": "button",
+            "title": "Botão"
+           }
+          ]
+         },
+         {
+          "id": "adf2a8d",
+          "elType": "container",
+          "title": "Contêiner",
+          "elements": [
+           {
+            "id": "0eb5ec2",
+            "elType": "widget",
+            "widgetType": "heading",
+            "title": "Título"
+           },
+           {
+            "id": "c89db45",
+            "elType": "widget",
+            "widgetType": "text-editor",
+            "title": "Editor de texto"
+           }
+          ]
+         },
+         {
+          "id": "fe0eed0",
+          "elType": "container",
+          "title": "Contêiner",
+          "elements": [
+           {
+            "id": "99d0668",
+            "elType": "widget",
+            "widgetType": "button",
+            "title": "Botão"
+           },
+           {
+            "id": "a14095a",
+            "elType": "widget",
+            "widgetType": "heading",
+            "title": "Título"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "4542651",
+      "elType": "container",
+      "title": "img",
+      "elements": [
+       {
+        "id": "42848d5",
+        "elType": "widget",
+        "widgetType": "image",
+        "title": "Imagem"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "5034fb5",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "ee82b8d",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "a98a2c2",
+        "elType": "widget",
+        "widgetType": "icon-box",
+        "title": "Caixa de ícone"
+       }
+      ]
+     },
+     {
+      "id": "631f824",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "15ddf3b",
+        "elType": "widget",
+        "widgetType": "icon-box",
+        "title": "Caixa de ícone"
+       }
+      ]
+     },
+     {
+      "id": "93099dc",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "542fbfa",
+        "elType": "widget",
+        "widgetType": "icon-box",
+        "title": "Caixa de ícone"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "e275ef9",
+    "elType": "container",
+    "title": "a",
+    "elements": [
+     {
+      "id": "e4a2801",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "7e9d62f",
+        "elType": "widget",
+        "widgetType": "image",
+        "title": "Imagem"
+       }
+      ]
+     },
+     {
+      "id": "c54076b",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "97022aa",
+        "elType": "widget",
+        "widgetType": "heading",
+        "title": "Título"
+       },
+       {
+        "id": "3bec4cd",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Editor de texto"
+       },
+       {
+        "id": "c9ca64c",
+        "elType": "widget",
+        "widgetType": "heading",
+        "title": "Título"
+       },
+       {
+        "id": "aa85beb",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Editor de texto"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "979b46e",
+    "elType": "container",
+    "title": "aula inaugural",
+    "elements": [
+     {
+      "id": "50d699b",
+      "elType": "widget",
+      "widgetType": "menu-anchor",
+      "title": "Âncora do menu"
+     },
+     {
+      "id": "237a18b",
+      "elType": "widget",
+      "widgetType": "html",
+      "title": "HTML"
+     }
+    ]
+   },
+   {
+    "id": "fc270b3",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "55bc1b1",
+      "elType": "widget",
+      "widgetType": "heading",
+      "title": "Título"
+     }
+    ]
+   },
+   {
+    "id": "0245cf9",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "f4481ad",
+      "elType": "widget",
+      "widgetType": "heading",
+      "title": "Título"
+     },
+     {
+      "id": "6d04193",
+      "elType": "widget",
+      "widgetType": "text-editor",
+      "title": "Editor de texto"
+     }
+    ]
+   },
+   {
+    "id": "e419bcc",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "aa835d4",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "8eef178",
+        "elType": "widget",
+        "widgetType": "image",
+        "title": "Imagem"
+       }
+      ]
+     },
+     {
+      "id": "214b040",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "02d8bd5",
+        "elType": "widget",
+        "widgetType": "heading",
+        "title": "Título"
+       },
+       {
+        "id": "6e7a3c9",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Editor de texto"
+       },
+       {
+        "id": "990f7fe",
+        "elType": "widget",
+        "widgetType": "nested-tabs",
+        "title": "Abas",
+        "elements": [
+         {
+          "id": "c450306",
+          "elType": "container",
+          "title": "Aba Nº 1",
+          "elements": [
+           {
+            "id": "d115631",
+            "elType": "widget",
+            "widgetType": "text-editor",
+            "title": "Editor de texto"
+           }
+          ]
+         },
+         {
+          "id": "96bec50",
+          "elType": "container",
+          "title": "Aba Nº 2",
+          "elements": [
+           {
+            "id": "73ec786",
+            "elType": "container",
+            "title": "Contêiner",
+            "elements": [
+             {
+              "id": "660e970",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "title": "Editor de texto"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "d3c1738",
+          "elType": "container",
+          "title": "Aba Nº 3",
+          "elements": [
+           {
+            "id": "f090c88",
+            "elType": "widget",
+            "widgetType": "text-editor",
+            "title": "Editor de texto"
+           }
+          ]
+         },
+         {
+          "id": "cf1ef7d",
+          "elType": "container",
+          "title": "Aba Nº 4",
+          "elements": [
+           {
+            "id": "03773c7",
+            "elType": "widget",
+            "widgetType": "text-editor",
+            "title": "Editor de texto"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "e9a761f",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "63a4d27",
+      "elType": "widget",
+      "widgetType": "heading",
+      "title": "Título"
+     }
+    ]
+   },
+   {
+    "id": "f3be471",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "702b167",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "017f9f0",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Editor de texto"
+       }
+      ]
+     },
+     {
+      "id": "ab3a75b",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "a46f5c1",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Editor de texto"
+       }
+      ]
+     },
+     {
+      "id": "5c6668a",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "8310caf",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Editor de texto"
+       }
+      ]
+     },
+     {
+      "id": "826a62b",
+      "elType": "container",
+      "title": "Contêiner",
+      "elements": [
+       {
+        "id": "ed97fdd",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Editor de texto"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "7d67284",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "00649a6",
+      "elType": "widget",
+      "widgetType": "heading",
+      "title": "Título"
+     }
+    ]
+   },
+   {
+    "id": "9ba6c84",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "0fc9cc5",
+      "elType": "widget",
+      "widgetType": "nested-carousel",
+      "title": "Carrossel",
+      "elements": [
+       {
+        "id": "cc6826b",
+        "title": "Slide #3"
+       },
+       {
+        "id": "18477ba",
+        "title": "Slide #4"
+       },
+       {
+        "id": "0edfbc8",
+        "title": "Slide #5"
+       },
+       {
+        "id": "40bffd5",
+        "title": "Slide #6"
+       },
+       {
+        "id": "c155eb2",
+        "title": "Slide #1"
+       },
+       {
+        "id": "faad6b9",
+        "title": "Slide #2"
+       },
+       {
+        "id": "8dca0c4",
+        "title": "Slide #7"
+       },
+       {
+        "id": "ed03627",
+        "title": "Slide #8"
+       },
+       {
+        "id": "79d9f37",
+        "title": "Slide #9 (image, heading, nested-accordion 9af02d5)"
+       }
+      ],
+      "_note": "cada slide 1-8: image + heading + heading + text-editor (docentes)"
+     }
+    ]
+   },
+   {
+    "id": "50f56e8",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "fb84844",
+      "elType": "widget",
+      "widgetType": "button",
+      "title": "Botão"
+     }
+    ]
+   },
+   {
+    "id": "93c8aeb",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "8c8431f",
+      "elType": "container",
+      "elements": [
+       {
+        "id": "289cc86",
+        "widgetType": "heading"
+       },
+       {
+        "id": "98cc6a7",
+        "widgetType": "text-editor"
+       }
+      ]
+     },
+     {
+      "id": "b46f280",
+      "elType": "container",
+      "elements": [
+       {
+        "id": "f822a1a",
+        "widgetType": "image"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "732e143",
+    "elType": "container",
+    "title": "Contêiner",
+    "elements": [
+     {
+      "id": "5e40dc4",
+      "elType": "container",
+      "elements": [
+       {
+        "id": "c63695d",
+        "widgetType": "price-table",
+        "title": "Tabela de preços"
+       }
+      ]
+     },
+     {
+      "id": "3881ab4",
+      "elType": "container",
+      "elements": [
+       {
+        "id": "195f61c",
+        "widgetType": "heading"
+       },
+       {
+        "id": "80cb214",
+        "widgetType": "text-editor"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "789cc83",
+    "elType": "container",
+    "elements": [
+     {
+      "id": "bb75dff",
+      "widgetType": "heading"
+     }
+    ]
+   },
+   {
+    "id": "2e0475e",
+    "elType": "container",
+    "elements": [
+     {
+      "id": "3f6930d",
+      "widgetType": "nested-carousel",
+      "title": "Carrossel",
+      "_note": "18 slides (acfb937,5d8f05a,1bc5374,116bb4e,d148da9,061f41a,e528c8f,6f6449b,bcfa3c9,c2ce13e,65198b7,814ca45,525cbdf,b6807e5,3239f5a,a7243ff,40cf5b4,78f4252), cada um image + heading"
+     }
+    ]
+   },
+   {
+    "id": "c6cff6a",
+    "elType": "container",
+    "elements": [
+     {
+      "id": "0779687",
+      "widgetType": "heading"
+     }
+    ]
+   },
+   {
+    "id": "7f06d7e",
+    "elType": "container",
+    "elements": [
+     {
+      "id": "866d081",
+      "elType": "container",
+      "elements": [
+       {
+        "id": "bb2e7a8",
+        "widgetType": "text-editor"
+       },
+       {
+        "id": "f3c14f9",
+        "widgetType": "nested-carousel",
+        "_note": "3 slides (9430b72,403efc7,cbbee42), cada um video + heading"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "535c7ca",
+    "elType": "container",
+    "elements": [
+     {
+      "id": "8122090",
+      "elements": [
+       {
+        "id": "0b9ab1b",
+        "widgetType": "heading"
+       },
+       {
+        "id": "d76bfcb",
+        "widgetType": "text-editor"
+       }
+      ]
+     },
+     {
+      "id": "385ee1c",
+      "elements": [
+       {
+        "id": "a5aa0c9",
+        "widgetType": "image"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2098e10",
+    "elType": "container",
+    "elements": [
+     {
+      "id": "9c79317",
+      "elements": [
+       {
+        "id": "8fb4de6",
+        "widgetType": "heading"
+       },
+       {
+        "id": "71117ec",
+        "widgetType": "text-editor"
+       }
+      ]
+     },
+     {
+      "id": "7a6c030",
+      "elements": [
+       {
+        "id": "f66367f",
+        "widgetType": "image"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2c4ff58",
+    "elType": "container",
+    "elements": [
+     {
+      "id": "a3eddf2",
+      "widgetType": "heading"
+     },
+     {
+      "id": "6b8f17c",
+      "widgetType": "button",
+      "title": "Botão"
+     }
+    ]
+   }
+  ],
+  "staged": true
+ },
+ "elementor_content_staged": {
+  "e7f997f": {
+   "id": "e7f997f",
+   "elType": "e-flexbox",
+   "title": "nova pagina",
+   "editor_settings": {
+    "name": "nova pagina"
+   },
+   "settings": {
+    "classes": [
+     "e-2146580"
+    ]
+   },
+   "styles": {
+    "__style_id": "e-2146580",
+    "css": "flex-direction: column;"
+   },
+   "tag": "div"
+  },
+  "_sampled": [
+   "53750f0",
+   "5034fb5",
+   "e275ef9",
+   "979b46e"
+  ],
+  "_result": "Para todos os widgets/containers V3 amostrados, include_content=true retorna settings:{} e styles.css:\"\" (a ferramenta MCP não expõe configurações de widgets V3 desta página). Os demais elementos de nível superior não foram consultados individualmente porque retornariam a mesma árvore sem configurações; a estrutura completa está em elementor_tree_staged."
+ },
+ "ctas_and_integrations": {
+  "links": [
+   {
+    "href": "https://inscricao.posphorte.com.br/inscricao/pre-cadastro/educacao-infantil-numa-perspectiva-pikleriana/4740/1",
+    "text": "Faça sua Inscrição!",
+    "is_button": true
+   },
+   {
+    "href": "https://api.whatsapp.com/send/?phone=551122221222&text=Olá%2CGostaria+de+saber+mais+sobre+os+cursos+de+Pós-graduação+da+Phorte.&type=phone_number&app_absent=0",
+    "text": "FALAR COM UM DE NOSSOS ESPECIALISTAS",
+    "is_button": true
+   }
+  ],
+  "integrations": {
+   "forms": [],
+   "iframes": [],
+   "scripts": [],
+   "youtube_ids": [],
+   "elementor_video_settings": [
+    "youtube_url\":\"https:\\/\\/youtu.be\\/JORIuDGFjjE?si=VP-X8B8yVHfSxY8y\"",
+    "youtube_url\":\"https:\\/\\/youtu.be\\/wrZ4t0rCSog?si=qqT89Lj9HKE2NOLV\"",
+    "youtube_url\":\"https:\\/\\/youtu.be\\/z5sFiYw8H-I?si=1cZXHc9o3Iy1sEZ5\""
+   ]
+  }
+ }
+}
