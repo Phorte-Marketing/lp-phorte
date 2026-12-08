@@ -1,0 +1,60 @@
+# Publicação da vitrine no GitHub Pages a cada merge na main.
+# Publica só a pasta montada por scripts/montar-vitrine.ps1 (páginas e os arquivos que elas usam), nunca o
+# repositório inteiro, e só depois de o verificador aprovar essa pasta.
+#
+# Pré-requisito (uma vez, feito pelo administrador): Settings → Pages → Source = "GitHub Actions".
+# Enquanto a fonte for "Deploy from a branch", o GitHub publica a main inteira por conta própria e este workflow
+# falha no passo de publicação.
+name: Publicar vitrine
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    name: montar e verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Baixar a main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Montar a vitrine
+        shell: pwsh
+        run: ./scripts/montar-vitrine.ps1 -Destino "$env:RUNNER_TEMP/vitrine"
+
+      - name: Verificar exatamente o que vai ao ar
+        shell: pwsh
+        run: ./scripts/check-sensitive-data.ps1 -Caminho "$env:RUNNER_TEMP/vitrine" -SemGit
+
+      - name: Empacotar para o Pages
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/vitrine
+
+  publicar:
+    name: publicar
+    needs: montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: publicacao
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

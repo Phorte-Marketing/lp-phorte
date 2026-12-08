@@ -16,6 +16,14 @@
   Examina só os arquivos alterados em relação ao HEAD e os novos não ignorados (o que entraria no próximo commit).
   Sem esta chave examina o repositório inteiro (arquivos rastreados e novos não ignorados).
 
+.PARAMETER Base
+  Examina só os arquivos que mudaram entre esta referência do Git e o HEAD (o que um pull request traz). Usado no CI:
+  -Base 'HEAD^1' no commit de merge do PR. Também marca mudanças em áreas sensíveis (CI, scripts, skills, PHP,
+  pacotes Elementor) como AVISO.
+
+.PARAMETER SemGit
+  Examina a pasta inteira pelo sistema de arquivos, mesmo dentro de um repositório Git (para a pasta da vitrine).
+
 .PARAMETER Saida
   Opcional: grava o relatório em Markdown neste arquivo (também sem valores).
 
@@ -26,6 +34,8 @@
 param(
     [string]$Caminho,
     [switch]$ApenasAlteracoes,
+    [string]$Base,
+    [switch]$SemGit,
     [string]$Saida
 )
 $ErrorActionPreference = 'Stop'
@@ -35,9 +45,25 @@ if (-not (Test-Path -LiteralPath $Caminho -PathType Container)) {
     Write-Host "Pasta não encontrada: $Caminho" -ForegroundColor Red
     exit 2
 }
-$raiz = (Resolve-Path -LiteralPath $Caminho).Path.TrimEnd('\')
+$raiz = (Resolve-Path -LiteralPath $Caminho).Path.TrimEnd('\', '/')
+$sep = [System.IO.Path]::DirectorySeparatorChar
+$modoAlteracoes = [bool]($ApenasAlteracoes -or $Base)
 
-$pastasIgnoradas = '\\(\.git|\.t3-worktrees|node_modules|\.next|__pycache__|\.playwright-cli|\.visual-review)(\\|$)'
+$pastasIgnoradas = '[\\/](\.git|\.t3-worktrees|node_modules|\.next|__pycache__|\.playwright-cli|\.visual-review)([\\/]|$)'
+
+# Domínios de onde páginas podem carregar script, iframe, formulário ou envio de dados. Lista revisada pelo dono do
+# repositório (CODEOWNERS): incluir um domínio aqui é decisão de segurança, não de design.
+$dominiosPermitidos = @()
+$arqDominios = Join-Path $PSScriptRoot 'dominios-permitidos.txt'
+if (Test-Path -LiteralPath $arqDominios) {
+    $dominiosPermitidos = @([System.IO.File]::ReadAllLines($arqDominios) |
+        ForEach-Object { ($_ -replace '#.*$', '').Trim().ToLower() } | Where-Object { $_ })
+}
+function DominioPermitido([string]$h) {
+    $h = $h.ToLower().TrimEnd('.')
+    foreach ($d in $dominiosPermitidos) { if ($h -eq $d -or $h.EndsWith('.' + $d)) { return $true } }
+    return $false
+}
 $extTexto = '\.(html?|css|m?js|cjs|jsx?|tsx?|json|md|txt|ya?ml|xml|svg|csv|php|py|ps1|sh|ini|conf|toml|env|example|sample|liquid)$'
 $maxTextoBytes = 5MB
 $maxArquivoBytes = 50MB
@@ -82,6 +108,37 @@ $regras = @(
 )
 $reRegra = @{}
 foreach ($r in $regras) { $reRegra[$r.Id] = [regex]::new($r.Re, [System.Text.RegularExpressions.RegexOptions]::Compiled) }
+
+# Regras de código (porta dos fundos). Aplicam-se a páginas e scripts; algumas olham o domínio de destino.
+$host_ = '["'']?\s*(?:https?:)?//([A-Za-z0-9.-]+)'
+$regrasDominio = @(
+    @{ Id = 'SCRIPT-EXTERNO'; Sev = 'BLOQUEIA'; Re = '(?i)<script\b[^>]*?\bsrc\s*=\s*' + $host_; Msg = 'Script carregado de domínio fora de scripts/dominios-permitidos.txt: roda com acesso total à página.' },
+    @{ Id = 'FORM-EXTERNO'; Sev = 'BLOQUEIA'; Re = '(?i)<form\b[^>]*?\baction\s*=\s*' + $host_; Msg = 'Formulário envia dados para domínio fora da lista: risco de captura de dados (phishing).' },
+    @{ Id = 'ENVIO-DADOS'; Sev = 'BLOQUEIA'; Re = '(?i)(?:\bfetch|sendBeacon|\.open)\s*\(\s*(?:["''][A-Z]+["'']\s*,\s*)?' + $host_; Msg = 'Código envia ou busca dados em domínio fora da lista.' },
+    @{ Id = 'IFRAME-EXTERNO'; Sev = 'AVISO'; Re = '(?i)<iframe\b[^>]*?\bsrc\s*=\s*' + $host_; Msg = 'Iframe de domínio fora da lista: confira o que está sendo embutido.' },
+    @{ Id = 'REDIRECIONAMENTO'; Sev = 'AVISO'; Re = '(?i)(?:location(?:\.href)?\s*=|location\.(?:replace|assign)\s*\(|http-equiv\s*=\s*["'']?refresh[^>]*?url\s*=)\s*' + $host_; Msg = 'Redireciona o visitante para domínio fora da lista.' },
+    @{ Id = 'SRC-DINAMICO'; Sev = 'AVISO'; Re = '(?i)\.src\s*=\s*' + $host_; Msg = 'Código troca um src para domínio fora da lista (pode injetar script).' }
+)
+foreach ($r in $regrasDominio) { $reRegra[$r.Id] = [regex]::new($r.Re, [System.Text.RegularExpressions.RegexOptions]::Compiled) }
+
+$regrasWeb = @(
+    @{ Id = 'JS-PERIGOSO'; Sev = 'BLOQUEIA'; Re = '\beval\s*\(|\bnew\s+Function\s*\(|document\.write\s*\(\s*unescape|(?i)coin-?hive|cryptonight|crypto-?loot|webminer|minero\.cc'; Msg = 'Execução de texto como código (eval/new Function) ou mineração de criptomoeda.' },
+    @{ Id = 'JS-OFUSCADO'; Sev = 'AVISO'; Re = '\batob\s*\(|String\.fromCharCode\s*\(\s*\d+\s*(?:,\s*\d+\s*){8,}|(?:\\x[0-9A-Fa-f]{2}){12,}'; Msg = 'Código decodificado em tempo de execução (base64/char codes): confira o que ele faz.' },
+    @{ Id = 'RASTREADOR'; Sev = 'AVISO'; Re = '\bGTM-[A-Z0-9]{4,}\b|gtag\(\s*["'']config["'']\s*,\s*["''](?:G|AW|UA)-|fbq\(\s*["'']init|clarity\.ms/tag|static\.hotjar\.com|connect\.facebook\.net'; Msg = 'Rastreamento de produção (GTM/GA/Meta/Clarity/Hotjar) em protótipo: visitas ao protótipo entram nos dados reais.' }
+)
+foreach ($r in $regrasWeb) { $reRegra[$r.Id] = [regex]::new($r.Re, [System.Text.RegularExpressions.RegexOptions]::Compiled) }
+$extWeb = '(?i)\.(html?|m?js|cjs|jsx|tsx?|php|svg|vue|liquid)$'
+
+$reSvgAtivo = [regex]::new('(?i)<script\b|\son[a-z]+\s*=|javascript:')
+$rePhpPerigoso = [regex]::new('(?i)\b(?:eval|assert|create_function|shell_exec|exec|system|passthru|popen|proc_open|pcntl_exec|base64_decode|gzinflate|gzuncompress|str_rot13|wp_create_user|wp_insert_user|add_role|move_uploaded_file)\s*\(|set_role\s*\(\s*["'']administrator|\b(?:include|require)(?:_once)?\s*\(?\s*(?:\$_(?:GET|POST|REQUEST|COOKIE)|["'']https?://)')
+
+# Áreas em que uma mudança vai para produção ou muda o comportamento do CI e dos agentes: revisão obrigatória.
+$areasSensiveis = '^(\.github/|skills/|AGENTS\.md$|CLAUDE\.md$|\.claude/|\.codex/|\.gitignore$|\.gitattributes$|\.nojekyll$|SECURITY\.md$)|(^|/)(scripts|_tools|elementor|implementacao)/'
+$extBinario = '(?i)\.(exe|dll|so|dylib|bat|cmd|com|scr|msi|vbs|vbe|wsf|jar|apk|appimage|deb|rpm|lnk|hta|pif|reg)$'
+$extScriptLocal = '(?i)\.(ps1|psm1|sh|py|cjs)$'
+$extCompactado = '(?i)\.(zip|rar|7z|tar|gz|tgz)$'
+$pastasDeScripts = '^(skills/[^/]+/scripts/|\.github/)|(^|/)(scripts|_tools|elementor|implementacao)/'
+
 $reCpf = [regex]::new('\b\d{3}\.\d{3}\.\d{3}-\d{2}\b')
 $reEmail = [regex]::new('[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})')
 
@@ -94,22 +151,50 @@ function Add-Achado($sev, $regra, $arq, $linha, $msg, $valor) {
 $usouGit = $false
 $dentroGit = $false
 try { $dentroGit = ((& git -C $raiz rev-parse --is-inside-work-tree 2>$null) -eq 'true') } catch { }
+if ($SemGit) { $dentroGit = $false }
 if ($dentroGit) {
     $usouGit = $true
-    if ($ApenasAlteracoes) {
-        $lista = @(& git -C $raiz -c core.quotepath=false diff --name-only HEAD --relative) +
+    # Saída do git em UTF-8 (nomes com acento) também no Windows PowerShell 5.1.
+    $codificacaoAnterior = [Console]::OutputEncoding
+    try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
+    if ($Base) {
+        & git -C $raiz rev-parse --verify --quiet "$Base^{commit}" *> $null
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "Referência de base não encontrada no Git: $Base" -ForegroundColor Red
+            exit 2
+        }
+        $lista = @(& git -C $raiz -c core.quotepath=false diff --name-only --diff-filter=ACMRT --relative $Base HEAD)
+    }
+    elseif ($ApenasAlteracoes) {
+        $lista = @(& git -C $raiz -c core.quotepath=false diff --name-only --diff-filter=ACMRT HEAD --relative) +
                  @(& git -C $raiz -c core.quotepath=false ls-files --others --exclude-standard)
     }
     else {
         $lista = @(& git -C $raiz -c core.quotepath=false ls-files --cached --others --exclude-standard)
     }
-    $arquivos = @($lista | Where-Object { $_ } | Sort-Object -Unique |
-        ForEach-Object { Join-Path $raiz ($_ -replace '/', '\') } |
-        Where-Object { (Test-Path -LiteralPath $_ -PathType Leaf) -and ($_ -notmatch $pastasIgnoradas) } |
-        ForEach-Object { Get-Item -LiteralPath $_ -Force })
+    # Links simbólicos no Git (modo 120000) podem expor arquivos de fora da pasta publicada.
+    $simbolicos = @(& git -C $raiz -c core.quotepath=false ls-files -s | Where-Object { $_ -match '^120000 ' } |
+        ForEach-Object { ($_ -split "`t", 2)[1] })
+    try { [Console]::OutputEncoding = $codificacaoAnterior } catch { }
+
+    $lista = @($lista | Where-Object { $_ } | Sort-Object -Unique)
+    foreach ($s in $simbolicos) {
+        if ($s -and ((-not $modoAlteracoes) -or ($lista -contains $s))) {
+            Add-Achado 'BLOQUEIA' 'LINK-SIMBOLICO' $s 0 'Link simbólico: pode publicar arquivo de fora do repositório.' ''
+        }
+    }
+    $arquivos = New-Object System.Collections.Generic.List[object]
+    foreach ($item in $lista) {
+        if ($simbolicos -contains $item) { continue }
+        $cheio = Join-Path $raiz ($item -replace '/', $sep)
+        if ($cheio -match $pastasIgnoradas) { continue }
+        if (Test-Path -LiteralPath $cheio -PathType Leaf) { $arquivos.Add((Get-Item -LiteralPath $cheio -Force)) }
+        else { Add-Achado 'AVISO' 'NAO-LIDO' $item 0 'O Git lista este arquivo, mas ele não pôde ser aberto (nome com caractere especial ou caminho longo): revise à mão.' '' }
+    }
+    $arquivos = $arquivos.ToArray()
 }
-elseif ($ApenasAlteracoes) {
-    Write-Host 'A chave -ApenasAlteracoes exige um repositório Git.' -ForegroundColor Red
+elseif ($modoAlteracoes) {
+    Write-Host 'As chaves -ApenasAlteracoes e -Base exigem um repositório Git.' -ForegroundColor Red
     exit 2
 }
 else {
@@ -120,12 +205,31 @@ else {
 # O Windows pode devolver o caminho em forma curta (8.3) na raiz e longa nos itens: calcule a raiz pela forma dos itens.
 $raizItens = $raiz
 $primeiro = Get-ChildItem -LiteralPath $raiz -Force -ErrorAction SilentlyContinue | Select-Object -First 1
-if ($primeiro) { $raizItens = (Split-Path -Parent $primeiro.FullName).TrimEnd('\') }
+if ($primeiro) { $raizItens = (Split-Path -Parent $primeiro.FullName).TrimEnd('\', '/') }
 if ($arquivos.Count -gt 0 -and -not $arquivos[0].FullName.StartsWith($raizItens, [System.StringComparison]::OrdinalIgnoreCase)) { $raizItens = $raiz }
 
 $pastasInternasVistas = @{}
 foreach ($f in $arquivos) {
-    $rel = $f.FullName.Substring($raizItens.Length + 1)
+    $rel = $f.FullName.Substring($raizItens.Length + 1) -replace '\\', '/'
+
+    # 0. Tipo de arquivo e área do repositório
+    if ($f.Name -match $extBinario) {
+        Add-Achado 'BLOQUEIA' 'EXECUTAVEL' $rel 0 'Executável ou script do Windows: não tem lugar num repositório de páginas estáticas.' ''
+    }
+    elseif ($f.Name -match $extScriptLocal -and $rel -notmatch $pastasDeScripts) {
+        Add-Achado 'AVISO' 'SCRIPT-FORA-DO-LUGAR' $rel 0 'Script (PowerShell, shell, Python, Node) fora de scripts/: confira antes que alguém ou algum agente o execute.' ''
+    }
+    elseif ($f.Name -match $extCompactado) {
+        Add-Achado 'AVISO' 'COMPACTADO' $rel 0 'Arquivo compactado: o conteúdo não é examinado. Descompacte só o necessário ou guarde fora do repositório.' ''
+    }
+    if ($modoAlteracoes) {
+        if ($rel -match '(?i)\.php$') {
+            Add-Achado 'AVISO' 'PHP-ALTERADO' $rel 0 'Código PHP vai para o WordPress de produção: precisa de revisão do responsável técnico.' ''
+        }
+        elseif ($rel -match $areasSensiveis) {
+            Add-Achado 'AVISO' 'AREA-SENSIVEL' $rel 0 'Muda CI, scripts, skills de agente ou pacote que vai para produção: precisa de revisão do responsável técnico.' ''
+        }
+    }
 
     # 1. Tamanho
     if ($f.Length -gt $maxArquivoBytes) {
@@ -142,8 +246,8 @@ foreach ($f in $arquivos) {
     }
 
     # 3. Pastas de material interno
-    if ($rel -match '(?i)(^|\\)(clickup-attachments[^\\]*|[^\\]*takeout[^\\]*|[^\\]*-001|canva-exports)(\\|$)') {
-        $pasta = ($Matches[0]).Trim('\')
+    if ($rel -match '(?i)(^|/)(clickup-attachments[^/]*|[^/]*takeout[^/]*|[^/]*-001|canva-exports)(/|$)') {
+        $pasta = ($Matches[0]).Trim('/')
         if (-not $pastasInternasVistas.ContainsKey($pasta)) {
             $pastasInternasVistas[$pasta] = $true
             Add-Achado 'AVISO' 'MATERIAL-INTERNO' $rel 0 "Pasta '$pasta' parece exportação de anexo, Drive ou Canva: briefing e material interno não devem ir a repositório público." ''
@@ -151,10 +255,17 @@ foreach ($f in $arquivos) {
     }
 
     # 4. Conteúdo de texto
-    if ($f.FullName -eq $PSCommandPath) { continue }   # este script contém os próprios padrões
+    # Este script contém os próprios padrões (no CI ele roda de outra pasta, por isso também o caminho relativo).
+    if ($f.FullName -eq $PSCommandPath -or $rel -eq 'scripts/check-sensitive-data.ps1') { continue }
     if ($f.Extension -notmatch $extTexto -and $nome -notmatch '(?i)^\.env') { continue }
-    if ($f.Length -gt $maxTextoBytes) { continue }
+    if ($f.Length -gt $maxTextoBytes) {
+        if ($f.Name -match $extWeb) { Add-Achado 'AVISO' 'NAO-LIDO' $rel 0 'Página ou script acima de 5 MB: o conteúdo não foi examinado.' '' }
+        continue
+    }
     try { $linhas = [System.IO.File]::ReadAllLines($f.FullName) } catch { continue }
+    $ehWeb = $f.Name -match $extWeb
+    $ehSvg = $f.Name -match '(?i)\.svg$'
+    $ehPhp = $f.Name -match '(?i)\.php$'
 
     for ($i = 0; $i -lt $linhas.Length; $i++) {
         $linha = $linhas[$i]
@@ -166,6 +277,26 @@ foreach ($f in $arquivos) {
             if ($r.Ignorar -and $linha -match $r.Ignorar) { continue }
             if ($r.Id -in 'CREDENCIAL', 'TOKEN-NA-URL' -and $m.Value -match $placeholder) { continue }
             Add-Achado $r.Sev $r.Id $rel ($i + 1) $r.Msg $m.Value
+        }
+
+        if ($ehWeb) {
+            foreach ($r in $regrasDominio) {
+                foreach ($m in $reRegra[$r.Id].Matches($linha)) {
+                    $dest = $m.Groups[1].Value
+                    if (DominioPermitido $dest) { continue }
+                    Add-Achado $r.Sev $r.Id $rel ($i + 1) "$($r.Msg) Domínio: $dest." ''
+                }
+            }
+            foreach ($r in $regrasWeb) {
+                $m = $reRegra[$r.Id].Match($linha)
+                if ($m.Success) { Add-Achado $r.Sev $r.Id $rel ($i + 1) $r.Msg '' }
+            }
+        }
+        if ($ehSvg -and $reSvgAtivo.IsMatch($linha)) {
+            Add-Achado 'BLOQUEIA' 'SVG-ATIVO' $rel ($i + 1) 'SVG com script, evento (on...) ou javascript: — imagem que executa código.' ''
+        }
+        if ($ehPhp -and $rePhpPerigoso.IsMatch($linha)) {
+            Add-Achado 'BLOQUEIA' 'PHP-PERIGOSO' $rel ($i + 1) 'PHP com função típica de porta dos fundos (execução de comando, eval, decodificação, criação de usuário/administrador, include remoto).' ''
         }
 
         foreach ($m in $reCpf.Matches($linha)) {
@@ -190,7 +321,7 @@ $out = New-Object System.Collections.Generic.List[string]
 $out.Add("# Revisão de segurança")
 $out.Add("")
 $out.Add("- Pasta: ``$raiz``")
-$modo = if ($ApenasAlteracoes) { 'só alterações em relação ao HEAD' } elseif ($usouGit) { 'repositório inteiro (rastreados e novos não ignorados)' } else { 'pasta inteira' }
+$modo = if ($Base) { "só o que mudou em relação a $Base" } elseif ($ApenasAlteracoes) { 'só alterações em relação ao HEAD' } elseif ($usouGit) { 'repositório inteiro (rastreados e novos não ignorados)' } else { 'pasta inteira' }
 $out.Add("- Modo: $modo")
 $out.Add("- Arquivos examinados: $($arquivos.Count)")
 $out.Add("- Bloqueios: $($bloqueios.Count) · Avisos: $($avisos.Count)")
@@ -212,6 +343,25 @@ if ($achados.Count -eq 0) { $out.Add("Nenhuma ocorrência.") }
 $texto = $out -join "`r`n"
 Write-Host $texto
 if ($Saida) { [System.IO.File]::WriteAllText($Saida, $texto, (New-Object System.Text.UTF8Encoding($true))) }
+
+# No GitHub Actions: relatório no resumo da execução e cada achado marcado no arquivo do PR.
+if ($env:GITHUB_ACTIONS -eq 'true') {
+    if ($env:GITHUB_STEP_SUMMARY) {
+        [System.IO.File]::AppendAllText($env:GITHUB_STEP_SUMMARY, ($out -join "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
+    }
+    function Escapar([string]$s, [switch]$Propriedade) {
+        $s = $s -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+        if ($Propriedade) { $s = $s -replace ':', '%3A' -replace ',', '%2C' }
+        return $s
+    }
+    foreach ($a in $achados) {
+        $tipo = if ($a.Sev -eq 'BLOQUEIA') { 'error' } else { 'warning' }
+        $props = "file=$(Escapar $a.Arquivo -Propriedade)"
+        if ($a.Linha -gt 0) { $props += ",line=$($a.Linha)" }
+        $props += ",title=$(Escapar $a.Regra -Propriedade)"
+        Write-Host "::$tipo $props::$(Escapar $a.Msg)"
+    }
+}
 
 if ($bloqueios.Count -gt 0) {
     Write-Host "`nREVISÃO BLOQUEADA: $($bloqueios.Count) ocorrência(s)." -ForegroundColor Red

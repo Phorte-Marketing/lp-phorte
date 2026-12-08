@@ -1,0 +1,62 @@
+# Verificação de segurança de cada pull request.
+# Roda o verificador só no que o PR muda: segredos, dados pessoais, arquivos grandes e código que pode virar porta dos
+# fundos (script de domínio desconhecido, formulário que envia dados para fora, eval, SVG com script, PHP perigoso,
+# executáveis). Com bloqueio, o check fica vermelho e a regra da main impede o merge.
+#
+# Segurança deste próprio workflow:
+# - gatilho pull_request (nunca pull_request_target): PR de fork roda sem segredos e com token só de leitura;
+# - permissões mínimas (contents: read) e checkout sem guardar credencial;
+# - ações fixadas por SHA (o Dependabot propõe as atualizações);
+# - nenhum dado do PR (título, branch, corpo) é interpolado em comandos.
+name: Verificação de segurança
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar o código do PR
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      # No PR, o checkout é o commit de merge: HEAD^1 é a main atual, então o diff é exatamente o que o PR traz.
+      # O verificador e a lista de domínios vêm da main, não do PR: um PR não consegue afrouxar a própria verificação.
+      # (Só no primeiro PR, quando a main ainda tem a versão antiga sem -Base, usa a versão do PR.)
+      - name: Pegar o verificador da main
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          destino="$RUNNER_TEMP/verificador"
+          mkdir -p "$destino"
+          if git cat-file blob 'HEAD^1:scripts/check-sensitive-data.ps1' 2>/dev/null | grep -q 'SemGit'; then
+            git cat-file blob 'HEAD^1:scripts/check-sensitive-data.ps1' > "$destino/check-sensitive-data.ps1"
+            git cat-file blob 'HEAD^1:scripts/dominios-permitidos.txt' > "$destino/dominios-permitidos.txt"
+            echo "Usando o verificador da main."
+          else
+            cp scripts/check-sensitive-data.ps1 scripts/dominios-permitidos.txt "$destino/"
+            echo "::warning title=Verificador do PR::A main ainda não tem o verificador novo; usando a versão deste PR."
+          fi
+
+      - name: Revisar o que o PR muda
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: '& "$env:RUNNER_TEMP/verificador/check-sensitive-data.ps1" -Caminho $PWD -Base ''HEAD^1'''
+
+      - name: Revisar o repositório inteiro (execução manual)
+        if: github.event_name != 'pull_request'
+        shell: pwsh
+        run: ./scripts/check-sensitive-data.ps1

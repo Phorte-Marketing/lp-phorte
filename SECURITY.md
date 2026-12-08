@@ -27,8 +27,14 @@ O script examina os arquivos que o Git conhece (rastreados e novos não ignorado
 
 **BLOQUEIA** (corrija antes de `git add` ou `git push`): chave AWS, token do GitHub, Slack ou de modelo de IA, chave privada, webhook, JWT, credencial atribuída em texto (`api_key`, `secret`, `password`, `authorization` com valor), token na URL, chave de integração do RD Station, CPF com dígito verificador válido, nome de arquivo sensível (`.env`, `.pem`, `wp-config`, `.sql`, `.har`…) e arquivo acima de 50 MB.
 
+**BLOQUEIA também código que pode virar porta dos fundos:** script de domínio fora de `scripts/dominios-permitidos.txt`, formulário ou envio de dados para domínio fora da lista, `eval`/`new Function`, SVG com script, PHP com função típica de backdoor, executáveis e links simbólicos.
+
 **AVISO** (decida e registre, não bloqueia): chave do Google (só pode ficar se for de navegador, restrita por referência HTTP e a APIs específicas), embed de formulário RD Station de produção (o script `RDStationForms` com os identificadores reais; em protótipo use placeholder), e-mail que parece de pessoa, `.env.example` e pastas de material interno (`clickup-attachments*`, exportações do Drive e do Canva).
 
 Valores placeholder (`SEU_TOKEN_AQUI`, `exemplo`, `<...>`) não são acusados. A revisão manual continua obrigatória: nenhuma ferramenta automática identifica todos os tipos de segredo.
 
 Não faça `git add` ou `git push` enquanto a verificação apresentar bloqueios não justificados.
+
+## CI e publicação
+
+Todo pull request passa por esta mesma verificação no GitHub Actions, e a publicação leva ao ar só a pasta de vitrine. Regras, fluxo para quem não é técnico e configurações do GitHub: [`docs/seguranca/README.md`](./docs/seguranca/README.md).

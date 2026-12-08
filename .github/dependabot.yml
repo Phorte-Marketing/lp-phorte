@@ -1,0 +1,10 @@
+# Mantém as ações do GitHub (fixadas por SHA nos workflows) atualizadas. Os PRs do Dependabot mexem em .github/ e por
+# isso passam pela revisão do CODEOWNERS.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

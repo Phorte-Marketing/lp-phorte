@@ -1,0 +1,29 @@
+# Áreas em que uma mudança vai para produção, muda o CI ou muda o comportamento dos agentes de IA.
+# Com a regra da main exigindo "review from Code Owners", um PR que mexe nelas só entra com a aprovação abaixo.
+# Páginas de protótipo comuns não estão aqui: elas passam pela verificação automática e pela aprovação normal do PR.
+
+# CI, publicação e esta própria lista
+/.github/                   @srbunnie
+
+# Verificador, lista de domínios permitidos e scripts de geração
+/scripts/                   @srbunnie
+**/scripts/                 @srbunnie
+**/_tools/                  @srbunnie
+
+# Instruções que agentes (Claude, Codex) leem e seguem
+/skills/                    @srbunnie
+/AGENTS.md                  @srbunnie
+/CLAUDE.md                  @srbunnie
+/.claude/                   @srbunnie
+/.codex/                    @srbunnie
+
+# Código que é colado ou instalado no WordPress de produção
+**/elementor/               @srbunnie
+**/implementacao/           @srbunnie
+*.php                       @srbunnie
+
+# Regras do repositório
+/SECURITY.md                @srbunnie
+/docs/seguranca/            @srbunnie
+/.gitignore                 @srbunnie
+/.gitattributes             @srbunnie
