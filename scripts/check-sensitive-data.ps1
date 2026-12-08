@@ -133,7 +133,7 @@ $reSvgAtivo = [regex]::new('(?i)<script\b|\son[a-z]+\s*=|javascript:')
 $rePhpPerigoso = [regex]::new('(?i)\b(?:eval|assert|create_function|shell_exec|exec|system|passthru|popen|proc_open|pcntl_exec|base64_decode|gzinflate|gzuncompress|str_rot13|wp_create_user|wp_insert_user|add_role|move_uploaded_file)\s*\(|set_role\s*\(\s*["'']administrator|\b(?:include|require)(?:_once)?\s*\(?\s*(?:\$_(?:GET|POST|REQUEST|COOKIE)|["'']https?://)')
 
 # Áreas em que uma mudança vai para produção ou muda o comportamento do CI e dos agentes: revisão obrigatória.
-$areasSensiveis = '^(\.github/|skills/|AGENTS\.md$|CLAUDE\.md$|\.claude/|\.codex/|\.gitignore$|\.gitattributes$|\.nojekyll$|SECURITY\.md$)|(^|/)(scripts|_tools|elementor|implementacao)/'
+$areasSensiveis = '^(\.github/|skills/|AGENTS\.md$|CLAUDE\.md$|\.claude/|\.codex/|\.gitignore$|\.nojekyll$|SECURITY\.md$)|(^|/)(scripts|_tools|elementor|implementacao)/|(^|/)\.gitattributes$'
 $extBinario = '(?i)\.(exe|dll|so|dylib|bat|cmd|com|scr|msi|vbs|vbe|wsf|jar|apk|appimage|deb|rpm|lnk|hta|pif|reg)$'
 $extScriptLocal = '(?i)\.(ps1|psm1|sh|py|cjs)$'
 $extCompactado = '(?i)\.(zip|rar|7z|tar|gz|tgz)$'
@@ -221,6 +221,12 @@ foreach ($f in $arquivos) {
     }
     elseif ($f.Name -match $extCompactado) {
         Add-Achado 'AVISO' 'COMPACTADO' $rel 0 'Arquivo compactado: o conteúdo não é examinado. Descompacte só o necessário ou guarde fora do repositório.' ''
+    }
+    if ($f.Length -lt 1024) {
+        try { $cabeca = [System.IO.File]::ReadAllText($f.FullName) } catch { $cabeca = '' }
+        if ($cabeca.StartsWith('version https://git-lfs.github.com/spec/')) {
+            Add-Achado 'AVISO' 'LFS' $rel 0 'Arquivo guardado no Git LFS: o conteúdo real não é examinado aqui e o GitHub Pages não o publica. Material pesado vai para o acervo ou Drive.' ''
+        }
     }
     if ($modoAlteracoes) {
         if ($rel -match '(?i)\.php$') {

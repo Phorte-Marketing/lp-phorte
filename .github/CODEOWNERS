@@ -26,4 +26,4 @@
 /SECURITY.md                @srbunnie
 /docs/seguranca/            @srbunnie
 /.gitignore                 @srbunnie
-/.gitattributes             @srbunnie
+**/.gitattributes           @srbunnie

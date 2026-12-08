@@ -93,19 +93,28 @@ foreach ($linha in $rastreados) {
 
 # Buscadores: robots.txt e meta noindex em cada página que ainda não tem meta robots.
 [System.IO.File]::WriteAllText((Join-Path $Destino 'robots.txt'), "User-agent: *`nDisallow: /`n")
-$utf8Estrito = New-Object System.Text.UTF8Encoding($false, $true)
+# A inserção é feita nos bytes (Latin-1 mapeia cada byte para um caractere e volta igual): o resto do arquivo fica
+# idêntico, seja qual for a codificação. Ordem: depois de <head>, senão depois de <html>, senão depois do doctype,
+# senão no início (fragmento: o navegador põe a meta no <head> implícito). Uma meta robots existente sem "noindex"
+# (cópia de página de produção com "index, follow") não impede a nossa: vale a mais restritiva.
+$latin1 = [System.Text.Encoding]::GetEncoding(28591)
 $meta = '<meta name="robots" content="noindex, nofollow">'
+$pontos = @([regex]'(?i)<head(\s[^>]*)?>', [regex]'(?i)<html(\s[^>]*)?>', [regex]'(?i)<!doctype[^>]*>')
 $semNoindex = 0
 Get-ChildItem -LiteralPath $Destino -Recurse -File | Where-Object { $_.Extension -match '(?i)^\.html?$' } | ForEach-Object {
     $dados = [System.IO.File]::ReadAllBytes($_.FullName)
-    $temBom = $dados.Length -ge 3 -and $dados[0] -eq 0xEF -and $dados[1] -eq 0xBB -and $dados[2] -eq 0xBF
-    $inicio = if ($temBom) { 3 } else { 0 }
-    try { $html = $utf8Estrito.GetString($dados, $inicio, $dados.Length - $inicio) } catch { $semNoindex++; return }
-    if ($html -match '(?i)<meta[^>]+name\s*=\s*["'']?robots') { return }
-    $re = [regex]'(?i)<head(\s[^>]*)?>'
-    if (-not $re.IsMatch($html)) { $semNoindex++; return }
-    $html = $re.Replace($html, { param($m) $m.Value + $meta }, 1)
-    [System.IO.File]::WriteAllText($_.FullName, $html, (New-Object System.Text.UTF8Encoding($temBom)))
+    if ($dados.Length -ge 2 -and (($dados[0] -eq 0xFF -and $dados[1] -eq 0xFE) -or ($dados[0] -eq 0xFE -and $dados[1] -eq 0xFF))) { $semNoindex++; return }
+    $html = $latin1.GetString($dados)
+    if ($html -match '(?i)<meta[^>]+name\s*=\s*["'']?robots["'']?[^>]*noindex') { return }
+    $feito = $false
+    foreach ($re in $pontos) {
+        if ($re.IsMatch($html)) { $html = $re.Replace($html, { param($m) $m.Value + $meta }, 1); $feito = $true; break }
+    }
+    if (-not $feito) {
+        $bom = [string][char]0xEF + [char]0xBB + [char]0xBF
+        if ($html.StartsWith($bom)) { $html = $bom + $meta + "`n" + $html.Substring(3) } else { $html = $meta + "`n" + $html }
+    }
+    [System.IO.File]::WriteAllBytes($_.FullName, $latin1.GetBytes($html))
 }
 
 # Relatório
@@ -115,7 +124,7 @@ $out.Add('')
 $out.Add("- Destino: ``$Destino``")
 $out.Add(('- Arquivos publicados: {0:N0} ({1:N1} MB)' -f $cont.copiados, ($bytes / 1MB)))
 $out.Add("- Fora das categorias publicadas: $($cont.foraDasCategorias) · pastas internas: $($cont.pastaInterna) · tipo não publicado: $($cont.tipoNaoPublicado) · links simbólicos: $($cont.linkSimbolico)")
-$out.Add("- Acima de $LimiteMB MB (fora): $($cont.grandes) · não encontrados: $($cont.naoEncontrados) · páginas sem noindex (sem <head> ou fora de UTF-8): $semNoindex")
+$out.Add("- Acima de $LimiteMB MB (fora): $($cont.grandes) · não encontrados: $($cont.naoEncontrados) · páginas sem noindex (UTF-16): $semNoindex")
 foreach ($g in $grandes) { $out.Add("  - grande: $g") }
 foreach ($n in $naoEncontrados) { $out.Add("  - não encontrado: $n") }
 $texto = $out -join "`n"
