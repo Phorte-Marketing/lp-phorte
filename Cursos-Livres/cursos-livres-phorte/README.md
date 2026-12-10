@@ -10,8 +10,8 @@ Protótipo estático da home de Cursos Livres e do hotsite Black Friday da Facul
 
 ## GitHub Pages
 
-- https://srbunnie.github.io/lp-phorte/Cursos-Livres/cursos-livres-phorte/cursos-phorte/
-- https://srbunnie.github.io/lp-phorte/Cursos-Livres/cursos-livres-phorte/black-friday/
+- https://lp-phorte.pages.dev/Cursos-Livres/cursos-livres-phorte/cursos-phorte/
+- https://lp-phorte.pages.dev/Cursos-Livres/cursos-livres-phorte/black-friday/
 
 A campanha não apresenta preços, descontos, datas ou condições comerciais ainda não confirmadas. Os botões levam ao catálogo oficial.
 

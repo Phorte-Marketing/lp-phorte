@@ -1,6 +1,6 @@
 # Projetos de Landing Pages — Phorte e USCS
 
-> 🌐 **Demonstração no GitHub Pages:** [https://srbunnie.github.io/lp-phorte/](https://srbunnie.github.io/lp-phorte/)
+> 🌐 **Vitrine (com login pelo e-mail):** [https://lp-phorte.pages.dev/](https://lp-phorte.pages.dev/) · Segurança e publicação: [`docs/seguranca/README.md`](docs/seguranca/README.md)
 
 Este repositório reúne objetos estáticos de landing pages desenvolvidos para apresentação e compartilhamento com stakeholders da Phorte e da USCS. A pasta centraliza protótipos navegáveis, layouts, imagens, textos, referências e materiais de demonstração utilizados pela equipe de quatro pessoas.
 

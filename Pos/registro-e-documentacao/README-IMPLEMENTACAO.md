@@ -8,7 +8,7 @@ Projeto correspondente à tarefa ClickUp [86ajx185e](https://app.clickup.com/t/9
 - `registro-e-documentacao-live/`: landing page principal aprovada com formulário, conteúdo da live e certificado.
 - `registro-e-documentacao-agradecimento/`: página pós-inscrição aprovada com confirmação, convite ao WhatsApp e vídeo.
 - `cancelados/`: versões antigas preservadas apenas para histórico.
-- `canva-exports/`: PDFs originais exportados do Canva — preservados sem alteração.
+- `canva-exports/`: os PDFs originais do Canva saíram do repositório em 2026-12-10 e estão em `ACERVO_ROOT/phorte/site-phorte/lp-phorte/Pos/registro-e-documentacao/canva-exports/`, sem alteração.
 - `registro-e-documentacao-live/assets/` e `registro-e-documentacao-agradecimento/assets/`: cópias PNG de páginas específicas dos PDFs usadas na implementação.
 
 ## Como abrir

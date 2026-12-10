@@ -14,7 +14,7 @@ Este repositório centraliza protótipos e objetos estáticos de landing pages d
 - `skills/`: Instruções de apoio, incluindo revisão e commit deste projeto.
 - `index.html`: Índice central moderno com categorias coloridas, acordeões, prioridades e status.
 - `SECURITY.md` e `scripts/check-sensitive-data.ps1`: Revisão de segurança contra vazamento de dados.
-- `.nojekyll`: Publicação dos arquivos estáticos no GitHub Pages.
+- `.nojekyll`: resquício do GitHub Pages; a vitrine agora é publicada no Cloudflare Pages por `.github/workflows/publicar.yml`.
 
 ## Estados e Prioridades Atuais
 
@@ -44,8 +44,8 @@ Este repositório centraliza protótipos e objetos estáticos de landing pages d
 
 ## Publicação
 
-- Repositório: https://github.com/srbunnie/lp-phorte
-- GitHub Pages: https://srbunnie.github.io/lp-phorte/
+- Repositório: https://github.com/Phorte-Marketing/lp-phorte
+- Vitrine (Cloudflare Pages, com login): https://lp-phorte.pages.dev/
 - A publicação deve ocorrer somente depois da revisão de segurança e autorização explícita para commit/push.
 
 ## Histórico Funcional
