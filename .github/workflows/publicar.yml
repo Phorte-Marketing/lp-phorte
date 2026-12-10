@@ -1,10 +1,15 @@
-# Publicação da vitrine no GitHub Pages a cada merge na main.
+# Publicação da vitrine no Cloudflare Pages a cada merge na main.
 # Publica só a pasta montada por scripts/montar-vitrine.ps1 (páginas e os arquivos que elas usam), nunca o
-# repositório inteiro, e só depois de o verificador aprovar essa pasta.
+# repositório inteiro, e só depois de o verificador aprovar essa pasta: com bloqueio, nada vai ao ar.
+# Quem abre a vitrine passa pelo Cloudflare Access (login por código enviado ao e-mail).
 #
-# Pré-requisito (uma vez, feito pelo administrador): Settings → Pages → Source = "GitHub Actions".
-# Enquanto a fonte for "Deploy from a branch", o GitHub publica a main inteira por conta própria e este workflow
-# falha no passo de publicação.
+# Pré-requisitos (uma vez, feitos pelo administrador; passo a passo em docs/seguranca/README.md):
+# - projeto "lp-phorte" no Cloudflare Pages, criado como "Direct Upload" (sem ligar ao GitHub);
+# - segredos do repositório CLOUDFLARE_API_TOKEN (permissão só "Cloudflare Pages: Edit") e CLOUDFLARE_ACCOUNT_ID.
+# Sem os segredos, o workflow monta e verifica, avisa e não publica.
+#
+# Segurança deste workflow: roda só com código que já está na main; permissões mínimas; checkout sem guardar
+# credencial; ações fixadas por SHA; wrangler em versão exata; o segredo só existe no passo de publicação.
 name: Publicar vitrine
 
 on:
@@ -16,14 +21,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: cloudflare-pages
   cancel-in-progress: false
 
 jobs:
-  montar:
-    name: montar e verificar
+  publicar:
+    name: montar, verificar e publicar
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Baixar a main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,23 +43,21 @@ jobs:
         shell: pwsh
         run: ./scripts/check-sensitive-data.ps1 -Caminho "$env:RUNNER_TEMP/vitrine" -SemGit
 
-      - name: Empacotar para o Pages
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - name: Node para o wrangler
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          path: ${{ runner.temp }}/vitrine
+          node-version: 22
 
-  publicar:
-    name: publicar
-    needs: montar
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publicacao.outputs.page_url }}
-    steps:
-      - name: Publicar no GitHub Pages
-        id: publicacao
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Publicar no Cloudflare Pages
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning title=Cloudflare não configurado::Faltam os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. A vitrine foi montada e verificada, mas não foi publicada."
+            exit 0
+          fi
+          npx --yes wrangler@4.168.0 pages deploy "$RUNNER_TEMP/vitrine" \
+            --project-name=lp-phorte --branch=main --commit-hash="$GITHUB_SHA"

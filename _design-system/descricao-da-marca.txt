@@ -1,0 +1,9 @@
+Faculdade Phorte — instituição de ensino superior voltada à saúde e ao movimento humano, com graduação e pós-graduação em Educação Física e áreas da saúde, além de cursos livres. Credenciada pelo MEC (e-MEC 21940).
+
+Público: quem está escolhendo a primeira graduação (jovens que saem do ensino médio e familiares), profissionais formados buscando pós-graduação e especialização, e alunos atuais que usam a área do aluno e os sistemas acadêmicos.
+
+Voz: direta, próxima e confiável. Fala com a pessoa ("você"), em português do Brasil, frases curtas e concretas. Motiva sem exagero: nada de promessa vaga ou superlativo sem prova. Botões com verbo de ação ("Quero me inscrever", "Ver cursos", "Falar com a secretaria"). Nunca inventar números, notas, preços ou datas.
+
+Produtos: site de Graduação (primeiro), Cursos Livres, Pós-graduação e, depois, Edux, SIG/SIS e Área do Aluno — todos com o mesmo design system.
+
+Visual: fundo claro e limpo, vermelho da marca nas ações principais, verde reservado à inscrição/matrícula/compra, vermelho escuro no rodapé. Fotos reais de alunos, aulas práticas e laboratórios. Tipografia Poppins com títulos pesados. Acessibilidade WCAG 2.2 AA é obrigatória: contraste, foco visível, alvo de toque de 44px, estado nunca indicado só por cor.

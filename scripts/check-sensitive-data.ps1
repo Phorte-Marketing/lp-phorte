@@ -24,18 +24,24 @@
 .PARAMETER SemGit
   Examina a pasta inteira pelo sistema de arquivos, mesmo dentro de um repositório Git (para a pasta da vitrine).
 
+.PARAMETER Rigoroso
+  Conferência do agente antes de entregar: imagem fora da regra (WebP até 200 KB) e fonte ou cor fora do design
+  system sem IDENTIDADE.md passam de AVISO a BLOQUEIO. Na publicação e nos PRs essas regras continuam como aviso.
+
 .PARAMETER Saida
   Opcional: grava o relatório em Markdown neste arquivo (também sem valores).
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -ApenasAlteracoes
   powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -Saida relatorio.md
+  powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -Caminho .\Pos\minha-lp -SemGit -Rigoroso
 #>
 param(
     [string]$Caminho,
     [switch]$ApenasAlteracoes,
     [string]$Base,
     [switch]$SemGit,
+    [switch]$Rigoroso,
     [string]$Saida
 )
 $ErrorActionPreference = 'Stop'
@@ -51,13 +57,22 @@ $modoAlteracoes = [bool]($ApenasAlteracoes -or $Base)
 
 $pastasIgnoradas = '[\\/](\.git|\.t3-worktrees|node_modules|\.next|__pycache__|\.playwright-cli|\.visual-review)([\\/]|$)'
 
-# Domínios de onde páginas podem carregar script, iframe, formulário ou envio de dados. Lista revisada pelo dono do
-# repositório (CODEOWNERS): incluir um domínio aqui é decisão de segurança, não de design.
+# Domínios de onde páginas podem carregar script, iframe, formulário ou envio de dados sem gerar aviso. Incluir um
+# domínio aqui é decisão de segurança, não de design.
 $dominiosPermitidos = @()
 $arqDominios = Join-Path $PSScriptRoot 'dominios-permitidos.txt'
 if (Test-Path -LiteralPath $arqDominios) {
     $dominiosPermitidos = @([System.IO.File]::ReadAllLines($arqDominios) |
         ForEach-Object { ($_ -replace '#.*$', '').Trim().ToLower() } | Where-Object { $_ })
+}
+# Cores do design system (gerada por scripts/sincronizar-design-system.ps1 a partir de _design-system/DESIGN.md).
+$paleta = @{}
+$arqPaleta = Join-Path $PSScriptRoot 'paleta-design-system.txt'
+if (Test-Path -LiteralPath $arqPaleta) {
+    foreach ($l in [System.IO.File]::ReadAllLines($arqPaleta)) {
+        $c = ($l -replace '#.*$', '').Trim().ToLower()
+        if ($c -match '^[0-9a-f]{6}$') { $paleta[$c] = $true }
+    }
 }
 function DominioPermitido([string]$h) {
     $h = $h.ToLower().TrimEnd('.')
@@ -112,9 +127,9 @@ foreach ($r in $regras) { $reRegra[$r.Id] = [regex]::new($r.Re, [System.Text.Reg
 # Regras de código (porta dos fundos). Aplicam-se a páginas e scripts; algumas olham o domínio de destino.
 $host_ = '["'']?\s*(?:https?:)?//([A-Za-z0-9.-]+)'
 $regrasDominio = @(
-    @{ Id = 'SCRIPT-EXTERNO'; Sev = 'BLOQUEIA'; Re = '(?i)<script\b[^>]*?\bsrc\s*=\s*' + $host_; Msg = 'Script carregado de domínio fora de scripts/dominios-permitidos.txt: roda com acesso total à página.' },
-    @{ Id = 'FORM-EXTERNO'; Sev = 'BLOQUEIA'; Re = '(?i)<form\b[^>]*?\baction\s*=\s*' + $host_; Msg = 'Formulário envia dados para domínio fora da lista: risco de captura de dados (phishing).' },
-    @{ Id = 'ENVIO-DADOS'; Sev = 'BLOQUEIA'; Re = '(?i)(?:\bfetch|sendBeacon|\.open)\s*\(\s*(?:["''][A-Z]+["'']\s*,\s*)?' + $host_; Msg = 'Código envia ou busca dados em domínio fora da lista.' },
+    @{ Id = 'SCRIPT-EXTERNO'; Sev = 'AVISO'; Re = '(?i)<script\b[^>]*?\bsrc\s*=\s*' + $host_; Msg = 'Script carregado de domínio fora de scripts/dominios-permitidos.txt: roda com acesso total à página.' },
+    @{ Id = 'FORM-EXTERNO'; Sev = 'AVISO'; Re = '(?i)<form\b[^>]*?\baction\s*=\s*' + $host_; Msg = 'Formulário envia dados para domínio fora da lista: risco de captura de dados (phishing).' },
+    @{ Id = 'ENVIO-DADOS'; Sev = 'AVISO'; Re = '(?i)(?:\bfetch|sendBeacon|\.open)\s*\(\s*(?:["''][A-Z]+["'']\s*,\s*)?' + $host_; Msg = 'Código envia ou busca dados em domínio fora da lista.' },
     @{ Id = 'IFRAME-EXTERNO'; Sev = 'AVISO'; Re = '(?i)<iframe\b[^>]*?\bsrc\s*=\s*' + $host_; Msg = 'Iframe de domínio fora da lista: confira o que está sendo embutido.' },
     @{ Id = 'REDIRECIONAMENTO'; Sev = 'AVISO'; Re = '(?i)(?:location(?:\.href)?\s*=|location\.(?:replace|assign)\s*\(|http-equiv\s*=\s*["'']?refresh[^>]*?url\s*=)\s*' + $host_; Msg = 'Redireciona o visitante para domínio fora da lista.' },
     @{ Id = 'SRC-DINAMICO'; Sev = 'AVISO'; Re = '(?i)\.src\s*=\s*' + $host_; Msg = 'Código troca um src para domínio fora da lista (pode injetar script).' }
@@ -138,6 +153,34 @@ $extBinario = '(?i)\.(exe|dll|so|dylib|bat|cmd|com|scr|msi|vbs|vbe|wsf|jar|apk|a
 $extScriptLocal = '(?i)\.(ps1|psm1|sh|py|cjs)$'
 $extCompactado = '(?i)\.(zip|rar|7z|tar|gz|tgz)$'
 $pastasDeScripts = '^(skills/[^/]+/scripts/|\.github/)|(^|/)(scripts|_tools|elementor|implementacao)/'
+
+# Imagens (regra do repositório): raster em WebP, até 200 KB. SVG é permitido.
+$extRaster = '(?i)\.(png|jpe?g|gif|bmp|tiff?|avif|heic|webp)$'
+$maxImagemBytes = 200KB
+$excecaoImagem = '(?i)^(favicon|apple-touch-icon|og-image)'
+$pastasOficiais = '^(_marca|_design-system)/'
+$extImagemLogo = '(?i)\.(svg|png|jpe?g|gif|webp|avif)$'
+
+# Identidade (fonte e cor): o padrão é Poppins e as cores do design system. Pasta com IDENTIDADE.md é campanha especial.
+$fontesPadrao = '^(poppins|inherit|initial|unset|revert|var\(.*|sans-serif|serif|monospace|cursive|fantasy|system-ui|-apple-system|blinkmacsystemfont|ui-sans-serif|ui-monospace|font ?awesome.*|fontawesome.*|material (icons|symbols).*|eicons|dashicons|swiper-icons)$'
+$reFontFamily = [regex]::new('(?i)font-family\s*:\s*([^;}{"\r\n]+|"[^"]*"[^;}{\r\n]*)')
+$reGoogleFonts = [regex]::new('(?i)fonts\.googleapis\.com/css2?\?[^"''\s>)]*')
+$reCor = [regex]::new('(?<=[:\s,(])#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9A-Za-z_-])')
+$extIdentidade = '(?i)\.(html?|css)$'
+$cacheIdentidade = @{}
+function TemIdentidade([string]$pasta) {
+    $r = $null
+    $p = $pasta
+    while ($p -and $p.Length -ge $raiz.Length) {
+        if ($cacheIdentidade.ContainsKey($p)) { $r = $cacheIdentidade[$p]; break }
+        if (Test-Path -LiteralPath (Join-Path $p 'IDENTIDADE.md')) { $r = $true; break }
+        $p = Split-Path -Parent $p
+    }
+    if ($null -eq $r) { $r = $false }
+    $cacheIdentidade[$pasta] = $r
+    return $r
+}
+function CorNeutra([string]$h) { return ($h.Substring(0, 2) -eq $h.Substring(2, 2) -and $h.Substring(2, 2) -eq $h.Substring(4, 2)) }
 
 $reCpf = [regex]::new('\b\d{3}\.\d{3}\.\d{3}-\d{2}\b')
 $reEmail = [regex]::new('[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})')
@@ -180,7 +223,7 @@ if ($dentroGit) {
     $lista = @($lista | Where-Object { $_ } | Sort-Object -Unique)
     foreach ($s in $simbolicos) {
         if ($s -and ((-not $modoAlteracoes) -or ($lista -contains $s))) {
-            Add-Achado 'BLOQUEIA' 'LINK-SIMBOLICO' $s 0 'Link simbólico: pode publicar arquivo de fora do repositório.' ''
+            Add-Achado 'AVISO' 'LINK-SIMBOLICO' $s 0 'Link simbólico: a vitrine não o publica; confira para onde aponta.' ''
         }
     }
     $arquivos = New-Object System.Collections.Generic.List[object]
@@ -221,6 +264,17 @@ foreach ($f in $arquivos) {
     }
     elseif ($f.Name -match $extCompactado) {
         Add-Achado 'AVISO' 'COMPACTADO' $rel 0 'Arquivo compactado: o conteúdo não é examinado. Descompacte só o necessário ou guarde fora do repositório.' ''
+    }
+    if ($f.Name -match $extRaster -and $rel -notmatch $pastasOficiais -and $f.Name -notmatch $excecaoImagem) {
+        if ($f.Name -notmatch '(?i)\.webp$') {
+            Add-Achado 'AVISO' 'IMAGEM-FORMATO' $rel 0 'Imagem fora do formato: converta para WebP com ffmpeg (até 200 KB).' ''
+        }
+        elseif ($f.Length -gt $maxImagemBytes) {
+            Add-Achado 'AVISO' 'IMAGEM-PESADA' $rel 0 ('WebP de {0:N0} KB: o limite é 200 KB. Reduza a dimensão ou a qualidade no ffmpeg.' -f ($f.Length / 1KB)) ''
+        }
+    }
+    if ($f.Name -match '(?i)(logo|marca)' -and $f.Name -match $extImagemLogo -and $rel -notmatch $pastasOficiais) {
+        Add-Achado 'AVISO' 'LOGO-FORA-DA-MARCA' $rel 0 'Arquivo de logo fora de _marca/: use o arquivo oficial de _marca/ (parceiro sem arquivo oficial pode ficar).' ''
     }
     if ($f.Length -lt 1024) {
         try { $cabeca = [System.IO.File]::ReadAllText($f.FullName) } catch { $cabeca = '' }
@@ -272,6 +326,9 @@ foreach ($f in $arquivos) {
     $ehWeb = $f.Name -match $extWeb
     $ehSvg = $f.Name -match '(?i)\.svg$'
     $ehPhp = $f.Name -match '(?i)\.php$'
+    $checaIdentidade = ($f.Name -match $extIdentidade) -and ($rel -notmatch $pastasOficiais) -and -not (TemIdentidade $f.DirectoryName)
+    $fontesFora = @{}; $linhaFonte = 0
+    $coresFora = @{}; $linhaCor = 0
 
     for ($i = 0; $i -lt $linhas.Length; $i++) {
         $linha = $linhas[$i]
@@ -305,6 +362,28 @@ foreach ($f in $arquivos) {
             Add-Achado 'BLOQUEIA' 'PHP-PERIGOSO' $rel ($i + 1) 'PHP com função típica de porta dos fundos (execução de comando, eval, decodificação, criação de usuário/administrador, include remoto).' ''
         }
 
+        if ($checaIdentidade) {
+            $familias = @()
+            foreach ($m in $reFontFamily.Matches($linha)) { $familias += (($m.Groups[1].Value -split ',')[0]) }
+            foreach ($m in $reGoogleFonts.Matches($linha)) {
+                foreach ($fm in [regex]::Matches($m.Value, '(?i)family=([^&:;]+)')) { $familias += ([uri]::UnescapeDataString($fm.Groups[1].Value) -replace '\+', ' ') }
+            }
+            foreach ($fam in $familias) {
+                $n = ($fam -replace '!important', '').Trim().Trim('"', "'").Trim().ToLower()
+                if (-not $n -or $n -match $fontesPadrao) { continue }
+                if (-not $fontesFora.ContainsKey($n)) { $fontesFora[$n] = $true; if (-not $linhaFonte) { $linhaFonte = $i + 1 } }
+            }
+            if ($paleta.Count -gt 0) {
+                foreach ($m in $reCor.Matches($linha)) {
+                    $h = $m.Groups[1].Value.ToLower()
+                    if ($h.Length -eq 3) { $h = -join ($h.ToCharArray() | ForEach-Object { "$_$_" }) }
+                    $h = $h.Substring(0, 6)
+                    if ($paleta.ContainsKey($h) -or (CorNeutra $h)) { continue }
+                    if (-not $coresFora.ContainsKey($h)) { $coresFora[$h] = $true; if (-not $linhaCor) { $linhaCor = $i + 1 } }
+                }
+            }
+        }
+
         foreach ($m in $reCpf.Matches($linha)) {
             if (CpfValido $m.Value) { Add-Achado 'BLOQUEIA' 'CPF' $rel ($i + 1) 'CPF com dígito verificador válido: dado pessoal.' $m.Value }
         }
@@ -317,6 +396,20 @@ foreach ($f in $arquivos) {
             Add-Achado 'AVISO' 'EMAIL-NOMINAL' $rel ($i + 1) 'E-mail que parece de pessoa (não é caixa institucional genérica).' $m.Value
         }
     }
+    if ($fontesFora.Count -gt 0) {
+        Add-Achado 'AVISO' 'FONTE-FORA-DO-PADRAO' $rel $linhaFonte ("Fonte diferente de Poppins sem IDENTIDADE.md na pasta: $(@($fontesFora.Keys | Sort-Object) -join ', '). Use Poppins ou registre a campanha especial em IDENTIDADE.md.") ''
+    }
+    if ($coresFora.Count -gt 0) {
+        $amostra = @($coresFora.Keys | Sort-Object | Select-Object -First 6 | ForEach-Object { "#$_" }) -join ', '
+        Add-Achado 'AVISO' 'COR-FORA-DO-PADRAO' $rel $linhaCor ("$($coresFora.Count) cor(es) fora do design system sem IDENTIDADE.md na pasta (ex.: $amostra). Use os tokens do design system ou registre a campanha especial em IDENTIDADE.md.") ''
+    }
+}
+
+# Conferência do agente: regras de padrão viram bloqueio.
+if ($Rigoroso) {
+    foreach ($a in $achados) {
+        if ($a.Regra -in 'IMAGEM-FORMATO', 'IMAGEM-PESADA', 'FONTE-FORA-DO-PADRAO', 'COR-FORA-DO-PADRAO') { $a.Sev = 'BLOQUEIA' }
+    }
 }
 
 # Relatório
@@ -328,6 +421,7 @@ $out.Add("# Revisão de segurança")
 $out.Add("")
 $out.Add("- Pasta: ``$raiz``")
 $modo = if ($Base) { "só o que mudou em relação a $Base" } elseif ($ApenasAlteracoes) { 'só alterações em relação ao HEAD' } elseif ($usouGit) { 'repositório inteiro (rastreados e novos não ignorados)' } else { 'pasta inteira' }
+if ($Rigoroso) { $modo += ' · rigoroso (conferência do agente)' }
 $out.Add("- Modo: $modo")
 $out.Add("- Arquivos examinados: $($arquivos.Count)")
 $out.Add("- Bloqueios: $($bloqueios.Count) · Avisos: $($avisos.Count)")

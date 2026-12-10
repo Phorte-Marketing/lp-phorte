@@ -1,0 +1,1681 @@
+<!doctype html>
+<!--
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  DESIGN SYSTEM FACULDADE PHORTE — REFERÊNCIA PARA IA                          ║
+║  Leia este comentário inteiro antes de gerar qualquer interface.             ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+O QUE É ESTE ARQUIVO
+Referência completa e autossuficiente do Design System da Faculdade Phorte em
+HTML + CSS puro (sem React, sem Tailwind, sem build). Você vai usá-lo para gerar
+telas e componentes de projetos paralelos da Phorte que precisam parecer e se
+comportar como o site oficial.
+
+Estrutura (nesta ordem):
+  1. <style id="phorte-kit">        → o CSS do sistema: tokens (:root) + componentes (classes ph-*).
+  2. <style id="doc">               → estilo só desta página de referência. NÃO copie.
+  3. <section id="intencoes">       → tabela "o que a pessoa pediu → qual componente usar".
+  4. <section id="tokens">          → todos os tokens com valor e uso permitido.
+  5. <section data-componente="…">  → uma ficha por componente: classes, quando usar,
+                                       quando não usar, acessibilidade e o HTML canônico.
+  6. <section id="pagina-modelo">   → página completa (navbar, hero, seção, rodapé).
+  7. <script id="phorte-comportamento"> → JS de abas, modal e aviso. Copie só se usar.
+
+COMO GERAR UMA TELA
+  a. Inclua o <link> da Poppins (está no <head>) e o CSS de #phorte-kit SEM ALTERAR
+     (como <style> no mesmo arquivo ou como phorte.css).
+  b. Para cada parte do pedido, ache o componente em #intencoes e copie o HTML
+     canônico da ficha dele. Troque só o texto, os ids e os hrefs.
+  c. Monte a página com .ph-pagina (contêiner) e .ph-grade--2/3/4 (colunas).
+  d. Se precisar de ícone, inclua o <svg> de símbolos (início do <body>) e use
+     <svg class="ph-icone" aria-hidden="true"><use href="#i-NOME"/></svg>.
+  e. Rode o CHECKLIST do fim deste comentário antes de entregar.
+
+REGRAS OBRIGATÓRIAS (violar qualquer uma é erro)
+  COR
+  - Use só var(--token). NUNCA escreva hexadecimal, rgb() ou cor nomeada no CSS que
+    você gerar. O único lugar com hexadecimal é o :root do kit.
+  - --brand-red (#E64242) e --brand-green (#13B241) são DECORATIVOS: só em áreas
+    grandes sem texto (fundo de mídia, ilustração). NUNCA como fundo de botão, de
+    selo, de texto pequeno ou de qualquer controle. Para isso: --primary (vermelho)
+    e --secondary (verde).
+  - Verde (.ph-btn--secondary) = ação de inscrição/matrícula/compra. Vermelho
+    (.ph-btn) = ação principal geral. No máximo um botão primário por área.
+  CLASSES
+  - Use só classes ph-* que existem em #phorte-kit. NUNCA invente uma (ex.:
+    ph-btn--purple, ph-card--dark). Se faltar algo, componha com as existentes; se
+    ainda faltar, escreva CSS novo em bloco separado, com outro prefixo e só tokens.
+  - Não sobrescreva altura, padding ou cor das classes do kit.
+  ACESSIBILIDADE
+  - Todo controle tem no mínimo 44×44px. As classes já garantem; não reduza.
+    Exceção única: .ph-btn--link.
+  - Botão só com ícone: .ph-btn--icone + aria-label descrevendo a ação.
+  - Ícone decorativo (ao lado de texto): aria-hidden="true".
+  - Estado NUNCA só por cor: selo de status tem texto; erro tem ícone + texto.
+  - Campo: <label for> visível ligado ao id; ajuda e erro ligados por
+    aria-describedby; campo com erro leva aria-invalid="true"; obrigatório leva
+    required + asterisco com aria-hidden="true".
+  - Nunca remova o contorno de foco. Em fundo escuro (hero, rodapé, faixa
+    vermelha), coloque .ph-sobre-escuro num ancestral: o anel de foco fica claro.
+  - Um único <h1> por página e sem pular nível. A classe visual é independente da
+    tag (<h2 class="ph-h1"> é válido).
+  - Links em texto corrido são sublinhados (.ph-link). Não tire o sublinhado.
+  - Link que abre nova aba: target="_blank" rel="noopener noreferrer" e o texto
+    "(abre em nova aba)" em .ph-sr-only.
+  IDIOMA
+  - Todo texto em português do Brasil, INCLUSIVE aria-label, alt, title e
+    placeholder. <html lang="pt-BR">.
+  TIPOGRAFIA E LAYOUT
+  - Só Poppins, pesos 400/500/600/700/900, sem itálico (use <strong>, não <em>
+    para ênfase visual). Menor texto: 12px (.ph-rotulo).
+  - Contêiner: .ph-pagina (máx. 1320px). Faixas de largura: celular (base),
+    tablet (min-width: 48rem / 768px) e computador (min-width: 64rem / 1024px).
+    NÃO use outros breakpoints.
+  - Espaçamento só pela escala --espaco-* (0-5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24).
+  ESTRUTURA
+  - HTML semântico: <header>, <nav aria-label>, <main id="conteudo">, <section
+    aria-labelledby>, <footer>. Primeiro elemento do <body>: o link
+    .ph-pular ("Pular para o conteúdo").
+  - Use <button> para ação e <a href> para navegação. Nunca <div onclick>.
+
+CHECKLIST ANTES DE ENTREGAR
+  [ ] Nenhum hexadecimal/rgb fora do :root do kit.
+  [ ] Nenhum --brand-* atrás de texto ou controle.
+  [ ] Nenhuma classe ph-* inventada.
+  [ ] Todo texto (incluindo aria-label/alt/placeholder) em pt-BR.
+  [ ] Todo campo com <label for>; todo botão-ícone com aria-label.
+  [ ] Estados com ícone ou texto, não só cor.
+  [ ] .ph-sobre-escuro em toda área de fundo escuro com link ou botão.
+  [ ] Um <h1>; níveis de título em ordem.
+  [ ] Só breakpoints de 768px e 1024px.
+
+NÚMEROS E FATOS: os números dos exemplos (00, 0 mil) são marcadores. Nunca invente
+números, notas do MEC, preços ou datas: peça-os ou deixe o marcador.
+
+Fonte da verdade: repositório "Design System Faculdade Phorte" (React + Tailwind,
+app/globals.css). Este arquivo é a tradução simplificada para HTML puro.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System Phorte — referência para IA</title>
+<meta name="description" content="Design System da Faculdade Phorte em HTML e CSS puros, escrito para ser lido por uma IA: regras, tokens e uma ficha por componente com o HTML canônico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style id="phorte-kit">
+/* Design System Faculdade Phorte — kit HTML/CSS simplificado
+   Fonte da verdade: repositório do DS (app/globals.css). Versão para IA, 2026-10-13. */
+
+/* ── Reserva com as métricas da Poppins: o texto não pula quando a fonte chega */
+@font-face {
+  font-family: "Poppins Fallback";
+  src: local("Arial");
+  size-adjust: 111.8%;
+  ascent-override: 93.92%;
+  descent-override: 31.31%;
+  line-gap-override: 8.94%;
+}
+
+/* ════════ TOKENS ════════ */
+:root {
+  /* Superfícies e texto */
+  --background: #FAFAFA;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --muted: #F4F6F9;
+  --muted-foreground: #595959;
+  --ink-inverse: #FAFAFA;          /* texto sobre fundo escuro */
+  --ink-inverse-muted: #C7C7C7;    /* texto secundário sobre escuro */
+
+  /* Marca — DECORATIVA. Nunca fundo de texto pequeno nem de controle interativo. */
+  --brand-red: #E64242;
+  --brand-green: #13B241;
+  --footer-red: #7D1B1B;
+
+  /* Ação — carrega texto, passa AA */
+  --primary: #D42B2B;              /* 5,02:1 com branco */
+  --primary-dark: #A81E1E;         /* 7,32:1 — hover e superfície forte */
+  --primary-foreground: #FFFFFF;
+  --primary-subtle: #FBEAEA;
+  --secondary: #0B8434;            /* 4,81:1 com branco */
+  --secondary-dark: #0D6B2E;
+  --secondary-foreground: #FFFFFF;
+  --secondary-subtle: #EAF4EE;
+
+  /* Estado — sólido / tênue / forte (texto sobre o tênue) */
+  --success: #2E844A;  --success-foreground: #FFFFFF;  --success-subtle: #EEF5F1;  --success-strong: #276F3E;
+  --warning: #DD7A01;  --warning-foreground: #1A1A1A;  --warning-subtle: #FCF4EB;  --warning-strong: #945201;
+  --info: #1D345E;     --info-foreground: #FFFFFF;     --info-subtle: #EDF0F5;     --info-strong: #142544;
+  --destructive: #BA0517; --destructive-foreground: #FFFFFF; --destructive-subtle: #F9EBEC; --destructive-strong: var(--destructive);
+
+  /* Bordas e foco */
+  --border: #E5E5E5;               /* divisória decorativa */
+  --border-interactive: #8C8C8C;   /* limite de controle — 3,22:1 */
+  --border-focus: #6B6B6B;         /* campo em foco */
+  --ring: var(--footer-red);       /* anel de foco — 9,84:1 */
+  --ring-inverse: var(--ink-inverse);
+
+  /* Sobreposição por papel */
+  --sobre-escuro-sutil: rgb(255 255 255 / 0.05);
+  --sobre-escuro-medio: rgb(255 255 255 / 0.1);
+  --sobre-escuro-forte: rgb(255 255 255 / 0.2);
+  --sobre-escuro-destaque: rgb(255 255 255 / 0.5);
+  --vidro: rgb(255 255 255 / 0.9);
+  --veu-sutil: rgb(0 0 0 / 0.1);
+  --veu-medio: rgb(0 0 0 / 0.4);
+  --veu-forte: rgb(0 0 0 / 0.6);
+  --veu-maximo: rgb(0 0 0 / 0.8);
+
+  /* Tipografia */
+  --fonte: "Poppins", "Poppins Fallback", ui-sans-serif, system-ui, sans-serif;
+  --text-titulo-1: 2.25rem;  --text-titulo-1-md: 3rem;
+  --text-titulo-2: 1.875rem; --text-titulo-2-md: 2.25rem;
+  --text-titulo-3: 1.5rem;   --text-titulo-3-md: 1.875rem;
+  --text-titulo-4: 1.25rem;
+  --text-corpo: 1rem;        --leading-corpo: 1.625;
+  --text-apoio: 0.875rem;    --leading-apoio: 1.375;
+  --text-rotulo: 0.75rem;    --leading-rotulo: 1rem;   /* piso do sistema: 12px */
+  --leading-pesado: 1.35;
+  --tracking-pesado: -0.01em;
+
+  /* Espaçamento — mesmo número da escala do Tailwind */
+  --espaco-0-5: 0.125rem; --espaco-1: 0.25rem; --espaco-2: 0.5rem; --espaco-3: 0.75rem;
+  --espaco-4: 1rem; --espaco-5: 1.25rem; --espaco-6: 1.5rem; --espaco-8: 2rem;
+  --espaco-10: 2.5rem; --espaco-12: 3rem; --espaco-16: 4rem; --espaco-20: 5rem; --espaco-24: 6rem;
+  --alvo-toque: 2.75rem;           /* 44px — mínimo de qualquer controle */
+
+  /* Raio */
+  --radius: 0.5rem;
+  --radius-xs: calc(var(--radius) - 6px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-controle: var(--radius-lg);    /* botão 8px */
+  --radius-campo: var(--radius-md);       /* campo 6px */
+  --radius-superficie: var(--radius-xl);  /* cartão 12px */
+  --radius-selo: var(--radius-md);        /* badge 6px */
+
+  /* Elevação */
+  --sombra-repouso: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --sombra-hover: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --sombra-flutuante: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --sombra-sobreposicao: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* Movimento */
+  --duracao-rapida: 150ms; --duracao-media: 300ms; --duracao-lenta: 500ms;
+  --ease-padrao: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-entrar: cubic-bezier(0, 0, 0.2, 1);
+  --ease-sair: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Foco */
+  --largura-borda: 1px; --largura-foco: 2px; --afastamento-foco: 2px;
+
+  /* Camadas */
+  --z-base: 0; --z-elevado: 10; --z-dropdown: 20; --z-overlay: 40; --z-modal: 50;
+  --z-sobre-o-cabecalho: 60; --z-pular-para-o-conteudo: 100;
+
+  /* Layout — faixas: Celular (base) · Tablet ≥768px · Computador ≥1024px */
+  --container-pagina: 1320px;
+}
+
+/* ════════ BASE ════════ */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: var(--text-corpo);
+  line-height: var(--leading-corpo);
+  color: var(--foreground);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis-style: none;       /* sem itálico falso */
+}
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* Foco: sempre :focus-visible, contorno de 2px afastado 2px.
+   Contorno (e não sombra) para sobreviver ao alto contraste do Windows. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--largura-foco) solid var(--ring);
+  outline-offset: var(--afastamento-foco);
+}
+/* Em fundo escuro (rodapé, hero, faixa), o anel passa a ser claro. */
+.ph-sobre-escuro { --ring: var(--ring-inverse); color: var(--ink-inverse); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ════════ UTILITÁRIOS ════════ */
+.ph-pagina {
+  width: 100%;
+  max-width: var(--container-pagina);
+  margin-inline: auto;
+  padding-inline: var(--espaco-4);
+}
+@media (min-width: 48rem) { .ph-pagina { padding-inline: var(--espaco-6); } }
+
+.ph-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.ph-pular {
+  position: absolute; left: var(--espaco-4); top: -100px; z-index: var(--z-pular-para-o-conteudo);
+  padding: var(--espaco-3) var(--espaco-4); border-radius: var(--radius-controle);
+  background: var(--primary); color: var(--primary-foreground); font-weight: 600; text-decoration: none;
+}
+.ph-pular:focus-visible { top: var(--espaco-4); }
+
+.ph-icone {
+  width: 1.25rem; height: 1.25rem; flex-shrink: 0;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.ph-icone--sm { width: 1rem; height: 1rem; }
+.ph-icone--lg { width: 1.5rem; height: 1.5rem; }
+
+/* Arranjo simples: em linha (quebra) e em pilha */
+.ph-linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
+.ph-pilha { display: flex; flex-direction: column; gap: var(--espaco-4); }
+.ph-pilha--sm { gap: var(--espaco-2); }
+.ph-pilha--lg { gap: var(--espaco-10); }
+
+/* ════════ TIPOGRAFIA ════════ */
+.ph-h1, .ph-h2, .ph-h3, .ph-h4 { margin: 0; line-height: var(--leading-pesado); letter-spacing: var(--tracking-pesado); }
+.ph-h1 { font-size: var(--text-titulo-1); font-weight: 900; }
+.ph-h2 { font-size: var(--text-titulo-2); font-weight: 700; }
+.ph-h3 { font-size: var(--text-titulo-3); font-weight: 700; }
+.ph-h4 { font-size: var(--text-titulo-4); font-weight: 700; }
+@media (min-width: 48rem) {
+  .ph-h1 { font-size: var(--text-titulo-1-md); }
+  .ph-h2 { font-size: var(--text-titulo-2-md); }
+  .ph-h3 { font-size: var(--text-titulo-3-md); }
+}
+.ph-corpo { margin: 0; font-size: var(--text-corpo); line-height: var(--leading-corpo); }
+.ph-apoio { font-size: var(--text-apoio); line-height: var(--leading-apoio); font-weight: 500; }
+.ph-rotulo { font-size: var(--text-rotulo); line-height: var(--leading-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+.ph-texto-suave { color: var(--muted-foreground); }
+.ph-texto-primario { color: var(--primary); }
+.ph-texto-secundario { color: var(--secondary); }
+.ph-texto-inverso { color: var(--ink-inverse); }
+
+/* ════════ BOTÃO ════════ */
+.ph-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--espaco-2);
+  min-height: var(--alvo-toque);
+  padding: 0.625rem var(--espaco-4);
+  border: 0; border-radius: var(--radius-controle);
+  font-size: 0.875rem; font-weight: 500; line-height: 1.25rem; text-decoration: none;
+  cursor: pointer; white-space: nowrap;
+  transition: background-color 200ms var(--ease-padrao), color 200ms var(--ease-padrao), box-shadow 200ms var(--ease-padrao);
+  background: var(--primary); color: var(--primary-foreground); box-shadow: var(--sombra-repouso);
+}
+.ph-btn:hover { background: var(--primary-dark); box-shadow: var(--sombra-hover); }
+.ph-btn:disabled, .ph-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+.ph-btn[aria-busy="true"] { cursor: wait; }
+.ph-btn[aria-busy="true"] .ph-icone { animation: ph-girar 1s linear infinite; }
+
+.ph-btn--secondary   { background: var(--secondary); color: var(--secondary-foreground); }
+.ph-btn--secondary:hover { background: var(--secondary-dark); box-shadow: var(--sombra-repouso); }
+.ph-btn--neutral     { background: var(--muted); color: var(--foreground); box-shadow: none; }
+.ph-btn--neutral:hover { background: var(--border); box-shadow: none; }
+.ph-btn--outline     { background: var(--card); color: var(--foreground); box-shadow: none; border: 1px solid var(--border-interactive); }
+.ph-btn--outline:hover { background: var(--muted); box-shadow: none; }
+.ph-btn--ghost       { background: transparent; color: var(--muted-foreground); box-shadow: none; }
+.ph-btn--ghost:hover { background: var(--muted); color: var(--foreground); box-shadow: none; }
+.ph-btn--success     { background: var(--success); color: var(--success-foreground); }
+.ph-btn--success:hover { background: var(--success-strong); box-shadow: var(--sombra-repouso); }
+.ph-btn--tonal       { background: var(--secondary-subtle); color: var(--secondary-dark); box-shadow: inset 0 0 0 1px var(--secondary); }
+.ph-btn--tonal:hover { background: var(--secondary); color: var(--secondary-foreground); box-shadow: inset 0 0 0 1px var(--secondary); }
+.ph-btn--destructive { background: var(--destructive); color: var(--destructive-foreground); }
+.ph-btn--destructive:hover { background: color-mix(in srgb, var(--destructive) 90%, transparent); box-shadow: var(--sombra-repouso); }
+/* link: única exceção documentada ao alvo de 44px */
+.ph-btn--link { background: transparent; color: var(--primary); box-shadow: none; min-height: 0; padding: 0; border-radius: 0; text-underline-offset: 4px; }
+.ph-btn--link:hover { background: transparent; box-shadow: none; text-decoration: underline; }
+
+.ph-btn--sm { gap: 0.375rem; padding: var(--espaco-2) var(--espaco-3); font-size: 0.75rem; line-height: 1rem; }
+.ph-btn--lg { min-height: 3rem; gap: 0.625rem; padding: var(--espaco-3) var(--espaco-6); font-size: 1rem; line-height: 1.5rem; }
+.ph-btn--bloco { width: 100%; }
+.ph-btn--icone { padding: 0; width: var(--alvo-toque); }
+
+@keyframes ph-girar { to { transform: rotate(360deg); } }
+
+/* ════════ LINK ════════ */
+.ph-link {
+  border-radius: var(--radius-xs);
+  font-weight: 500; color: var(--primary);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  overflow-wrap: anywhere; transition: color var(--duracao-rapida);
+}
+.ph-link:hover { color: var(--primary-dark); text-decoration-thickness: 2px; }
+.ph-link--neutro { color: var(--foreground); }
+.ph-link--neutro:hover { color: var(--primary); }
+.ph-link--inverso { color: var(--ink-inverse); }
+.ph-link--inverso:hover { color: var(--ink-inverse-muted); }
+
+/* ════════ BADGE (status, contagem) ════════ */
+.ph-badge {
+  display: inline-flex; align-items: center; gap: var(--espaco-1);
+  padding: var(--espaco-0-5) 0.625rem; border-radius: var(--radius-selo);
+  font-size: 0.75rem; line-height: 1rem; font-weight: 600;
+  background: var(--primary); color: var(--primary-foreground);
+}
+.ph-badge .ph-icone { width: 0.875rem; height: 0.875rem; }
+.ph-badge--secondary   { background: var(--secondary);   color: var(--secondary-foreground); }
+.ph-badge--destructive { background: var(--destructive); color: var(--destructive-foreground); }
+.ph-badge--success     { background: var(--success);     color: var(--success-foreground); }
+.ph-badge--warning     { background: var(--warning);     color: var(--warning-foreground); }
+.ph-badge--info        { background: var(--info);        color: var(--info-foreground); }
+.ph-badge--outline     { background: transparent; color: var(--foreground); box-shadow: inset 0 0 0 1px var(--border); }
+
+/* ════════ TAG (rótulo sobre imagem/cartão) ════════ */
+.ph-tag {
+  display: inline-flex; align-items: center; gap: 0.375rem; max-width: 100%;
+  height: 1.25rem; padding-inline: 0.625rem; border-radius: var(--radius-sm);
+  font-size: var(--text-rotulo); line-height: 1; font-weight: 700; text-transform: uppercase; letter-spacing: 0.025em;
+  background: var(--primary); color: var(--primary-foreground); box-shadow: var(--sombra-repouso);
+}
+.ph-tag .ph-icone { width: 0.75rem; height: 0.75rem; }
+.ph-tag--live       { background: var(--destructive); color: var(--destructive-foreground); }
+.ph-tag--live::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: currentColor; animation: ph-pulso 2s var(--ease-padrao) infinite; }
+.ph-tag--closed     { background: var(--muted-foreground); color: var(--card); }
+.ph-tag--outline    { background: transparent; color: var(--foreground); box-shadow: inset 0 0 0 1px var(--border); }
+.ph-tag--vidro      { background: var(--vidro); color: var(--foreground); backdrop-filter: blur(4px); }
+.ph-tag--destaque   { background: var(--secondary); color: var(--secondary-foreground); }
+.ph-tag--aviso      { background: var(--warning); color: var(--warning-foreground); }
+.ph-tag--neutro     { background: var(--muted); color: var(--muted-foreground); box-shadow: none; }
+@keyframes ph-pulso { 50% { opacity: 0.5; } }
+
+/* ════════ FORMULÁRIO ════════ */
+.ph-campo { display: flex; flex-direction: column; gap: 0.375rem; }
+.ph-label {
+  display: block; font-size: var(--text-rotulo); line-height: 1.375; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted-foreground);
+}
+.ph-label .ph-obrigatorio { margin-left: 0.125rem; color: var(--destructive); }
+.ph-label .ph-opcional { margin-left: var(--espaco-1); font-weight: 500; text-transform: none; letter-spacing: normal; }
+.ph-ajuda { margin: 0; font-size: 0.75rem; line-height: 1.375; color: var(--muted-foreground); }
+.ph-erro { display: inline-flex; align-items: flex-start; gap: 0.375rem; margin: 0; font-size: 0.75rem; line-height: 1.375; color: var(--destructive); }
+.ph-erro .ph-icone { width: 1rem; height: 1rem; }
+
+.ph-input {
+  display: flex; width: 100%; min-height: var(--alvo-toque);
+  padding: var(--espaco-3) var(--espaco-4);
+  border: var(--largura-borda) solid var(--border-interactive); border-radius: var(--radius-campo);
+  background: var(--background); font-size: 0.875rem; line-height: 1.25rem;
+  transition: border-color var(--duracao-rapida), box-shadow var(--duracao-rapida);
+}
+.ph-input::placeholder { color: var(--muted-foreground); }
+.ph-input:focus-visible { outline: none; border-color: var(--border-focus); box-shadow: inset 0 0 0 1px var(--border-focus); }
+.ph-input[aria-invalid="true"] { border-color: var(--destructive); }
+.ph-input[aria-invalid="true"]:focus-visible { box-shadow: inset 0 0 0 1px var(--destructive); }
+.ph-input:disabled { opacity: 0.5; cursor: not-allowed; }
+.ph-input:read-only:not(select) { border-style: dashed; background: var(--muted); }
+textarea.ph-input { min-height: 7.5rem; resize: vertical; }
+select.ph-input {
+  appearance: none; padding-right: var(--espaco-10); cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23595959' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.875rem center; background-size: 1.125rem;
+}
+.ph-input-com-icone { position: relative; }
+.ph-input-com-icone > .ph-icone { position: absolute; left: var(--espaco-3); top: 50%; transform: translateY(-50%); color: var(--muted-foreground); pointer-events: none; }
+.ph-input-com-icone > .ph-input { padding-left: 2.75rem; }
+
+/* Checkbox e rádio: o rótulo inteiro é o alvo de 44px */
+.ph-opcao { display: flex; align-items: center; gap: var(--espaco-2); min-height: var(--alvo-toque); font-size: 0.875rem; font-weight: 500; line-height: 1.375; cursor: pointer; }
+.ph-opcao:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+.ph-checkbox {
+  appearance: none; flex-shrink: 0; width: 1rem; height: 1rem; margin: 0;
+  border: 1px solid var(--border-interactive); border-radius: var(--radius-sm);
+  background: var(--background) center / 0.75rem no-repeat; cursor: inherit; transition: all var(--duracao-rapida);
+}
+.ph-checkbox:checked {
+  border-color: var(--primary); background-color: var(--primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+.ph-checkbox[aria-invalid="true"] { border-color: var(--destructive); background-color: var(--destructive-subtle); }
+.ph-radio {
+  appearance: none; flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin: 0;
+  border: 2px solid var(--border-interactive); border-radius: 50%; background: var(--card); cursor: inherit;
+  transition: all var(--duracao-rapida);
+}
+.ph-radio:checked { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--card); }
+.ph-opcao--radio { gap: var(--espaco-3); }
+
+/* Interruptor: <input type="checkbox" role="switch" class="ph-toggle"> */
+.ph-toggle {
+  appearance: none; position: relative; flex-shrink: 0; width: 2.75rem; height: 1.5rem; margin: 0;
+  border: 1px solid var(--border-interactive); border-radius: 999px; background: var(--muted); cursor: inherit;
+  transition: background-color var(--duracao-rapida), border-color var(--duracao-rapida);
+}
+.ph-toggle::before {
+  content: ""; position: absolute; left: 0.125rem; top: 50%; width: 1.125rem; height: 1.125rem;
+  transform: translateY(-50%); border: 1px solid var(--border-interactive); border-radius: 50%; background: var(--card);
+  transition: transform var(--duracao-rapida) var(--ease-padrao);
+}
+.ph-toggle:checked { border-color: var(--secondary); background: var(--secondary); }
+.ph-toggle:checked::before { transform: translate(1.25rem, -50%); border-color: var(--card); }
+.ph-opcao--toggle { gap: var(--espaco-3); }
+
+.ph-grupo-opcoes { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; }
+.ph-grupo-opcoes > legend { padding: 0; margin-bottom: var(--espaco-1); }
+
+/* Resumo de erros — no topo do formulário, recebe o foco ao enviar */
+.ph-resumo-erros {
+  padding: var(--espaco-4); border: 2px solid var(--destructive); border-radius: var(--radius-lg);
+  background: var(--destructive-subtle); color: var(--destructive-strong);
+}
+.ph-resumo-erros__titulo { display: flex; align-items: center; gap: var(--espaco-2); margin: 0 0 var(--espaco-2); font-size: 1rem; font-weight: 700; }
+.ph-resumo-erros ul { margin: 0; padding-left: var(--espaco-5); font-size: 0.875rem; }
+.ph-resumo-erros a { color: inherit; text-underline-offset: 4px; }
+
+/* ════════ ALERTA (fixo na página) e AVISO (toast) ════════ */
+.ph-alerta {
+  position: relative; display: flex; gap: var(--espaco-3); width: 100%;
+  padding: var(--espaco-4); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--muted); color: var(--foreground);
+}
+.ph-alerta__corpo { flex: 1; display: flex; flex-direction: column; gap: var(--espaco-1); }
+.ph-alerta__titulo { margin: 0; font-size: 0.875rem; font-weight: 700; line-height: 1.375; }
+.ph-alerta__texto { margin: 0; font-size: 0.875rem; line-height: 1.625; }
+.ph-alerta--info    { background: var(--info-subtle);        border-color: color-mix(in srgb, var(--info) 25%, transparent);        color: var(--info-strong); }
+.ph-alerta--sucesso { background: var(--success-subtle);     border-color: color-mix(in srgb, var(--success) 25%, transparent);     color: var(--success-strong); }
+.ph-alerta--atencao { background: var(--warning-subtle);     border-color: color-mix(in srgb, var(--warning) 25%, transparent);     color: var(--warning-strong); }
+.ph-alerta--erro    { background: var(--destructive-subtle); border-color: color-mix(in srgb, var(--destructive) 25%, transparent); color: var(--destructive-strong); }
+.ph-fechar {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: var(--alvo-toque); height: var(--alvo-toque); margin: calc(var(--espaco-2) * -1) calc(var(--espaco-2) * -1) 0 0;
+  border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
+}
+.ph-fechar:hover { background: color-mix(in srgb, var(--foreground) 5%, transparent); }
+.ph-fechar:focus-visible { outline-color: currentColor; }
+
+.ph-avisos {
+  position: fixed; inset: auto 0 0 0; z-index: var(--z-sobre-o-cabecalho);
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--espaco-2);
+  padding: var(--espaco-4); pointer-events: none;
+}
+@media (min-width: 48rem) { .ph-avisos { left: auto; width: 24rem; } }
+.ph-avisos > .ph-alerta { pointer-events: auto; box-shadow: var(--sombra-flutuante); animation: ph-entrar var(--duracao-media) var(--ease-entrar) both; }
+@keyframes ph-entrar { from { opacity: 0; transform: translateY(0.5rem); } }
+
+/* ════════ CARTÃO ════════ */
+.ph-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius-superficie);
+  background: var(--card); color: var(--card-foreground); box-shadow: var(--sombra-repouso);
+}
+.ph-card--elevado { box-shadow: var(--sombra-flutuante); }
+.ph-card--contorno { border-color: var(--border-interactive); box-shadow: none; }
+.ph-card--interativo { position: relative; transition: box-shadow 200ms, border-color 200ms; }
+.ph-card--interativo:hover { border-color: var(--border-interactive); box-shadow: var(--sombra-hover); }
+.ph-card--interativo:has(:focus-visible) { outline: var(--largura-foco) solid var(--ring); outline-offset: var(--afastamento-foco); }
+.ph-card--interativo :focus-visible { outline: none; }
+/* o link do título cobre o cartão inteiro */
+.ph-card__link { color: inherit; text-decoration: none; }
+.ph-card__link::after { content: ""; position: absolute; inset: 0; }
+.ph-card__midia { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--muted); }
+.ph-card__midia > img { width: 100%; height: 100%; object-fit: cover; }
+/* Sem foto: fundo de marca. Área grande e decorativa — o único uso permitido de --brand-* */
+.ph-card__midia--marca { background: linear-gradient(135deg, var(--primary-dark), var(--brand-red)); }
+.ph-card__midia--marca-verde { background: linear-gradient(135deg, var(--secondary-dark), var(--brand-green)); }
+.ph-card__cabecalho { display: flex; flex-direction: column; gap: 0.375rem; padding: var(--espaco-6) var(--espaco-6) 0; }
+.ph-card__titulo { margin: 0; font-size: 1.125rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.025em; }
+.ph-card__descricao { margin: 0; font-size: 0.875rem; line-height: 1.625; color: var(--muted-foreground); }
+.ph-card__conteudo { padding: var(--espaco-6); }
+.ph-card__rodape { margin-top: auto; display: flex; align-items: center; gap: var(--espaco-3); padding: var(--espaco-4) var(--espaco-6); border-top: 1px solid var(--border); }
+
+/* Cartão de curso */
+.ph-curso { height: 100%; }
+.ph-curso__tags { position: absolute; left: var(--espaco-4); top: var(--espaco-4); display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.ph-curso__corpo { flex: 1; display: flex; flex-direction: column; padding: var(--espaco-6); }
+.ph-curso__selos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-bottom: var(--espaco-3); }
+.ph-curso__titulo { margin: 0 0 var(--espaco-2); font-size: 1.125rem; line-height: 1.4; font-weight: 700; transition: color var(--duracao-rapida); }
+.ph-curso:hover .ph-curso__titulo { color: var(--primary); }
+.ph-curso__descricao { margin: 0 0 var(--espaco-6); font-size: 0.875rem; line-height: 1.625; color: var(--muted-foreground); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ph-curso__preco { margin-top: auto; padding-top: var(--espaco-4); border-top: 1px solid var(--border); }
+.ph-curso__linha-preco { margin: 0; }
+.ph-curso__valor { font-size: 1.5rem; line-height: 2rem; font-weight: 900; letter-spacing: var(--tracking-pesado); }
+.ph-curso__cta {
+  display: flex; align-items: center; justify-content: center; gap: var(--espaco-2); margin-top: var(--espaco-4);
+  min-height: var(--alvo-toque); padding: var(--espaco-3) var(--espaco-6); border-radius: var(--radius-controle);
+  background: var(--secondary); color: var(--secondary-foreground); font-weight: 700; transition: background-color var(--duracao-rapida);
+}
+.ph-curso:hover .ph-curso__cta { background: var(--secondary-dark); }
+
+/* Caixa de ícone */
+.ph-caixa-icone { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 3rem; height: 3rem; border-radius: var(--radius-lg); background: var(--primary-subtle); color: var(--primary); }
+.ph-caixa-icone--sm { width: 2rem; height: 2rem; border-radius: var(--radius-md); }
+.ph-caixa-icone--lg { width: 4rem; height: 4rem; border-radius: var(--radius-xl); }
+.ph-caixa-icone--lg .ph-icone { width: 2rem; height: 2rem; }
+.ph-caixa-icone--secundaria { background: var(--secondary-subtle); color: var(--secondary); }
+.ph-caixa-icone--contorno { background: transparent; color: var(--muted-foreground); box-shadow: inset 0 0 0 1px var(--border); }
+.ph-caixa-icone--redonda { border-radius: 50%; }
+
+/* Número em destaque */
+.ph-estatistica { display: flex; flex-direction: column-reverse; justify-content: center; gap: var(--espaco-2); padding: var(--espaco-6); text-align: center; }
+.ph-estatistica__valor { margin: 0; font-size: 1.875rem; line-height: 1.25; font-weight: 900; color: var(--primary); }
+.ph-estatistica__rotulo { margin: 0; font-size: 0.875rem; color: var(--muted-foreground); text-wrap: balance; }
+@media (min-width: 48rem) { .ph-estatistica__valor { font-size: 2.25rem; } }
+@media (min-width: 64rem) { .ph-estatistica__valor { font-size: 3rem; } }
+
+/* ════════ AVATAR ════════ */
+.ph-avatar {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 2.5rem; height: 2.5rem; border: 2px solid var(--card); border-radius: 50%;
+  background: var(--muted); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; color: var(--muted-foreground);
+}
+.ph-avatar > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.ph-avatar--sm { width: 2rem; height: 2rem; font-size: 0.75rem; }
+.ph-avatar--lg { width: 3rem; height: 3rem; font-size: 1rem; }
+.ph-avatar--xl { width: 4rem; height: 4rem; font-size: 1.25rem; }
+.ph-avatar__status { position: absolute; right: 0; bottom: 0; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 2px var(--card); }
+.ph-avatar__status--ausente { background: var(--card); border: 2px solid var(--muted-foreground); }
+.ph-grupo-avatares { display: flex; }
+.ph-grupo-avatares > .ph-avatar + .ph-avatar { margin-left: -0.75rem; }
+
+/* ════════ PROGRESSO ════════ */
+.ph-progresso { display: flex; flex-direction: column; gap: var(--espaco-2); width: 100%; }
+.ph-progresso__topo { display: flex; justify-content: space-between; align-items: flex-end; font-size: 0.875rem; }
+.ph-progresso__rotulo { font-weight: 500; }
+.ph-progresso__valor { font-size: 0.75rem; font-weight: 700; color: var(--muted-foreground); }
+.ph-progresso__trilha { width: 100%; height: 0.625rem; overflow: hidden; border: 1px solid var(--border-interactive); border-radius: 999px; background: var(--card); }
+.ph-progresso__barra { height: 100%; border-radius: 999px; background: var(--primary); transition: width var(--duracao-lenta) var(--ease-padrao); }
+.ph-progresso--sucesso .ph-progresso__barra { background: var(--success); }
+.ph-progresso--info .ph-progresso__barra { background: var(--info); }
+.ph-progresso--atencao .ph-progresso__barra { background: var(--warning); }
+
+/* ════════ ESQUELETO (carregando) ════════ */
+.ph-esqueleto { display: block; border-radius: var(--radius-md); background: var(--muted); animation: ph-pulso 1.6s var(--ease-padrao) infinite; }
+
+/* ════════ NAVEGAÇÃO ════════ */
+.ph-trilha ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-1); margin: 0; padding: 0; list-style: none; font-size: 0.875rem; font-weight: 500; }
+.ph-trilha li { display: inline-flex; align-items: center; gap: var(--espaco-1); }
+.ph-trilha li + li::before { content: "/"; color: var(--muted-foreground); padding-inline: var(--espaco-1); }
+.ph-trilha a { display: inline-flex; align-items: center; min-height: var(--alvo-toque); border-radius: var(--radius-sm); color: var(--muted-foreground); text-decoration: none; text-underline-offset: 4px; }
+.ph-trilha a:hover { color: var(--primary); text-decoration: underline; }
+.ph-trilha [aria-current="page"] { font-weight: 700; color: var(--foreground); }
+
+.ph-paginacao ul { display: flex; align-items: center; justify-content: center; gap: var(--espaco-1); margin: 0; padding: 0; list-style: none; }
+.ph-paginacao a, .ph-paginacao span[aria-disabled] {
+  display: inline-flex; align-items: center; justify-content: center; min-width: var(--alvo-toque); height: var(--alvo-toque); padding-inline: var(--espaco-2);
+  border: 1px solid var(--border-interactive); border-radius: var(--radius-lg);
+  font-size: 0.875rem; font-weight: 700; color: var(--foreground); text-decoration: none; transition: background-color var(--duracao-rapida);
+}
+.ph-paginacao a:hover { background: var(--muted); }
+.ph-paginacao a[aria-current="page"] { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); box-shadow: var(--sombra-repouso); }
+.ph-paginacao span[aria-disabled] { opacity: 0.5; cursor: not-allowed; }
+.ph-paginacao .ph-reticencias { color: var(--muted-foreground); padding-inline: var(--espaco-1); }
+@media (min-width: 48rem) { .ph-paginacao ul { gap: var(--espaco-2); } }
+
+/* Abas (role="tablist") — o JS de #phorte-comportamento ativa todo [data-abas] */
+.ph-abas { min-width: 0; }
+.ph-abas__lista { display: flex; gap: var(--espaco-6); overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+.ph-aba {
+  position: relative; flex-shrink: 0; min-height: var(--alvo-toque); padding: 0 var(--espaco-1);
+  border: 0; border-radius: var(--radius-xs); background: none; cursor: pointer;
+  font-size: 1rem; font-weight: 700; white-space: nowrap; color: var(--muted-foreground); transition: color var(--duracao-rapida);
+}
+.ph-aba:hover { color: var(--foreground); }
+.ph-aba[aria-selected="true"] { color: var(--primary); }
+.ph-aba[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 0 0; height: 0.25rem; border-radius: 999px; background: var(--primary); }
+.ph-abas__painel { padding-top: var(--espaco-6); }
+
+/* Acordeão — <details class="ph-acordeao"><summary>…</summary>…</details> */
+.ph-acordeoes { display: flex; flex-direction: column; gap: var(--espaco-3); }
+.ph-acordeao { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-2xl); background: var(--card); box-shadow: var(--sombra-repouso); transition: box-shadow var(--duracao-rapida); }
+.ph-acordeao:hover { box-shadow: var(--sombra-hover); }
+.ph-acordeao > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4);
+  padding: var(--espaco-5); list-style: none; cursor: pointer; font-weight: 600; line-height: 1.5;
+}
+.ph-acordeao > summary::-webkit-details-marker { display: none; }
+.ph-acordeao > summary:hover { background: color-mix(in srgb, var(--muted) 50%, transparent); }
+.ph-acordeao > summary:focus-visible { outline-offset: calc(var(--largura-foco) * -1); }
+.ph-acordeao__seta { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--muted); color: var(--muted-foreground); transition: transform var(--duracao-media) var(--ease-padrao); }
+.ph-acordeao[open] .ph-acordeao__seta { transform: rotate(180deg); background: var(--border); color: var(--foreground); }
+.ph-acordeao__conteudo { padding: var(--espaco-6); border-top: 1px solid var(--border); font-size: 0.875rem; line-height: 1.625; color: var(--muted-foreground); }
+@media (min-width: 48rem) {
+  .ph-acordeao > summary { padding: var(--espaco-6); }
+  .ph-acordeao__conteudo { padding-inline: var(--espaco-8); font-size: 1rem; }
+}
+
+/* ════════ TABELA ════════ */
+.ph-tabela { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+.ph-tabela table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.ph-tabela caption { padding: var(--espaco-4) var(--espaco-4) var(--espaco-2); text-align: left; font-size: 1rem; font-weight: 700; }
+.ph-tabela th, .ph-tabela td { padding: var(--espaco-3) var(--espaco-4); border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.ph-tabela th { font-size: var(--text-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.025em; color: var(--muted-foreground); }
+.ph-tabela tbody tr:nth-child(even) { background: var(--muted); }
+.ph-tabela tbody tr:last-child td { border-bottom: 0; }
+.ph-tabela .ph-numero { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ════════ DICA (tooltip) ════════ */
+.ph-dica { position: relative; display: inline-flex; }
+.ph-dica__balao {
+  position: absolute; bottom: calc(100% + var(--espaco-2)); left: 50%; z-index: var(--z-dropdown);
+  width: max-content; max-width: 16rem; padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--radius-md); background: var(--foreground); color: var(--ink-inverse);
+  font-size: 0.75rem; line-height: 1.625; box-shadow: var(--sombra-flutuante);
+  transform: translateX(-50%); opacity: 0; visibility: hidden; transition: opacity var(--duracao-rapida);
+}
+.ph-dica:hover .ph-dica__balao, .ph-dica:focus-within .ph-dica__balao { opacity: 1; visibility: visible; }
+
+/* ════════ MODAL — <dialog class="ph-modal"> ════════ */
+.ph-modal {
+  width: calc(100% - 2rem); max-width: 28rem; padding: 0; border: 0; border-radius: var(--radius-xl);
+  background: var(--card); color: var(--foreground); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+.ph-modal--lg { max-width: 42rem; }
+.ph-modal::backdrop { background: var(--veu-forte); backdrop-filter: blur(4px); }
+.ph-modal[open] { animation: ph-zoom var(--duracao-rapida) var(--ease-entrar); }
+@keyframes ph-zoom { from { opacity: 0; transform: scale(0.95); } }
+.ph-modal__cabecalho { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--espaco-4); padding: var(--espaco-6); border-bottom: 1px solid var(--border); }
+.ph-modal__titulo { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.ph-modal__descricao { margin: var(--espaco-1) 0 0; font-size: 0.875rem; line-height: 1.625; color: var(--muted-foreground); }
+.ph-modal__corpo { padding: var(--espaco-6); }
+.ph-modal__rodape { display: flex; justify-content: flex-end; gap: var(--espaco-3); padding: var(--espaco-4) var(--espaco-6); border-top: 1px solid var(--border); background: var(--muted); }
+.ph-modal .ph-fechar { margin: calc(var(--espaco-2) * -1) calc(var(--espaco-2) * -1) 0 0; color: var(--muted-foreground); }
+
+/* ════════ ESTADO VAZIO ════════ */
+.ph-vazio { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--espaco-3); padding: var(--espaco-12) var(--espaco-6); border-radius: var(--radius-lg); background: var(--muted); text-align: center; }
+.ph-vazio--contorno { background: var(--card); border: 1px dashed var(--border-interactive); }
+.ph-vazio__icone { display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border: 1px solid var(--border); border-radius: 50%; background: var(--card); color: var(--muted-foreground); }
+.ph-vazio__titulo { margin: 0; font-size: 1.125rem; font-weight: 700; }
+.ph-vazio__texto { margin: 0; max-width: 20rem; font-size: 0.875rem; color: var(--muted-foreground); }
+
+/* ════════ TÍTULO DE SEÇÃO ════════ */
+.ph-titulo-secao { display: flex; flex-direction: column; gap: var(--espaco-3); }
+.ph-titulo-secao--centro { align-items: center; text-align: center; }
+.ph-titulo-secao__sobretitulo { font-size: var(--text-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); }
+.ph-titulo-secao__subtitulo { margin: 0; max-width: 42rem; color: var(--muted-foreground); }
+.ph-sobre-escuro .ph-titulo-secao__sobretitulo, .ph-sobre-escuro .ph-titulo-secao__subtitulo { color: var(--ink-inverse-muted); }
+
+/* ════════ PADRÕES DE PÁGINA ════════ */
+.ph-navbar { position: sticky; top: 0; z-index: var(--z-modal); background: var(--card); box-shadow: 0 12px 28px -30px rgb(15 23 42 / 0.22); border-bottom: 1px solid var(--border); }
+.ph-navbar__faixa { background: var(--footer-red); color: var(--ink-inverse); font-size: 0.75rem; }
+.ph-navbar__faixa .ph-pagina { display: flex; align-items: center; justify-content: flex-end; gap: var(--espaco-4); min-height: 2.5rem; }
+.ph-navbar__barra { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-6); min-height: 4rem; }
+.ph-navbar__logo { display: inline-flex; border-radius: var(--radius-sm); }
+.ph-navbar__logo img { height: 2.5rem; width: auto; }
+.ph-navbar__links { display: none; gap: var(--espaco-2); margin: 0; padding: 0; list-style: none; }
+.ph-navbar__links a { display: inline-flex; align-items: center; min-height: var(--alvo-toque); padding-inline: var(--espaco-3); border-radius: var(--radius-md); font-size: 0.875rem; font-weight: 500; color: var(--foreground); text-decoration: none; }
+.ph-navbar__links a:hover, .ph-navbar__links a[aria-current="page"] { color: var(--primary); }
+.ph-navbar__acoes { display: flex; align-items: center; gap: var(--espaco-2); }
+.ph-navbar__menu { display: inline-flex; }
+@media (min-width: 64rem) {
+  .ph-navbar__barra { min-height: 5.25rem; }
+  .ph-navbar__links { display: flex; }
+  .ph-navbar__menu { display: none; }
+}
+
+.ph-hero { position: relative; overflow: hidden; background: var(--primary-dark); color: var(--ink-inverse); }
+.ph-hero::after { content: ""; position: absolute; right: -6rem; top: -6rem; width: 20rem; height: 20rem; border-radius: 50%; background: var(--brand-red); opacity: 0.35; pointer-events: none; }
+.ph-hero .ph-pagina { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--espaco-6); padding-block: var(--espaco-16); }
+.ph-hero__texto { margin: 0; max-width: 40rem; font-size: 1.125rem; line-height: 1.625; color: var(--ink-inverse-muted); }
+.ph-hero__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-4); }
+@media (min-width: 48rem) { .ph-hero .ph-pagina { padding-block: var(--espaco-24); } }
+
+.ph-secao { padding-block: var(--espaco-16); }
+@media (min-width: 48rem) { .ph-secao { padding-block: var(--espaco-20); } }
+
+/* Grades — uma coluna no celular, crescem no tablet e no computador */
+.ph-grade { display: grid; gap: var(--espaco-6); grid-template-columns: 1fr; }
+@media (min-width: 48rem) { .ph-grade--2, .ph-grade--3, .ph-grade--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .ph-grade--3 { grid-template-columns: repeat(3, 1fr); } .ph-grade--4 { grid-template-columns: repeat(4, 1fr); } }
+
+.ph-rodape { background: var(--footer-red); color: var(--ink-inverse); }
+.ph-rodape .ph-pagina { padding-block: var(--espaco-12); }
+.ph-rodape__colunas { display: grid; gap: var(--espaco-8); grid-template-columns: 1fr; }
+@media (min-width: 48rem) { .ph-rodape__colunas { grid-template-columns: 2fr 1fr 1fr; } }
+.ph-rodape__marca { display: flex; flex-direction: column; gap: var(--espaco-4); }
+.ph-rodape__logo { height: 3.75rem; width: auto; }
+.ph-rodape__contato { margin: 0; font-size: 0.875rem; color: var(--ink-inverse-muted); }
+.ph-rodape__titulo { margin: 0 0 var(--espaco-3); font-size: var(--text-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-inverse-muted); }
+.ph-rodape ul { margin: 0; padding: 0; list-style: none; }
+.ph-rodape li a { display: inline-flex; align-items: center; min-height: var(--alvo-toque); font-size: 0.875rem; color: var(--ink-inverse); text-decoration: none; }
+.ph-rodape li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ph-rodape__base { margin-top: var(--espaco-8); padding-top: var(--espaco-6); border-top: 1px solid var(--sobre-escuro-forte); font-size: 0.75rem; color: var(--ink-inverse-muted); }
+</style>
+
+<style id="doc">
+/* Só para exibir esta página de referência. NÃO copie para projetos. */
+.doc { padding-block: var(--espaco-8) var(--espaco-24); }
+.doc > * + * { margin-top: var(--espaco-16); }
+.doc section { display: flex; flex-direction: column; gap: var(--espaco-4); }
+.doc h2.doc-titulo { margin: 0; padding-bottom: var(--espaco-3); border-bottom: 1px solid var(--border); font-size: 1.5rem; font-weight: 700; }
+.doc h3.doc-sub { margin: var(--espaco-2) 0 0; font-size: 1rem; font-weight: 700; }
+.doc p.doc-p { margin: 0; max-width: 48rem; color: var(--muted-foreground); }
+.doc code { padding: 0 0.3em; border-radius: var(--radius-xs); background: var(--muted); font: 0.8125em ui-monospace, Consolas, monospace; }
+.doc-ficha { display: grid; grid-template-columns: 1fr; gap: var(--espaco-1) var(--espaco-4); margin: 0; padding: var(--espaco-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); font-size: 0.875rem; }
+.doc-ficha dt { font-weight: 700; }
+.doc-ficha dd { margin: 0 0 var(--espaco-2); color: var(--muted-foreground); }
+@media (min-width: 48rem) { .doc-ficha { grid-template-columns: 10rem 1fr; } .doc-ficha dd { margin: 0; } }
+.doc-exemplo { padding: var(--espaco-6); border: 1px dashed var(--border-interactive); border-radius: var(--radius-superficie); background: var(--card); }
+.doc-exemplo--escuro { background: var(--foreground); }
+.doc-exemplo--cheio { padding: 0; overflow: hidden; }
+.doc-exemplo .ph-navbar { position: relative; } /* na página real ela é fixa no topo */
+.doc-tabela { width: 100%; overflow-x: auto; }
+.doc-tabela table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.doc-tabela th, .doc-tabela td { padding: var(--espaco-2) var(--espaco-3); border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.doc-tabela th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-foreground); }
+.doc-amostra { display: inline-block; width: 1.5rem; height: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); vertical-align: middle; }
+.doc-indice { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: 0; padding: 0; list-style: none; }
+.doc-indice a { display: inline-flex; align-items: center; min-height: var(--alvo-toque); padding-inline: var(--espaco-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); font-size: 0.875rem; color: var(--foreground); text-decoration: none; }
+.doc-indice a:hover { border-color: var(--border-interactive); }
+</style>
+</head>
+<body>
+<a class="ph-pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ÍCONES: Lucide (lucide.dev), a biblioteca oficial. Copie este bloco para o <body> do projeto.
+     Uso: <svg class="ph-icone" aria-hidden="true"><use href="#i-NOME"/></svg>
+     Tamanhos: .ph-icone (20px) · .ph-icone--sm (16px) · .ph-icone--lg (24px). Cor = cor do texto.
+     Ícone que não está aqui: copie o <path> do lucide.dev para um novo <symbol id="i-…">. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-sucesso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-atencao" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-erro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-seta-baixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-seta-direita" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-seta-esquerda" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-capelo" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-carregando" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-telefone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-local" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-externo" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></symbol>
+</svg>
+
+<main id="conteudo" class="ph-pagina doc" tabindex="-1">
+
+<header class="ph-pilha ph-pilha--sm">
+  <img src="logos/logo-phorte.svg" alt="Faculdade Phorte" width="100" height="44">
+  <h1 class="ph-h2">Design System Phorte — referência para IA</h1>
+  <p class="doc-p">Leia o comentário no início do código-fonte: ele tem as regras obrigatórias e o checklist. Abaixo, a tabela de intenções, os tokens e uma ficha por componente com o HTML canônico.</p>
+  <nav aria-label="Seções">
+    <ul class="doc-indice">
+      <li><a href="#intencoes">Intenções</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#tipografia">Tipografia</a></li><li><a href="#layout">Layout</a></li><li><a href="#botao">Botão</a></li><li><a href="#link">Link</a></li><li><a href="#badge">Badge</a></li><li><a href="#tag">Tag</a></li><li><a href="#campo">Campo</a></li><li><a href="#escolha">Checkbox, rádio, interruptor</a></li><li><a href="#resumo-erros">Resumo de erros</a></li><li><a href="#alerta">Alerta</a></li><li><a href="#aviso">Aviso</a></li><li><a href="#cartao">Cartão</a></li><li><a href="#cartao-curso">Cartão de curso</a></li><li><a href="#caixa-icone">Caixa de ícone</a></li><li><a href="#estatistica">Número em destaque</a></li><li><a href="#titulo-secao">Título de seção</a></li><li><a href="#trilha">Trilha</a></li><li><a href="#paginacao">Paginação</a></li><li><a href="#abas">Abas</a></li><li><a href="#acordeao">Acordeão</a></li><li><a href="#tabela">Tabela</a></li><li><a href="#progresso">Progresso</a></li><li><a href="#esqueleto">Esqueleto</a></li><li><a href="#avatar">Avatar</a></li><li><a href="#modal">Modal</a></li><li><a href="#dica">Dica</a></li><li><a href="#vazio">Estado vazio</a></li><li><a href="#pagina-modelo">Página modelo</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════ INTENÇÕES ═══════════════════════════ -->
+<section id="intencoes" aria-labelledby="t-intencoes">
+  <h2 class="doc-titulo" id="t-intencoes">Intenção → componente</h2>
+  <div class="doc-tabela">
+    <table>
+      <thead><tr><th scope="col">Quando o pedido é…</th><th scope="col">Use</th><th scope="col">Observação</th></tr></thead>
+      <tbody>
+        <tr><td>Ação principal da tela (enviar, continuar, salvar)</td><td><code>.ph-btn</code></td><td>Um por área.</td></tr>
+        <tr><td>Inscrever-se, matricular-se, comprar</td><td><code>.ph-btn.ph-btn--secondary</code></td><td>O verde é reservado à conversão.</td></tr>
+        <tr><td>Ação alternativa (voltar, cancelar, ver mais)</td><td><code>.ph-btn--outline</code> ou <code>--ghost</code></td><td>Ghost para a menos importante.</td></tr>
+        <tr><td>Excluir, cancelar matrícula</td><td><code>.ph-btn--destructive</code></td><td>Confirme com <code>.ph-modal</code>.</td></tr>
+        <tr><td>Ir para outra página dentro do texto</td><td><code>.ph-link</code></td><td>Botão é para ação, link é para navegação.</td></tr>
+        <tr><td>Status (aprovado, pendente, recusado), categoria</td><td><code>.ph-badge</code></td><td>Com ícone ou texto que diga o estado.</td></tr>
+        <tr><td>Rótulo sobre foto ou no topo do cartão (ao vivo, últimas vagas)</td><td><code>.ph-tag</code></td><td>Texto curto, caixa-alta automática.</td></tr>
+        <tr><td>Formulário (inscrição, contato, cadastro)</td><td><code>.ph-campo</code> + <code>.ph-input</code></td><td>Mais <code>.ph-resumo-erros</code> no topo ao enviar com erro.</td></tr>
+        <tr><td>Várias opções, pode marcar mais de uma</td><td><code>.ph-checkbox</code></td><td>Dentro de <code>fieldset.ph-grupo-opcoes</code>.</td></tr>
+        <tr><td>Várias opções, só uma</td><td><code>.ph-radio</code> (até ~5) ou <code>select.ph-input</code></td><td></td></tr>
+        <tr><td>Ligar/desligar uma preferência com efeito imediato</td><td><code>.ph-toggle</code></td><td><code>role="switch"</code>.</td></tr>
+        <tr><td>Mensagem que fica na página (informação, atenção, erro)</td><td><code>.ph-alerta</code></td><td></td></tr>
+        <tr><td>Confirmação temporária após uma ação ("salvo")</td><td>Aviso em <code>.ph-avisos</code></td><td>Some sozinho; precisa do JS.</td></tr>
+        <tr><td>Confirmar uma decisão, formulário curto sobreposto</td><td><code>dialog.ph-modal</code></td><td>Precisa do JS.</td></tr>
+        <tr><td>Explicar um ícone ou termo em uma frase</td><td><code>.ph-dica</code></td><td>Nunca conteúdo essencial.</td></tr>
+        <tr><td>Bloco de conteúdo genérico</td><td><code>.ph-card</code></td><td></td></tr>
+        <tr><td>Lista/vitrine de cursos</td><td><code>.ph-grade--3</code> + <code>.ph-curso</code></td><td></td></tr>
+        <tr><td>Diferenciais com ícone ("por que estudar aqui")</td><td><code>.ph-card</code> + <code>.ph-caixa-icone</code></td><td></td></tr>
+        <tr><td>Números institucionais (anos, alunos, nota MEC)</td><td><code>.ph-estatistica</code></td><td></td></tr>
+        <tr><td>Abertura de seção (sobretítulo + título + subtítulo)</td><td><code>.ph-titulo-secao</code></td><td></td></tr>
+        <tr><td>Topo de página / banner principal</td><td><code>.ph-hero</code></td><td>Ver página modelo.</td></tr>
+        <tr><td>Perguntas frequentes</td><td><code>details.ph-acordeao</code></td><td>Sem JS.</td></tr>
+        <tr><td>Conteúdos alternáveis no mesmo lugar</td><td><code>.ph-abas</code></td><td>Precisa do JS.</td></tr>
+        <tr><td>Dados em linhas e colunas</td><td><code>.ph-tabela</code></td><td>Nunca tabela para layout.</td></tr>
+        <tr><td>Onde estou no site</td><td><code>.ph-trilha</code></td><td></td></tr>
+        <tr><td>Lista longa em páginas</td><td><code>.ph-paginacao</code></td><td></td></tr>
+        <tr><td>Andamento (carga horária, etapas, vagas)</td><td><code>.ph-progresso</code></td><td></td></tr>
+        <tr><td>Conteúdo carregando</td><td><code>.ph-esqueleto</code></td><td>Com a forma do conteúdo final.</td></tr>
+        <tr><td>Lista sem resultados</td><td><code>.ph-vazio</code></td><td>Diga o que fazer em seguida.</td></tr>
+        <tr><td>Pessoa (professor, aluno)</td><td><code>.ph-avatar</code></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TOKENS ═══════════════════════════ -->
+<section id="tokens" aria-labelledby="t-tokens">
+  <h2 class="doc-titulo" id="t-tokens">Tokens</h2>
+  <p class="doc-p">Use sempre <code>var(--nome)</code>. Os valores estão aqui para você saber o que cada um é, não para copiar o número.</p>
+  <h3 class="doc-sub">Cor</h3>
+  <div class="doc-tabela">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
+      <tbody>
+        <tr><td><span class="doc-amostra" style="background:var(--primary)"></span></td><td><code>--primary</code></td><td>#D42B2B</td><td>Ação principal, link, valor em destaque. 5,02:1 com branco.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--primary-dark)"></span></td><td><code>--primary-dark</code></td><td>#A81E1E</td><td>Hover do primário; fundo do hero. 7,32:1.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--primary-subtle)"></span></td><td><code>--primary-subtle</code></td><td>#FBEAEA</td><td>Fundo de caixa de ícone, item ativo.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--primary-foreground)"></span></td><td><code>--primary-foreground</code></td><td>#FFFFFF</td><td>Texto sobre --primary.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--secondary)"></span></td><td><code>--secondary</code></td><td>#0B8434</td><td>Conversão (inscrição), interruptor ligado. 4,81:1.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--secondary-dark)"></span></td><td><code>--secondary-dark</code></td><td>#0D6B2E</td><td>Hover do secundário; texto sobre --secondary-subtle.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--secondary-subtle)"></span></td><td><code>--secondary-subtle</code></td><td>#EAF4EE</td><td>Botão tonal, caixa de ícone verde.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--brand-red)"></span></td><td><code>--brand-red</code></td><td>#E64242</td><td><strong>Decorativo.</strong> Áreas grandes sem texto. Proibido em controle e texto pequeno.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--brand-green)"></span></td><td><code>--brand-green</code></td><td>#13B241</td><td><strong>Decorativo.</strong> 2,81:1 com branco — reprova.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--footer-red)"></span></td><td><code>--footer-red</code></td><td>#7D1B1B</td><td>Fundo do rodapé e da faixa superior da navbar. É também o <code>--ring</code>.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--background)"></span></td><td><code>--background</code></td><td>#FAFAFA</td><td>Fundo da página e dos campos.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--card)"></span></td><td><code>--card</code></td><td>#FFFFFF</td><td>Superfície de cartão, modal, tabela.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--foreground)"></span></td><td><code>--foreground</code></td><td>#1A1A1A</td><td>Texto principal; fundo da dica.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--muted)"></span></td><td><code>--muted</code></td><td>#F4F6F9</td><td>Superfície suave, hover de item, linha par da tabela.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--muted-foreground)"></span></td><td><code>--muted-foreground</code></td><td>#595959</td><td>Texto secundário, ajuda, rótulo de campo.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--border)"></span></td><td><code>--border</code></td><td>#E5E5E5</td><td>Divisória decorativa. Não serve como limite de controle.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--border-interactive)"></span></td><td><code>--border-interactive</code></td><td>#8C8C8C</td><td>Limite de campo, checkbox, botão contorno. 3,22:1.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--border-focus)"></span></td><td><code>--border-focus</code></td><td>#6B6B6B</td><td>Borda de campo em foco.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--ring)"></span></td><td><code>--ring</code></td><td>= --footer-red</td><td>Anel de foco. Sobre escuro: <code>--ring-inverse</code> (via <code>.ph-sobre-escuro</code>).</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--ink-inverse)"></span></td><td><code>--ink-inverse</code></td><td>#FAFAFA</td><td>Texto sobre fundo escuro.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--ink-inverse-muted)"></span></td><td><code>--ink-inverse-muted</code></td><td>#C7C7C7</td><td>Texto secundário sobre fundo escuro.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--success)"></span></td><td><code>--success</code> / <code>-subtle</code> / <code>-strong</code></td><td>#2E844A / #EEF5F1 / #276F3E</td><td>Sucesso: sólido / fundo do alerta / texto sobre o fundo.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--warning)"></span></td><td><code>--warning</code> / <code>-subtle</code> / <code>-strong</code></td><td>#DD7A01 / #FCF4EB / #945201</td><td>Atenção. Sobre --warning o texto é escuro (<code>--warning-foreground</code>).</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--info)"></span></td><td><code>--info</code> / <code>-subtle</code> / <code>-strong</code></td><td>#1D345E / #EDF0F5 / #142544</td><td>Informação neutra (marinho).</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--destructive)"></span></td><td><code>--destructive</code> / <code>-subtle</code></td><td>#BA0517 / #F9EBEC</td><td>Erro e ação destrutiva. O texto forte é o próprio --destructive.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--veu-forte)"></span></td><td><code>--veu-sutil|medio|forte|maximo</code></td><td>preto 10/40/60/80%</td><td>Escurecer foto ou fundo (atrás do modal: forte).</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--foreground);box-shadow:inset 0 0 0 1rem var(--sobre-escuro-forte)"></span></td><td><code>--sobre-escuro-sutil|medio|forte|destaque</code></td><td>branco 5/10/20/50%</td><td>Superfície e divisória sobre fundo escuro.</td></tr>
+        <tr><td><span class="doc-amostra" style="background:var(--vidro)"></span></td><td><code>--vidro</code></td><td>branco 90%</td><td>Selo sobre foto.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="doc-sub">Demais tokens</h3>
+  <div class="doc-tabela">
+    <table>
+      <thead><tr><th scope="col">Grupo</th><th scope="col">Tokens</th></tr></thead>
+      <tbody>
+        <tr><td>Espaçamento</td><td><code>--espaco-0-5</code> 2px · <code>-1</code> 4 · <code>-2</code> 8 · <code>-3</code> 12 · <code>-4</code> 16 · <code>-5</code> 20 · <code>-6</code> 24 · <code>-8</code> 32 · <code>-10</code> 40 · <code>-12</code> 48 · <code>-16</code> 64 · <code>-20</code> 80 · <code>-24</code> 96. Não existem outros degraus.</td></tr>
+        <tr><td>Raio por papel</td><td><code>--radius-controle</code> 8px (botão) · <code>--radius-campo</code> 6px · <code>--radius-superficie</code> 12px (cartão) · <code>--radius-selo</code> 6px · escala <code>--radius-xs|sm|md|lg|xl|2xl|3xl</code> = 2/4/6/8/12/16/24px.</td></tr>
+        <tr><td>Sombra</td><td><code>--sombra-repouso</code> · <code>--sombra-hover</code> · <code>--sombra-flutuante</code> (aviso, menu) · <code>--sombra-sobreposicao</code>.</td></tr>
+        <tr><td>Tipografia</td><td><code>--fonte</code> · <code>--text-titulo-1..4</code> · <code>--text-corpo</code> 16px · <code>--text-apoio</code> 14px · <code>--text-rotulo</code> 12px · <code>--leading-pesado</code> 1,35 · <code>--tracking-pesado</code> −0,01em.</td></tr>
+        <tr><td>Movimento</td><td><code>--duracao-rapida</code> 150ms · <code>--duracao-media</code> 300ms · <code>--duracao-lenta</code> 500ms · <code>--ease-padrao</code> · <code>--ease-entrar</code> · <code>--ease-sair</code>.</td></tr>
+        <tr><td>Foco</td><td><code>--largura-foco</code> 2px · <code>--afastamento-foco</code> 2px · <code>--largura-borda</code> 1px.</td></tr>
+        <tr><td>Camadas</td><td><code>--z-elevado</code> 10 · <code>--z-dropdown</code> 20 · <code>--z-overlay</code> 40 · <code>--z-modal</code> 50 · <code>--z-sobre-o-cabecalho</code> 60 · <code>--z-pular-para-o-conteudo</code> 100.</td></tr>
+        <tr><td>Medidas</td><td><code>--alvo-toque</code> 44px · <code>--container-pagina</code> 1320px.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TIPOGRAFIA ═══════════════════════════ -->
+<section id="tipografia" data-componente="tipografia" aria-labelledby="t-tipografia">
+  <h2 class="doc-titulo" id="t-tipografia">Tipografia</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>ph-h1</code> 36→48px/900 · <code>ph-h2</code> 30→36px/700 · <code>ph-h3</code> 24→30px/700 · <code>ph-h4</code> 20px/700 · <code>ph-corpo</code> 16px · <code>ph-apoio</code> 14px/500 · <code>ph-rotulo</code> 12px/700 caixa-alta. Os títulos crescem a partir de 768px.</dd>
+    <dt>Cor do texto</dt><dd><code>ph-texto-suave</code> (secundário) · <code>ph-texto-primario</code> · <code>ph-texto-secundario</code> · <code>ph-texto-inverso</code>.</dd>
+    <dt>Regras</dt><dd>Sem itálico. Escolha a tag pelo nível do documento e a classe pelo tamanho visual.</dd>
+  </dl>
+  <div class="doc-exemplo ph-pilha">
+    <h2 class="ph-h1">Graduação que transforma</h2>
+    <h3 class="ph-h2">Cursos de pós-graduação</h3>
+    <h4 class="ph-h3">Educação Física e Saúde</h4>
+    <h5 class="ph-h4">Matrículas abertas</h5>
+    <p class="ph-corpo">A Faculdade Phorte forma profissionais para a saúde e o movimento humano.</p>
+    <span class="ph-apoio ph-texto-suave">Texto de apoio, legenda, metadado.</span>
+    <span class="ph-rotulo ph-texto-primario">Sobretítulo</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ LAYOUT ═══════════════════════════ -->
+<section id="layout" data-componente="layout" aria-labelledby="t-layout">
+  <h2 class="doc-titulo" id="t-layout">Layout</h2>
+  <dl class="doc-ficha">
+    <dt>Contêiner</dt><dd><code>ph-pagina</code>: centrado, máximo 1320px, respiro lateral 16px (24px a partir de 768px). Use em cada faixa de largura total: <code>&lt;section class="ph-secao"&gt;&lt;div class="ph-pagina"&gt;…</code>.</dd>
+    <dt>Seção</dt><dd><code>ph-secao</code>: espaço vertical de 64px (80px a partir de 768px).</dd>
+    <dt>Grade</dt><dd><code>ph-grade</code> + <code>ph-grade--2|3|4</code>: 1 coluna no celular, 2 no tablet, 2/3/4 no computador. Espaço de 24px.</dd>
+    <dt>Arranjos</dt><dd><code>ph-linha</code> (lado a lado, quebra linha, 12px) · <code>ph-pilha</code> (empilhado, 16px; <code>--sm</code> 8px; <code>--lg</code> 40px).</dd>
+    <dt>Outros</dt><dd><code>ph-sr-only</code> (só leitor de tela) · <code>ph-pular</code> (link "Pular para o conteúdo") · <code>ph-sobre-escuro</code> (contexto de fundo escuro).</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-grade ph-grade--3">
+      <div class="ph-card ph-card__conteudo">Coluna 1</div>
+      <div class="ph-card ph-card__conteudo">Coluna 2</div>
+      <div class="ph-card ph-card__conteudo">Coluna 3</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ BOTÃO ═══════════════════════════ -->
+<section id="botao" data-componente="botao" aria-labelledby="t-botao">
+  <h2 class="doc-titulo" id="t-botao">Botão</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd>Base <code>ph-btn</code> (= primário vermelho). Variante: <code>--secondary</code> verde · <code>--neutral</code> cinza · <code>--outline</code> · <code>--ghost</code> · <code>--tonal</code> · <code>--success</code> · <code>--destructive</code> · <code>--link</code>. Tamanho: <code>--sm</code> · <code>--lg</code>. Outros: <code>--bloco</code> (100% de largura) · <code>--icone</code> (quadrado, só ícone).</dd>
+    <dt>Elemento</dt><dd><code>&lt;button type="button"&gt;</code> (ou <code>type="submit"</code> em formulário) para ação; <code>&lt;a href&gt;</code> para navegação — a aparência é a mesma.</dd>
+    <dt>Usar</dt><dd>Um primário por área. Verde para inscrição/matrícula/compra. Rótulo é verbo no infinitivo ou imperativo curto: "Quero me inscrever", "Enviar".</dd>
+    <dt>Não usar</dt><dd>Dois primários lado a lado. <code>--link</code> fora de texto (é a única exceção ao alvo de 44px).</dd>
+    <dt>Estados</dt><dd>Desabilitado: atributo <code>disabled</code> (no <code>&lt;a&gt;</code>: <code>aria-disabled="true"</code>). Carregando: <code>aria-busy="true" aria-disabled="true"</code>, ícone <code>#i-carregando</code> e o texto "Carregando…" em <code>ph-sr-only</code>.</dd>
+    <dt>Acessibilidade</dt><dd>Botão só com ícone: <code>aria-label</code> obrigatório. Ícone ao lado de texto: <code>aria-hidden="true"</code>.</dd>
+  </dl>
+  <div class="doc-exemplo ph-pilha">
+    <div class="ph-linha">
+      <button type="button" class="ph-btn">Enviar</button>
+      <button type="button" class="ph-btn ph-btn--secondary">Quero me inscrever</button>
+      <button type="button" class="ph-btn ph-btn--neutral">Neutro</button>
+      <button type="button" class="ph-btn ph-btn--outline">Voltar</button>
+      <button type="button" class="ph-btn ph-btn--ghost">Cancelar</button>
+      <button type="button" class="ph-btn ph-btn--tonal">Tonal</button>
+      <button type="button" class="ph-btn ph-btn--success">Confirmar</button>
+      <button type="button" class="ph-btn ph-btn--destructive">Excluir</button>
+      <button type="button" class="ph-btn ph-btn--link">Ver detalhes</button>
+    </div>
+    <div class="ph-linha">
+      <button type="button" class="ph-btn ph-btn--sm">Pequeno</button>
+      <button type="button" class="ph-btn">Médio</button>
+      <a class="ph-btn ph-btn--secondary ph-btn--lg" href="#botao">Quero me inscrever<svg class="ph-icone" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      <button type="button" class="ph-btn ph-btn--outline"><svg class="ph-icone ph-icone--sm" aria-hidden="true"><use href="#i-calendario"/></svg>Agendar visita</button>
+      <button type="button" class="ph-btn ph-btn--outline ph-btn--icone" aria-label="Buscar"><svg class="ph-icone" aria-hidden="true"><use href="#i-busca"/></svg></button>
+    </div>
+    <div class="ph-linha">
+      <button type="button" class="ph-btn" aria-busy="true" aria-disabled="true"><svg class="ph-icone ph-icone--sm" aria-hidden="true"><use href="#i-carregando"/></svg><span class="ph-sr-only">Carregando…</span><span aria-hidden="true">Enviando</span></button>
+      <button type="button" class="ph-btn" disabled>Desabilitado</button>
+    </div>
+    <button type="submit" class="ph-btn ph-btn--bloco">Largura total</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ LINK ═══════════════════════════ -->
+<section id="link" data-componente="link" aria-labelledby="t-link">
+  <h2 class="doc-titulo" id="t-link">Link</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>ph-link</code> (vermelho) · <code>ph-link--neutro</code> (texto, vermelho no hover) · <code>ph-link--inverso</code> (sobre fundo escuro, dentro de <code>ph-sobre-escuro</code>).</dd>
+    <dt>Regras</dt><dd>Sempre sublinhado. Texto do link diz o destino ("regulamento do processo seletivo"), nunca "clique aqui".</dd>
+  </dl>
+  <div class="doc-exemplo ph-pilha">
+    <p class="ph-corpo">Leia o <a class="ph-link" href="#link">regulamento do processo seletivo</a> antes de se inscrever.</p>
+    <p class="ph-corpo">Fale com a <a class="ph-link ph-link--neutro" href="#link">secretaria acadêmica</a>.</p>
+    <p class="ph-corpo">Edital em PDF: <a class="ph-link" href="#link" target="_blank" rel="noopener noreferrer">edital do vestibular 2027<span class="ph-sr-only"> (abre em nova aba)</span></a>.</p>
+  </div>
+  <div class="doc-exemplo doc-exemplo--escuro ph-sobre-escuro">
+    <p class="ph-corpo">Sobre fundo escuro: <a class="ph-link ph-link--inverso" href="#link">política de privacidade</a>.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ BADGE ═══════════════════════════ -->
+<section id="badge" data-componente="badge" aria-labelledby="t-badge">
+  <h2 class="doc-titulo" id="t-badge">Badge</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>ph-badge</code> (vermelho) + <code>--secondary</code> · <code>--success</code> · <code>--warning</code> · <code>--destructive</code> · <code>--info</code> · <code>--outline</code>.</dd>
+    <dt>Usar</dt><dd>Status ou categoria no fluxo do conteúdo. Ícone sempre à esquerda.</dd>
+    <dt>Não usar</dt><dd>Como botão ou link. Sobre foto (use <code>ph-tag</code>).</dd>
+  </dl>
+  <div class="doc-exemplo ph-linha">
+    <span class="ph-badge">Novo</span>
+    <span class="ph-badge ph-badge--secondary">Graduação</span>
+    <span class="ph-badge ph-badge--success"><svg class="ph-icone" aria-hidden="true"><use href="#i-check"/></svg>Aprovado</span>
+    <span class="ph-badge ph-badge--warning"><svg class="ph-icone" aria-hidden="true"><use href="#i-relogio"/></svg>Em análise</span>
+    <span class="ph-badge ph-badge--destructive"><svg class="ph-icone" aria-hidden="true"><use href="#i-x"/></svg>Recusado</span>
+    <span class="ph-badge ph-badge--info">EAD</span>
+    <span class="ph-badge ph-badge--outline">Pós-graduação</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TAG ═══════════════════════════ -->
+<section id="tag" data-componente="tag" aria-labelledby="t-tag">
+  <h2 class="doc-titulo" id="t-tag">Tag</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>ph-tag</code> (vermelho) + <code>--destaque</code> (verde) · <code>--live</code> (ponto pulsante) · <code>--aviso</code> · <code>--closed</code> · <code>--outline</code> · <code>--vidro</code> (sobre foto) · <code>--neutro</code>.</dd>
+    <dt>Usar</dt><dd>Rótulo curto (1–3 palavras) sobre imagem ou no topo de cartão. Caixa-alta é automática — escreva normal.</dd>
+  </dl>
+  <div class="doc-exemplo ph-linha">
+    <span class="ph-tag">Destaque</span>
+    <span class="ph-tag ph-tag--destaque">Inscrições abertas</span>
+    <span class="ph-tag ph-tag--live">Ao vivo</span>
+    <span class="ph-tag ph-tag--aviso">Últimas vagas</span>
+    <span class="ph-tag ph-tag--closed">Encerrado</span>
+    <span class="ph-tag ph-tag--outline">Presencial</span>
+    <span class="ph-tag ph-tag--neutro">Em breve</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CAMPO ═══════════════════════════ -->
+<section id="campo" data-componente="campo" aria-labelledby="t-campo">
+  <h2 class="doc-titulo" id="t-campo">Campo de formulário</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>div.ph-campo</code> &gt; <code>label.ph-label[for]</code> + controle <code>.ph-input</code> + opcional <code>p.ph-ajuda</code> ou <code>p.ph-erro</code>.</dd>
+    <dt>Controles</dt><dd><code>.ph-input</code> serve em <code>input</code>, <code>select</code> (seta automática) e <code>textarea</code>. Com ícone: envolva em <code>div.ph-input-com-icone</code> com o <code>svg</code> antes do input.</dd>
+    <dt>Rótulo</dt><dd>Obrigatório: <code>span.ph-obrigatorio[aria-hidden]</code> com "*" e <code>required</code> no controle. Opcional: <code>span.ph-opcional</code> "(opcional)".</dd>
+    <dt>Erro</dt><dd><code>aria-invalid="true"</code> + <code>aria-describedby</code> apontando para <code>p.ph-erro</code> com ícone <code>#i-erro</code>. A mensagem diz como corrigir.</dd>
+    <dt>Somente leitura</dt><dd>Atributo <code>readonly</code>: borda tracejada e fundo suave.</dd>
+    <dt>Sempre</dt><dd><code>autocomplete</code> correto (name, email, tel…), <code>type</code> correto (email, tel, search). Placeholder é exemplo, nunca substitui o rótulo.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-grade ph-grade--2">
+      <div class="ph-campo">
+        <label class="ph-label" for="f-nome">Nome completo<span class="ph-obrigatorio" aria-hidden="true">*</span></label>
+        <input class="ph-input" id="f-nome" name="nome" autocomplete="name" required placeholder="Como no documento">
+      </div>
+      <div class="ph-campo">
+        <label class="ph-label" for="f-email">E-mail<span class="ph-obrigatorio" aria-hidden="true">*</span></label>
+        <input class="ph-input" id="f-email" name="email" type="email" autocomplete="email" required aria-invalid="true" aria-describedby="f-email-erro" value="maria@">
+        <p class="ph-erro" id="f-email-erro"><svg class="ph-icone" aria-hidden="true"><use href="#i-erro"/></svg>Informe um e-mail válido, como nome@exemplo.com.</p>
+      </div>
+      <div class="ph-campo">
+        <label class="ph-label" for="f-tel">Telefone com DDD<span class="ph-opcional">(opcional)</span></label>
+        <input class="ph-input" id="f-tel" name="telefone" type="tel" autocomplete="tel" aria-describedby="f-tel-ajuda">
+        <p class="ph-ajuda" id="f-tel-ajuda">Usamos só para falar sobre a sua inscrição.</p>
+      </div>
+      <div class="ph-campo">
+        <label class="ph-label" for="f-curso">Curso de interesse</label>
+        <select class="ph-input" id="f-curso" name="curso">
+          <option>Educação Física — Bacharelado</option>
+          <option>Educação Física — Licenciatura</option>
+          <option>Fisioterapia</option>
+        </select>
+      </div>
+      <div class="ph-campo">
+        <label class="ph-label" for="f-busca">Buscar curso</label>
+        <div class="ph-input-com-icone">
+          <svg class="ph-icone" aria-hidden="true"><use href="#i-busca"/></svg>
+          <input class="ph-input" id="f-busca" type="search" placeholder="Ex.: treinamento funcional">
+        </div>
+      </div>
+      <div class="ph-campo">
+        <label class="ph-label" for="f-matricula">Matrícula</label>
+        <input class="ph-input" id="f-matricula" readonly value="2026.1.004812">
+      </div>
+      <div class="ph-campo">
+        <label class="ph-label" for="f-msg">Mensagem</label>
+        <textarea class="ph-input" id="f-msg" name="mensagem" maxlength="500" aria-describedby="f-msg-ajuda"></textarea>
+        <p class="ph-ajuda" id="f-msg-ajuda">Até 500 caracteres.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ESCOLHA ═══════════════════════════ -->
+<section id="escolha" data-componente="checkbox radio interruptor" aria-labelledby="t-escolha">
+  <h2 class="doc-titulo" id="t-escolha">Checkbox, rádio e interruptor</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>label.ph-opcao</code> envolvendo o <code>input</code> e o texto (o rótulo inteiro é o alvo de 44px). Para rádio use também <code>ph-opcao--radio</code>; para interruptor, <code>ph-opcao--toggle</code>.</dd>
+    <dt>Controles</dt><dd><code>input[type=checkbox].ph-checkbox</code> · <code>input[type=radio].ph-radio</code> (mesmo <code>name</code> no grupo) · <code>input[type=checkbox][role=switch].ph-toggle</code>.</dd>
+    <dt>Grupo</dt><dd><code>fieldset.ph-grupo-opcoes</code> com <code>legend.ph-label</code>.</dd>
+    <dt>Erro</dt><dd>Checkbox com <code>aria-invalid="true"</code> + <code>p.ph-erro</code> abaixo do grupo (ex.: aceite obrigatório).</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-grade ph-grade--3">
+      <fieldset class="ph-grupo-opcoes">
+        <legend class="ph-label">Interesses</legend>
+        <label class="ph-opcao"><input class="ph-checkbox" type="checkbox" name="interesse" value="graduacao" checked> Graduação</label>
+        <label class="ph-opcao"><input class="ph-checkbox" type="checkbox" name="interesse" value="pos"> Pós-graduação</label>
+        <label class="ph-opcao"><input class="ph-checkbox" type="checkbox" name="interesse" value="livres" disabled> Cursos livres (em breve)</label>
+      </fieldset>
+      <fieldset class="ph-grupo-opcoes">
+        <legend class="ph-label">Modalidade</legend>
+        <label class="ph-opcao ph-opcao--radio"><input class="ph-radio" type="radio" name="modalidade" value="presencial" checked> Presencial</label>
+        <label class="ph-opcao ph-opcao--radio"><input class="ph-radio" type="radio" name="modalidade" value="semipresencial"> Semipresencial</label>
+        <label class="ph-opcao ph-opcao--radio"><input class="ph-radio" type="radio" name="modalidade" value="ead"> EAD</label>
+      </fieldset>
+      <fieldset class="ph-grupo-opcoes">
+        <legend class="ph-label">Preferências</legend>
+        <label class="ph-opcao ph-opcao--toggle"><input class="ph-toggle" type="checkbox" role="switch" checked> Receber novidades</label>
+        <label class="ph-opcao ph-opcao--toggle"><input class="ph-toggle" type="checkbox" role="switch"> Avisos por WhatsApp</label>
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ RESUMO DE ERROS ═══════════════════════════ -->
+<section id="resumo-erros" data-componente="resumo-de-erros" aria-labelledby="t-resumo-erros">
+  <h2 class="doc-titulo" id="t-resumo-erros">Resumo de erros</h2>
+  <dl class="doc-ficha">
+    <dt>Usar</dt><dd>No topo do formulário, ao enviar com erro. Receba o foco via JS (<code>tabindex="-1"</code> + <code>.focus()</code>). Cada item é link para o <code>id</code> do campo e repete a mensagem do campo.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-resumo-erros" role="alert" tabindex="-1">
+      <p class="ph-resumo-erros__titulo"><svg class="ph-icone" aria-hidden="true"><use href="#i-erro"/></svg>Corrija 2 campos para continuar</p>
+      <ul>
+        <li><a href="#f-email">E-mail: informe um e-mail válido</a></li>
+        <li><a href="#f-nome">Nome completo: campo obrigatório</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ALERTA ═══════════════════════════ -->
+<section id="alerta" data-componente="alerta" aria-labelledby="t-alerta">
+  <h2 class="doc-titulo" id="t-alerta">Alerta</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>ph-alerta</code> + tom <code>--info</code> · <code>--sucesso</code> · <code>--atencao</code> · <code>--erro</code>. Partes: ícone, <code>ph-alerta__corpo</code> &gt; <code>ph-alerta__titulo</code> + <code>ph-alerta__texto</code>; opcional <code>button.ph-fechar</code>.</dd>
+    <dt>Ícone por tom</dt><dd>info → <code>#i-info</code> · sucesso → <code>#i-sucesso</code> · atenção → <code>#i-atencao</code> · erro → <code>#i-erro</code>. Obrigatório.</dd>
+    <dt>Papel</dt><dd>Erro: <code>role="alert"</code>. Sucesso que acabou de aparecer: <code>role="status"</code>. Informação fixa: <code>role="note"</code>.</dd>
+  </dl>
+  <div class="doc-exemplo ph-pilha">
+    <div class="ph-alerta ph-alerta--info" role="note">
+      <svg class="ph-icone" aria-hidden="true"><use href="#i-info"/></svg>
+      <div class="ph-alerta__corpo"><p class="ph-alerta__titulo">Calendário acadêmico</p><p class="ph-alerta__texto">As aulas do semestre começam em 2 de fevereiro.</p></div>
+    </div>
+    <div class="ph-alerta ph-alerta--sucesso" role="status">
+      <svg class="ph-icone" aria-hidden="true"><use href="#i-sucesso"/></svg>
+      <div class="ph-alerta__corpo"><p class="ph-alerta__titulo">Inscrição recebida</p><p class="ph-alerta__texto">Enviamos a confirmação para o seu e-mail.</p></div>
+      <button type="button" class="ph-fechar" aria-label="Fechar alerta" data-fechar-alerta><svg class="ph-icone ph-icone--sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="ph-alerta ph-alerta--atencao" role="note">
+      <svg class="ph-icone" aria-hidden="true"><use href="#i-atencao"/></svg>
+      <div class="ph-alerta__corpo"><p class="ph-alerta__titulo">Documentação pendente</p><p class="ph-alerta__texto">Envie o histórico escolar até 30 de novembro.</p></div>
+    </div>
+    <div class="ph-alerta ph-alerta--erro" role="alert">
+      <svg class="ph-icone" aria-hidden="true"><use href="#i-erro"/></svg>
+      <div class="ph-alerta__corpo"><p class="ph-alerta__titulo">Pagamento não aprovado</p><p class="ph-alerta__texto">Confira os dados do cartão e tente de novo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ AVISO ═══════════════════════════ -->
+<section id="aviso" data-componente="aviso" aria-labelledby="t-aviso">
+  <h2 class="doc-titulo" id="t-aviso">Aviso (toast)</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd>Uma região fixa por página, vazia, no fim do <code>&lt;body&gt;</code>: <code>&lt;div class="ph-avisos" role="status" aria-live="polite" id="avisos"&gt;&lt;/div&gt;</code>. O JS insere um <code>ph-alerta</code> dentro dela e o remove após 6s.</dd>
+    <dt>Usar</dt><dd>Confirmação curta de ação concluída. Nunca para erro que bloqueia (use <code>ph-alerta--erro</code> na página).</dd>
+    <dt>JS</dt><dd><code>phorteAvisar('sucesso' | 'erro' | 'info' | 'atencao', 'Título', 'Texto')</code> — em <code>#phorte-comportamento</code>.</dd>
+  </dl>
+  <div class="doc-exemplo ph-linha">
+    <button type="button" class="ph-btn ph-btn--outline" onclick="phorteAvisar('sucesso', 'Tudo certo', 'Seus dados foram salvos.')">Mostrar aviso de sucesso</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CARTÃO ═══════════════════════════ -->
+<section id="cartao" data-componente="cartao" aria-labelledby="t-cartao">
+  <h2 class="doc-titulo" id="t-cartao">Cartão</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>ph-card</code> + <code>--elevado</code> · <code>--contorno</code> · <code>--interativo</code>. Partes, todas opcionais e nesta ordem: <code>ph-card__midia</code> (16:9; <code>--marca</code>/<code>--marca-verde</code> sem foto) · <code>ph-card__cabecalho</code> &gt; <code>ph-card__titulo</code> + <code>ph-card__descricao</code> · <code>ph-card__conteudo</code> · <code>ph-card__rodape</code>.</dd>
+    <dt>Clicável</dt><dd><code>ph-card--interativo</code> + o link no título com <code>ph-card__link</code>: ele cobre o cartão inteiro. Um só link por cartão; nada de <code>&lt;a&gt;</code> envolvendo o cartão.</dd>
+    <dt>Elemento</dt><dd><code>&lt;article&gt;</code> quando o cartão é um item independente (curso, notícia); <code>&lt;div&gt;</code> no resto.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-grade ph-grade--3">
+      <div class="ph-card">
+        <div class="ph-card__cabecalho"><h3 class="ph-card__titulo">Padrão</h3><p class="ph-card__descricao">Borda decorativa e sombra de repouso.</p></div>
+        <div class="ph-card__conteudo ph-apoio">Conteúdo do cartão.</div>
+        <div class="ph-card__rodape"><button type="button" class="ph-btn ph-btn--sm ph-btn--outline">Ação</button></div>
+      </div>
+      <div class="ph-card ph-card--elevado">
+        <div class="ph-card__cabecalho"><h3 class="ph-card__titulo">Elevado</h3><p class="ph-card__descricao">Para destacar sobre fundo cheio.</p></div>
+        <div class="ph-card__conteudo ph-apoio">Conteúdo do cartão.</div>
+      </div>
+      <article class="ph-card ph-card--interativo">
+        <div class="ph-card__midia ph-card__midia--marca"></div>
+        <div class="ph-card__cabecalho"><h3 class="ph-card__titulo"><a class="ph-card__link" href="#cartao">Interativo</a></h3><p class="ph-card__descricao">O cartão inteiro é clicável.</p></div>
+        <div class="ph-card__conteudo ph-apoio">Um único ponto de Tab.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CARTÃO DE CURSO ═══════════════════════════ -->
+<section id="cartao-curso" data-componente="cartao-de-curso" aria-labelledby="t-cartao-curso">
+  <h2 class="doc-titulo" id="t-cartao-curso">Cartão de curso</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>article.ph-card.ph-card--interativo.ph-curso</code> &gt; <code>ph-card__midia</code> (com <code>img</code> ou <code>--marca</code>) + <code>ph-curso__tags</code> · <code>ph-curso__corpo</code> &gt; <code>ph-curso__selos</code> · <code>ph-curso__titulo</code> (com <code>a.ph-card__link</code>) · <code>ph-curso__descricao</code> (corta em 3 linhas) · <code>ph-curso__preco</code> &gt; <code>ph-curso__linha-preco</code> &gt; <code>ph-curso__valor</code> · <code>ph-curso__cta</code>.</dd>
+    <dt>CTA</dt><dd><code>span.ph-curso__cta[aria-hidden="true"]</code>: é visual; o clique é do link do título, que cobre o cartão.</dd>
+    <dt>Imagem</dt><dd><code>&lt;img src alt="" loading="lazy"&gt;</code> — <code>alt</code> vazio quando a foto é ilustrativa (o título já diz o curso).</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-grade ph-grade--3">
+      <article class="ph-card ph-card--interativo ph-curso">
+        <div class="ph-card__midia ph-card__midia--marca">
+          <div class="ph-curso__tags"><span class="ph-tag ph-tag--destaque">Inscrições abertas</span></div>
+        </div>
+        <div class="ph-curso__corpo">
+          <div class="ph-curso__selos"><span class="ph-badge ph-badge--outline">Pós-graduação</span><span class="ph-badge ph-badge--info">EAD</span></div>
+          <h3 class="ph-curso__titulo"><a class="ph-card__link" href="#cartao-curso">Fisiologia do Exercício</a></h3>
+          <p class="ph-curso__descricao">Entenda as respostas do corpo ao treinamento e aplique na prescrição para atletas e para a saúde.</p>
+          <div class="ph-curso__preco">
+            <span class="ph-rotulo ph-texto-suave">A partir de</span>
+            <p class="ph-curso__linha-preco"><span class="ph-curso__valor">R$ 289,90</span> <span class="ph-apoio ph-texto-suave">/mês</span></p>
+            <span class="ph-curso__cta" aria-hidden="true">Quero me inscrever<svg class="ph-icone ph-icone--sm"><use href="#i-flecha"/></svg></span>
+          </div>
+        </div>
+      </article>
+      <article class="ph-card ph-card--interativo ph-curso">
+        <div class="ph-card__midia ph-card__midia--marca-verde">
+          <div class="ph-curso__tags"><span class="ph-tag ph-tag--aviso">Últimas vagas</span></div>
+        </div>
+        <div class="ph-curso__corpo">
+          <div class="ph-curso__selos"><span class="ph-badge ph-badge--outline">Graduação</span><span class="ph-badge ph-badge--secondary">Presencial</span></div>
+          <h3 class="ph-curso__titulo"><a class="ph-card__link" href="#cartao-curso">Educação Física — Bacharelado</a></h3>
+          <p class="ph-curso__descricao">Formação completa para atuar em academias, clubes, assessoria esportiva e saúde.</p>
+          <div class="ph-curso__preco">
+            <span class="ph-rotulo ph-texto-suave">A partir de</span>
+            <p class="ph-curso__linha-preco"><span class="ph-curso__valor">R$ 449,00</span> <span class="ph-apoio ph-texto-suave">/mês</span></p>
+            <span class="ph-curso__cta" aria-hidden="true">Quero me inscrever<svg class="ph-icone ph-icone--sm"><use href="#i-flecha"/></svg></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CAIXA DE ÍCONE ═══════════════════════════ -->
+<section id="caixa-icone" data-componente="caixa-de-icone" aria-labelledby="t-caixa-icone">
+  <h2 class="doc-titulo" id="t-caixa-icone">Caixa de ícone</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>ph-caixa-icone</code> (48px, vermelho tênue) + tamanho <code>--sm</code> 32px · <code>--lg</code> 64px; tom <code>--secundaria</code> · <code>--contorno</code>; forma <code>--redonda</code>. Dentro: um <code>svg.ph-icone</code> (<code>--sm</code> na caixa pequena).</dd>
+    <dt>Usar</dt><dd>Ilustrar diferenciais, passos, categorias. É decorativa: o texto ao lado carrega o sentido.</dd>
+  </dl>
+  <div class="doc-exemplo ph-linha">
+    <span class="ph-caixa-icone ph-caixa-icone--sm"><svg class="ph-icone ph-icone--sm" aria-hidden="true"><use href="#i-capelo"/></svg></span>
+    <span class="ph-caixa-icone"><svg class="ph-icone" aria-hidden="true"><use href="#i-capelo"/></svg></span>
+    <span class="ph-caixa-icone ph-caixa-icone--lg"><svg class="ph-icone" aria-hidden="true"><use href="#i-capelo"/></svg></span>
+    <span class="ph-caixa-icone ph-caixa-icone--secundaria"><svg class="ph-icone" aria-hidden="true"><use href="#i-livro"/></svg></span>
+    <span class="ph-caixa-icone ph-caixa-icone--contorno"><svg class="ph-icone" aria-hidden="true"><use href="#i-calendario"/></svg></span>
+    <span class="ph-caixa-icone ph-caixa-icone--redonda"><svg class="ph-icone" aria-hidden="true"><use href="#i-usuarios"/></svg></span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ESTATÍSTICA ═══════════════════════════ -->
+<section id="estatistica" data-componente="numero-em-destaque" aria-labelledby="t-estatistica">
+  <h2 class="doc-titulo" id="t-estatistica">Número em destaque</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>div.ph-card.ph-estatistica</code> com o <strong>rótulo primeiro no HTML</strong> (<code>p.ph-estatistica__rotulo</code>) e o valor depois (<code>p.ph-estatistica__valor</code>): o CSS inverte a ordem visual, e o leitor de tela lê "anos de história: 00". Em grade <code>ph-grade--4</code>.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-grade ph-grade--4">
+      <div class="ph-card ph-estatistica"><p class="ph-estatistica__rotulo">anos de história</p><p class="ph-estatistica__valor">00</p></div>
+      <div class="ph-card ph-estatistica"><p class="ph-estatistica__rotulo">alunos formados</p><p class="ph-estatistica__valor">0 mil</p></div>
+      <div class="ph-card ph-estatistica"><p class="ph-estatistica__rotulo">cursos de pós</p><p class="ph-estatistica__valor">00</p></div>
+      <div class="ph-card ph-estatistica"><p class="ph-estatistica__rotulo">nota no MEC</p><p class="ph-estatistica__valor">0</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TÍTULO DE SEÇÃO ═══════════════════════════ -->
+<section id="titulo-secao" data-componente="titulo-de-secao" aria-labelledby="t-titulo-secao">
+  <h2 class="doc-titulo" id="t-titulo-secao">Título de seção</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>ph-titulo-secao</code> (alinhado à esquerda) ou + <code>--centro</code>. Partes: <code>span.ph-titulo-secao__sobretitulo</code> (opcional) · <code>h2.ph-h2</code> · <code>p.ph-titulo-secao__subtitulo</code> (opcional). Dentro de <code>ph-sobre-escuro</code> as cores se ajustam sozinhas.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-titulo-secao ph-titulo-secao--centro">
+      <span class="ph-titulo-secao__sobretitulo">Por que a Phorte</span>
+      <h3 class="ph-h2">Formação que o mercado reconhece</h3>
+      <p class="ph-titulo-secao__subtitulo">Professores que atuam na área, laboratórios próprios e estágio desde o primeiro ano.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TRILHA ═══════════════════════════ -->
+<section id="trilha" data-componente="trilha" aria-labelledby="t-trilha">
+  <h2 class="doc-titulo" id="t-trilha">Trilha (breadcrumb)</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>nav.ph-trilha[aria-label="Você está em"]</code> &gt; <code>ol</code> &gt; <code>li</code>. A página atual é <code>span[aria-current="page"]</code>, não link. Separadores são automáticos.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <nav class="ph-trilha" aria-label="Você está em">
+      <ol>
+        <li><a href="#trilha">Início</a></li>
+        <li><a href="#trilha">Pós-graduação</a></li>
+        <li><span aria-current="page">Fisiologia do Exercício</span></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PAGINAÇÃO ═══════════════════════════ -->
+<section id="paginacao" data-componente="paginacao" aria-labelledby="t-paginacao">
+  <h2 class="doc-titulo" id="t-paginacao">Paginação</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>nav.ph-paginacao[aria-label="Paginação"]</code> &gt; <code>ul</code> &gt; <code>li</code> &gt; <code>a</code>. Atual: <code>aria-current="page"</code>. Cada número com <code>aria-label="Página N"</code>. Seta indisponível: <code>span[aria-disabled="true"]</code>. Reticências: <code>li.ph-reticencias[aria-hidden]</code>.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <nav class="ph-paginacao" aria-label="Paginação">
+      <ul>
+        <li><span aria-disabled="true" aria-label="Página anterior"><svg class="ph-icone ph-icone--sm" aria-hidden="true"><use href="#i-seta-esquerda"/></svg></span></li>
+        <li><a href="#paginacao" aria-current="page" aria-label="Página 1">1</a></li>
+        <li><a href="#paginacao" aria-label="Página 2">2</a></li>
+        <li><a href="#paginacao" aria-label="Página 3">3</a></li>
+        <li class="ph-reticencias" aria-hidden="true">…</li>
+        <li><a href="#paginacao" aria-label="Página 8">8</a></li>
+        <li><a href="#paginacao" aria-label="Próxima página"><svg class="ph-icone ph-icone--sm" aria-hidden="true"><use href="#i-seta-direita"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ABAS ═══════════════════════════ -->
+<section id="abas" data-componente="abas" aria-labelledby="t-abas">
+  <h2 class="doc-titulo" id="t-abas">Abas</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>div.ph-abas[data-abas]</code> &gt; <code>div.ph-abas__lista[role=tablist][aria-label]</code> com <code>button.ph-aba[role=tab]</code> + um <code>div.ph-abas__painel[role=tabpanel]</code> por aba. Ligue <code>aria-controls</code> ↔ <code>id</code> do painel e <code>aria-labelledby</code> ↔ <code>id</code> da aba.</dd>
+    <dt>Estado</dt><dd>Aba ativa: <code>aria-selected="true"</code>, demais <code>"false"</code> + <code>tabindex="-1"</code>; painéis inativos com <code>hidden</code>.</dd>
+    <dt>JS</dt><dd>Obrigatório (clique, setas, Home/End) — em <code>#phorte-comportamento</code>, ativa todo <code>[data-abas]</code>.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-abas" data-abas>
+      <div class="ph-abas__lista" role="tablist" aria-label="Sobre o curso">
+        <button type="button" class="ph-aba" role="tab" id="aba-1" aria-controls="painel-1" aria-selected="true">Visão geral</button>
+        <button type="button" class="ph-aba" role="tab" id="aba-2" aria-controls="painel-2" aria-selected="false" tabindex="-1">Grade curricular</button>
+        <button type="button" class="ph-aba" role="tab" id="aba-3" aria-controls="painel-3" aria-selected="false" tabindex="-1">Corpo docente</button>
+      </div>
+      <div class="ph-abas__painel" role="tabpanel" id="painel-1" aria-labelledby="aba-1" tabindex="0"><p class="ph-corpo">360 horas, 12 meses, aulas ao vivo às terças.</p></div>
+      <div class="ph-abas__painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" tabindex="0" hidden><p class="ph-corpo">Bioenergética, fisiologia neuromuscular, prescrição do treinamento.</p></div>
+      <div class="ph-abas__painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" tabindex="0" hidden><p class="ph-corpo">Mestres e doutores que atuam no esporte de alto rendimento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ACORDEÃO ═══════════════════════════ -->
+<section id="acordeao" data-componente="acordeao" aria-labelledby="t-acordeao">
+  <h2 class="doc-titulo" id="t-acordeao">Acordeão</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>div.ph-acordeoes</code> &gt; <code>details.ph-acordeao</code> &gt; <code>summary</code> (pergunta + <code>span.ph-acordeao__seta</code>) + <code>div.ph-acordeao__conteudo</code>. Nativo: sem JS. <code>open</code> deixa um aberto.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-acordeoes">
+      <details class="ph-acordeao" open>
+        <summary>Como faço a inscrição?<span class="ph-acordeao__seta" aria-hidden="true"><svg class="ph-icone ph-icone--sm"><use href="#i-seta-baixo"/></svg></span></summary>
+        <div class="ph-acordeao__conteudo">Escolha o curso, preencha o formulário e pague a taxa. Você recebe a confirmação por e-mail.</div>
+      </details>
+      <details class="ph-acordeao">
+        <summary>Posso usar a nota do Enem?<span class="ph-acordeao__seta" aria-hidden="true"><svg class="ph-icone ph-icone--sm"><use href="#i-seta-baixo"/></svg></span></summary>
+        <div class="ph-acordeao__conteudo">Sim. Notas dos últimos cinco anos são aceitas para a graduação.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TABELA ═══════════════════════════ -->
+<section id="tabela" data-componente="tabela" aria-labelledby="t-tabela">
+  <h2 class="doc-titulo" id="t-tabela">Tabela</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>div.ph-tabela[tabindex=0][role=region][aria-labelledby]</code> &gt; <code>table</code> com <code>caption</code> (o id do <code>aria-labelledby</code>), <code>thead</code> com <code>th scope="col"</code>. Número alinhado à direita: <code>.ph-numero</code> no <code>th</code> e no <code>td</code>. O contêiner rola na horizontal no celular.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-tabela" tabindex="0" role="region" aria-labelledby="cap-turmas">
+      <table>
+        <caption id="cap-turmas">Turmas abertas</caption>
+        <thead><tr><th scope="col">Curso</th><th scope="col">Modalidade</th><th scope="col">Início</th><th scope="col" class="ph-numero">Vagas</th></tr></thead>
+        <tbody>
+          <tr><td>Fisiologia do Exercício</td><td>EAD</td><td>03/02/2027</td><td class="ph-numero">40</td></tr>
+          <tr><td>Treinamento Funcional</td><td>Presencial</td><td>10/02/2027</td><td class="ph-numero">25</td></tr>
+          <tr><td>Nutrição Esportiva</td><td>Semipresencial</td><td>17/02/2027</td><td class="ph-numero">8</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PROGRESSO ═══════════════════════════ -->
+<section id="progresso" data-componente="progresso" aria-labelledby="t-progresso">
+  <h2 class="doc-titulo" id="t-progresso">Progresso</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>div.ph-progresso</code> (+ <code>--sucesso</code> · <code>--info</code> · <code>--atencao</code>) &gt; <code>ph-progresso__topo</code> (rótulo com id + valor em texto) + <code>div.ph-progresso__trilha[role=progressbar][aria-labelledby][aria-valuenow][aria-valuemin=0][aria-valuemax=100]</code> &gt; <code>div.ph-progresso__barra</code> com <code>style="width:N%"</code>.</dd>
+  </dl>
+  <div class="doc-exemplo ph-pilha">
+    <div class="ph-progresso">
+      <div class="ph-progresso__topo"><span class="ph-progresso__rotulo" id="pg-1">Carga horária concluída</span><span class="ph-progresso__valor">64%</span></div>
+      <div class="ph-progresso__trilha" role="progressbar" aria-labelledby="pg-1" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><div class="ph-progresso__barra" style="width:64%"></div></div>
+    </div>
+    <div class="ph-progresso ph-progresso--sucesso">
+      <div class="ph-progresso__topo"><span class="ph-progresso__rotulo" id="pg-2">Documentos enviados</span><span class="ph-progresso__valor">100%</span></div>
+      <div class="ph-progresso__trilha" role="progressbar" aria-labelledby="pg-2" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="ph-progresso__barra" style="width:100%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ESQUELETO ═══════════════════════════ -->
+<section id="esqueleto" data-componente="esqueleto" aria-labelledby="t-esqueleto">
+  <h2 class="doc-titulo" id="t-esqueleto">Esqueleto (carregando)</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd>Repita a estrutura do componente final trocando cada conteúdo por <code>span.ph-esqueleto</code> com <code>style="width:…;height:…"</code> (único caso em que medida em linha é esperada). No contêiner: <code>aria-busy="true"</code> e um texto "Carregando…" em <code>ph-sr-only</code>.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-grade ph-grade--3">
+      <div class="ph-card ph-curso" aria-busy="true">
+        <div class="ph-card__midia"><span class="ph-esqueleto" style="height:100%;border-radius:0"></span></div>
+        <div class="ph-curso__corpo">
+          <span class="ph-sr-only">Carregando curso…</span>
+          <div class="ph-curso__selos"><span class="ph-esqueleto" style="width:5rem;height:1.25rem"></span><span class="ph-esqueleto" style="width:4rem;height:1.25rem"></span></div>
+          <span class="ph-esqueleto" style="width:80%;height:1.5rem;margin-bottom:0.75rem"></span>
+          <span class="ph-esqueleto" style="height:0.875rem;margin-bottom:0.5rem"></span>
+          <span class="ph-esqueleto" style="width:60%;height:0.875rem;margin-bottom:1.5rem"></span>
+          <div class="ph-curso__preco"><span class="ph-esqueleto" style="width:50%;height:2rem"></span><span class="ph-esqueleto" style="height:2.75rem;margin-top:1rem"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ AVATAR ═══════════════════════════ -->
+<section id="avatar" data-componente="avatar" aria-labelledby="t-avatar">
+  <h2 class="doc-titulo" id="t-avatar">Avatar</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>ph-avatar</code> (40px) + <code>--sm</code> 32 · <code>--lg</code> 48 · <code>--xl</code> 64. Conteúdo: <code>&lt;img alt="Nome da pessoa"&gt;</code> ou duas iniciais. Status: <code>span.ph-avatar__status</code> (on-line) ou + <code>--ausente</code>, sempre com o texto em <code>ph-sr-only</code>. Grupo: <code>div.ph-grupo-avatares[role=group][aria-label]</code>.</dd>
+  </dl>
+  <div class="doc-exemplo ph-linha">
+    <span class="ph-avatar ph-avatar--sm">AS</span>
+    <span class="ph-avatar">MV</span>
+    <span class="ph-avatar ph-avatar--lg">JC<span class="ph-avatar__status"></span><span class="ph-sr-only">(on-line)</span></span>
+    <span class="ph-avatar ph-avatar--xl">RP<span class="ph-avatar__status ph-avatar__status--ausente"></span><span class="ph-sr-only">(ausente)</span></span>
+    <div class="ph-grupo-avatares" role="group" aria-label="Professores do curso">
+      <span class="ph-avatar">AS</span><span class="ph-avatar">MV</span><span class="ph-avatar">JC</span><span class="ph-avatar">+5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ MODAL ═══════════════════════════ -->
+<section id="modal" data-componente="modal" aria-labelledby="t-modal">
+  <h2 class="doc-titulo" id="t-modal">Modal</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>dialog.ph-modal[aria-labelledby][aria-describedby]</code> (+ <code>--lg</code> para 672px) &gt; <code>ph-modal__cabecalho</code> (título <code>h2.ph-modal__titulo</code>, descrição, <code>button.ph-fechar[aria-label="Fechar"]</code>) · <code>ph-modal__corpo</code> · <code>ph-modal__rodape</code> (cancelar <code>--outline</code> à esquerda, confirmar à direita).</dd>
+    <dt>JS</dt><dd>Gatilho com <code>data-abrir-modal="ID"</code>; botões de fechar com <code>data-fechar-modal</code>. Abre com <code>showModal()</code> (prende o foco; Esc fecha; clique no fundo fecha).</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <button type="button" class="ph-btn" data-abrir-modal="modal-inscricao">Abrir modal</button>
+    <dialog class="ph-modal" id="modal-inscricao" aria-labelledby="modal-titulo" aria-describedby="modal-desc">
+      <div class="ph-modal__cabecalho">
+        <div><h2 class="ph-modal__titulo" id="modal-titulo">Confirmar inscrição</h2><p class="ph-modal__descricao" id="modal-desc">Você será levado ao pagamento da taxa.</p></div>
+        <button type="button" class="ph-fechar" aria-label="Fechar" data-fechar-modal><svg class="ph-icone ph-icone--sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="ph-modal__corpo"><p class="ph-corpo">Curso: <strong>Fisiologia do Exercício</strong> — EAD, início em 03/02/2027.</p></div>
+      <div class="ph-modal__rodape">
+        <button type="button" class="ph-btn ph-btn--outline" data-fechar-modal>Cancelar</button>
+        <button type="button" class="ph-btn ph-btn--secondary" data-fechar-modal>Confirmar</button>
+      </div>
+    </dialog>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ DICA ═══════════════════════════ -->
+<section id="dica" data-componente="dica" aria-labelledby="t-dica">
+  <h2 class="doc-titulo" id="t-dica">Dica (tooltip)</h2>
+  <dl class="doc-ficha">
+    <dt>Estrutura</dt><dd><code>span.ph-dica</code> &gt; elemento focável com <code>aria-describedby</code> + <code>span.ph-dica__balao[role=tooltip][id]</code>. Abre no ponteiro e no foco; só CSS.</dd>
+    <dt>Não usar</dt><dd>Para informação essencial, link ou botão dentro do balão.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <span class="ph-dica">
+      <button type="button" class="ph-btn ph-btn--outline ph-btn--icone" aria-label="O que é semipresencial?" aria-describedby="dica-semipresencial"><svg class="ph-icone" aria-hidden="true"><use href="#i-info"/></svg></button>
+      <span class="ph-dica__balao" role="tooltip" id="dica-semipresencial">Até 40% das aulas são on-line; o resto, no campus.</span>
+    </span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ESTADO VAZIO ═══════════════════════════ -->
+<section id="vazio" data-componente="estado-vazio" aria-labelledby="t-vazio">
+  <h2 class="doc-titulo" id="t-vazio">Estado vazio</h2>
+  <dl class="doc-ficha">
+    <dt>Classes</dt><dd><code>ph-vazio</code> (fundo suave) ou + <code>--contorno</code> (tracejado). Partes: <code>ph-vazio__icone</code> · <code>ph-vazio__titulo</code> (o que aconteceu) · <code>ph-vazio__texto</code> (o que fazer) · botão opcional.</dd>
+  </dl>
+  <div class="doc-exemplo">
+    <div class="ph-grade ph-grade--2">
+      <div class="ph-vazio">
+        <span class="ph-vazio__icone"><svg class="ph-icone ph-icone--lg" aria-hidden="true"><use href="#i-busca"/></svg></span>
+        <p class="ph-vazio__titulo">Nenhum curso encontrado</p>
+        <p class="ph-vazio__texto">Tente outro termo ou limpe os filtros.</p>
+        <button type="button" class="ph-btn ph-btn--outline ph-btn--sm">Limpar filtros</button>
+      </div>
+      <div class="ph-vazio ph-vazio--contorno">
+        <span class="ph-vazio__icone"><svg class="ph-icone ph-icone--lg" aria-hidden="true"><use href="#i-caixa"/></svg></span>
+        <p class="ph-vazio__titulo">Sem mensagens</p>
+        <p class="ph-vazio__texto">Os avisos da coordenação vão aparecer aqui.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PÁGINA MODELO ═══════════════════════════ -->
+<section id="pagina-modelo" data-componente="pagina" aria-labelledby="t-pagina-modelo">
+  <h2 class="doc-titulo" id="t-pagina-modelo">Página modelo</h2>
+  <dl class="doc-ficha">
+    <dt>Ordem</dt><dd><code>a.ph-pular</code> → <code>header.ph-navbar</code> → <code>main#conteudo</code> (<code>section.ph-hero</code>, depois <code>section.ph-secao</code>…) → <code>footer.ph-rodape</code> → <code>div.ph-avisos</code> → scripts.</dd>
+    <dt>Navbar</dt><dd><code>ph-navbar</code> é fixa no topo (sticky). Faixa superior opcional <code>ph-navbar__faixa.ph-sobre-escuro</code>. Links ficam visíveis a partir de 1024px; abaixo, o botão <code>ph-navbar__menu</code> (o menu do celular fica a cargo do projeto). Página atual: <code>aria-current="page"</code>.</dd>
+    <dt>Hero</dt><dd><code>section.ph-hero.ph-sobre-escuro</code>: fundo <code>--primary-dark</code>. O <code>h1</code> da página fica aqui. CTA verde + link inverso.</dd>
+    <dt>Rodapé</dt><dd><code>footer.ph-rodape.ph-sobre-escuro</code>, fundo <code>--footer-red</code>, logo branca.</dd>
+    <dt>Logos</dt><dd><code>logos/logo-phorte.svg</code> (cor, fundo claro) e <code>logos/logo-phorte-branco.svg</code> (fundo escuro), ao lado deste arquivo. Nunca recolorir nem distorcer.</dd>
+  </dl>
+  <div class="doc-exemplo doc-exemplo--cheio">
+    <header class="ph-navbar">
+      <div class="ph-navbar__faixa ph-sobre-escuro">
+        <div class="ph-pagina"><a class="ph-link ph-link--inverso" href="#pagina-modelo">Área do aluno</a><a class="ph-link ph-link--inverso" href="#pagina-modelo">Fale conosco</a></div>
+      </div>
+      <div class="ph-pagina ph-navbar__barra">
+        <a class="ph-navbar__logo" href="#pagina-modelo"><img src="logos/logo-phorte.svg" alt="Faculdade Phorte — página inicial" width="91" height="40"></a>
+        <nav aria-label="Principal">
+          <ul class="ph-navbar__links">
+            <li><a href="#pagina-modelo" aria-current="page">Graduação</a></li>
+            <li><a href="#pagina-modelo">Pós-graduação</a></li>
+            <li><a href="#pagina-modelo">Cursos livres</a></li>
+            <li><a href="#pagina-modelo">A Phorte</a></li>
+          </ul>
+        </nav>
+        <div class="ph-navbar__acoes">
+          <a class="ph-btn ph-btn--secondary" href="#pagina-modelo">Inscreva-se</a>
+          <button type="button" class="ph-btn ph-btn--ghost ph-btn--icone ph-navbar__menu" aria-label="Abrir menu" aria-expanded="false"><svg class="ph-icone" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <section class="ph-hero ph-sobre-escuro" aria-labelledby="hero-titulo">
+      <div class="ph-pagina">
+        <span class="ph-rotulo">Vestibular 2027</span>
+        <h2 class="ph-h1" id="hero-titulo">Sua carreira no movimento começa aqui</h2>
+        <p class="ph-hero__texto">Graduação e pós-graduação em Educação Física e Saúde.</p>
+        <div class="ph-hero__acoes">
+          <a class="ph-btn ph-btn--secondary ph-btn--lg" href="#pagina-modelo">Quero me inscrever<svg class="ph-icone" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a class="ph-link ph-link--inverso" href="#pagina-modelo">Ver todos os cursos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ph-secao" aria-labelledby="diferenciais-titulo">
+      <div class="ph-pagina ph-pilha ph-pilha--lg">
+        <div class="ph-titulo-secao ph-titulo-secao--centro">
+          <span class="ph-titulo-secao__sobretitulo">Por que a Phorte</span>
+          <h2 class="ph-h2" id="diferenciais-titulo">Formação que o mercado reconhece</h2>
+          <p class="ph-titulo-secao__subtitulo">Professores que atuam na área, laboratórios próprios e estágio desde o primeiro ano.</p>
+        </div>
+        <div class="ph-grade ph-grade--3">
+          <div class="ph-card ph-card__conteudo ph-pilha"><span class="ph-caixa-icone"><svg class="ph-icone" aria-hidden="true"><use href="#i-capelo"/></svg></span><h3 class="ph-card__titulo">Credenciada pelo MEC</h3><p class="ph-card__descricao">Consulte o cadastro no e-MEC.</p></div>
+          <div class="ph-card ph-card__conteudo ph-pilha"><span class="ph-caixa-icone ph-caixa-icone--secundaria"><svg class="ph-icone" aria-hidden="true"><use href="#i-usuarios"/></svg></span><h3 class="ph-card__titulo">Professores do mercado</h3><p class="ph-card__descricao">Quem ensina, pratica.</p></div>
+          <div class="ph-card ph-card__conteudo ph-pilha"><span class="ph-caixa-icone"><svg class="ph-icone" aria-hidden="true"><use href="#i-calendario"/></svg></span><h3 class="ph-card__titulo">Horários flexíveis</h3><p class="ph-card__descricao">Presencial, semipresencial ou EAD.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ph-rodape ph-sobre-escuro">
+      <div class="ph-pagina">
+        <div class="ph-rodape__colunas">
+          <div class="ph-rodape__marca">
+            <img class="ph-rodape__logo" src="logos/logo-phorte-branco.svg" alt="Phorte Educacional" width="164" height="60">
+            <p class="ph-rodape__contato">graduacao@faculdadephorte.edu.br</p>
+          </div>
+          <div><p class="ph-rodape__titulo">Cursos</p><ul><li><a href="#pagina-modelo">Graduação</a></li><li><a href="#pagina-modelo">Pós-graduação</a></li><li><a href="#pagina-modelo">Cursos livres</a></li></ul></div>
+          <div><p class="ph-rodape__titulo">Institucional</p><ul><li><a href="#pagina-modelo">A Phorte</a></li><li><a href="#pagina-modelo">Política de privacidade</a></li><li><a href="#pagina-modelo">Fale conosco</a></li></ul></div>
+        </div>
+        <p class="ph-rodape__base">© 2026 Faculdade Phorte. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<div class="ph-avisos" role="status" aria-live="polite" id="avisos"></div>
+
+<script id="phorte-comportamento">
+/* Comportamento dos componentes que precisam de JS: abas, modal, aviso e
+   fechar alerta. Copie este bloco inteiro para o projeto se usar algum deles.
+   Sem dependências. Ativa por atributo: [data-abas], [data-abrir-modal],
+   [data-fechar-modal], [data-fechar-alerta]. Aviso: window.phorteAvisar(). */
+(function () {
+  "use strict";
+
+  // Abas: clique, setas, Home e End
+  document.querySelectorAll("[data-abas]").forEach(function (grupo) {
+    var abas = Array.prototype.slice.call(grupo.querySelectorAll('[role="tab"]'));
+    function ativar(aba, focar) {
+      abas.forEach(function (a) {
+        var sel = a === aba;
+        a.setAttribute("aria-selected", String(sel));
+        a.tabIndex = sel ? 0 : -1;
+        document.getElementById(a.getAttribute("aria-controls")).hidden = !sel;
+      });
+      if (focar) aba.focus();
+    }
+    abas.forEach(function (aba, i) {
+      aba.addEventListener("click", function () { ativar(aba); });
+      aba.addEventListener("keydown", function (e) {
+        var alvo = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 }[e.key];
+        if (alvo === undefined) return;
+        e.preventDefault();
+        ativar(abas[(alvo + abas.length) % abas.length], true);
+      });
+    });
+  });
+
+  // Modal: <dialog class="ph-modal">
+  document.querySelectorAll("[data-abrir-modal]").forEach(function (b) {
+    b.addEventListener("click", function () { document.getElementById(b.dataset.abrirModal).showModal(); });
+  });
+  document.querySelectorAll("[data-fechar-modal]").forEach(function (b) {
+    b.addEventListener("click", function () { b.closest("dialog").close(); });
+  });
+  document.querySelectorAll("dialog.ph-modal").forEach(function (d) {
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  });
+
+  // Fechar alerta
+  document.querySelectorAll("[data-fechar-alerta]").forEach(function (b) {
+    b.addEventListener("click", function () { b.closest(".ph-alerta").hidden = true; });
+  });
+
+  // Aviso (toast). Requer <div class="ph-avisos" role="status" aria-live="polite" id="avisos"></div>
+  var tons = { sucesso: "i-sucesso", erro: "i-erro", info: "i-info", atencao: "i-atencao" };
+  window.phorteAvisar = function (tom, titulo, texto) {
+    var regiao = document.getElementById("avisos");
+    if (!regiao || !tons[tom]) return;
+    var el = document.createElement("div");
+    el.className = "ph-alerta ph-alerta--" + tom;
+    el.innerHTML = '<svg class="ph-icone" aria-hidden="true"><use href="#' + tons[tom] + '"/></svg>' +
+      '<div class="ph-alerta__corpo"><p class="ph-alerta__titulo"></p><p class="ph-alerta__texto"></p></div>' +
+      '<button type="button" class="ph-fechar" aria-label="Fechar aviso"><svg class="ph-icone ph-icone--sm" aria-hidden="true"><use href="#i-x"/></svg></button>';
+    el.querySelector(".ph-alerta__titulo").textContent = titulo || "";
+    el.querySelector(".ph-alerta__texto").textContent = texto || "";
+    el.querySelector(".ph-fechar").addEventListener("click", function () { el.remove(); });
+    regiao.appendChild(el);
+    setTimeout(function () { el.remove(); }, 6000);
+  };
+})();
+</script>
+</body>
+</html>

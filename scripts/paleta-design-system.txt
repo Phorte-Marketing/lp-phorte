@@ -1,0 +1,31 @@
+# Cópia gerada por scripts/sincronizar-design-system.ps1 a partir de Pos-Phorte-Design-System (fix/kit-html-logo-branco, b3733fd). Não edite aqui: corrija no design system e rode o script de novo.
+# Cores do design system (hex sem #). Usada pelo verificador na regra COR-FORA-DO-PADRAO.
+0b8434
+0d6b2e
+13b241
+142544
+1a1a1a
+1d345e
+276f3e
+2e844a
+595959
+6b6b6b
+7d1b1b
+8c8c8c
+945201
+a81e1e
+ba0517
+c7c7c7
+d42b2b
+dd7a01
+e5e5e5
+e64242
+eaf4ee
+edf0f5
+eef5f1
+f4f6f9
+f9ebec
+fafafa
+fbeaea
+fcf4eb
+ffffff

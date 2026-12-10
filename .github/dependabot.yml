@@ -1,5 +1,5 @@
-# Mantém as ações do GitHub (fixadas por SHA nos workflows) atualizadas. Os PRs do Dependabot mexem em .github/ e por
-# isso passam pela revisão do CODEOWNERS.
+# Mantém as ações do GitHub (fixadas por SHA nos workflows) atualizadas. Os PRs do Dependabot mexem em .github/:
+# revise antes do merge. A versão do wrangler em publicar.yml é atualizada à mão.
 version: 2
 updates:
   - package-ecosystem: github-actions

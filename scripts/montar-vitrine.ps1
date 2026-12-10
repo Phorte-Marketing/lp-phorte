@@ -5,11 +5,11 @@
 .DESCRIPTION
   Copia, dos arquivos que o Git rastreia, só as categorias de campanha e as extensões de site. Ficam de fora: copy,
   referências, pacotes Elementor e de implementação, documentação, skills, scripts, PHP, exportações de ClickUp,
-  Drive e Canva, arquivos compactados, Markdown e arquivos acima do limite. Acrescenta robots.txt e a meta
-  "noindex" nas páginas, para que buscadores não indexem os protótipos.
+  Drive e Canva, arquivos compactados, Markdown (exceto IDENTIDADE.md, que o verificador usa) e arquivos acima do
+  limite. Acrescenta robots.txt, _headers (cabeçalho X-Robots-Tag no Cloudflare Pages) e a meta "noindex" nas páginas,
+  para que buscadores não indexem os protótipos.
 
-  É uma lista do que ENTRA (não do que sai): pasta ou tipo de arquivo novo fica fora até alguém incluí-lo aqui, e
-  esta mudança passa pela revisão do responsável técnico (CODEOWNERS).
+  É uma lista do que ENTRA (não do que sai): pasta ou tipo de arquivo novo fica fora até alguém incluí-lo aqui.
 
   Saída: 0 = vitrine montada · 2 = erro de uso.
 
@@ -18,7 +18,7 @@
   este script (arquivo marcador .vitrine-lp-phorte); senão o script para sem apagar nada.
 
 .PARAMETER LimiteMB
-  Arquivos maiores que isto ficam fora da vitrine (padrão 25 MB).
+  Arquivos a partir deste tamanho ficam fora da vitrine (padrão 25 MB, o limite por arquivo do Cloudflare Pages).
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\scripts\montar-vitrine.ps1
@@ -36,7 +36,7 @@ if (-not $Destino) { $Destino = Join-Path ([System.IO.Path]::GetTempPath()) 'lp-
 $marcador = '.vitrine-lp-phorte'
 
 # O que entra: categorias de campanha + índice da raiz, e só extensões de site.
-$incluir = '^(Graduacao|Pos|Cursos-Livres|USCS|politicas|faq)/|^index\.html$'
+$incluir = '^(Graduacao|Pos|Cursos-Livres|USCS|politicas|faq|_marca|_design-system)/|^index\.html$'
 $extensoes = '(?i)\.(html?|css|m?js|json|webp|png|jpe?g|gif|svg|avif|ico|woff2?|ttf|otf|eot|pdf|mp4|webm|vtt)$'
 # Pastas que nunca entram, em qualquer nível.
 $excluir = '(?i)(^|/)(copy|referencias|references|elementor|implementacao|docs|docs e base|rascunhos|tests?|node_modules|workspace-support|canva-exports|output|wordpress|clickup-attachments[^/]*|[^/]*takeout[^/]*|[^/]*-001)/'
@@ -75,13 +75,13 @@ foreach ($linha in $rastreados) {
     $p = $partes[1]
     if ($p -notmatch $incluir) { $cont.foraDasCategorias++; continue }
     if ($p -match $excluir) { $cont.pastaInterna++; continue }
-    if ($p -notmatch $extensoes) { $cont.tipoNaoPublicado++; continue }
+    if ($p -notmatch $extensoes -and $p -notmatch '(^|/)IDENTIDADE\.md$') { $cont.tipoNaoPublicado++; continue }
     if ($modo -eq '120000') { $cont.linkSimbolico++; continue }
 
     $origem = Join-Path $raiz ($p -replace '/', $sep)
     if (-not (Test-Path -LiteralPath $origem -PathType Leaf)) { $cont.naoEncontrados++; $naoEncontrados.Add($p); continue }
     $tam = (Get-Item -LiteralPath $origem -Force).Length
-    if ($tam -gt $limiteBytes) { $cont.grandes++; $grandes.Add(('{0} ({1:N0} MB)' -f $p, ($tam / 1MB))); continue }
+    if ($tam -ge $limiteBytes) { $cont.grandes++; $grandes.Add(('{0} ({1:N0} MB)' -f $p, ($tam / 1MB))); continue }
 
     $alvo = Join-Path $Destino ($p -replace '/', $sep)
     $pasta = Split-Path -Parent $alvo
@@ -93,6 +93,8 @@ foreach ($linha in $rastreados) {
 
 # Buscadores: robots.txt e meta noindex em cada página que ainda não tem meta robots.
 [System.IO.File]::WriteAllText((Join-Path $Destino 'robots.txt'), "User-agent: *`nDisallow: /`n")
+# Cloudflare Pages lê _headers: o cabeçalho vale também para PDF, imagem e página sem <head>.
+[System.IO.File]::WriteAllText((Join-Path $Destino '_headers'), "/*`n  X-Robots-Tag: noindex, nofollow`n  Referrer-Policy: same-origin`n  X-Content-Type-Options: nosniff`n")
 # A inserção é feita nos bytes (Latin-1 mapeia cada byte para um caractere e volta igual): o resto do arquivo fica
 # idêntico, seja qual for a codificação. Ordem: depois de <head>, senão depois de <html>, senão depois do doctype,
 # senão no início (fragmento: o navegador põe a meta no <head> implícito). Uma meta robots existente sem "noindex"

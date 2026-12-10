@@ -1,7 +1,9 @@
 # Verificação de segurança de cada pull request.
-# Roda o verificador só no que o PR muda: segredos, dados pessoais, arquivos grandes e código que pode virar porta dos
-# fundos (script de domínio desconhecido, formulário que envia dados para fora, eval, SVG com script, PHP perigoso,
-# executáveis). Com bloqueio, o check fica vermelho e a regra da main impede o merge.
+# Roda o verificador só no que o PR muda. Bloqueia segredos, CPF, arquivos acima de 50 MB, executáveis, SVG com
+# script, eval e porta dos fundos em PHP; o resto (domínio desconhecido, imagem fora da regra, fonte ou cor fora do
+# design system, logo fora de _marca/) aparece como aviso. Com bloqueio o check fica vermelho: não faça o merge.
+# Repositório privado no plano gratuito não tem regra de branch, então a publicação (publicar.yml) verifica de novo
+# e não publica nada se houver bloqueio.
 #
 # Segurança deste próprio workflow:
 # - gatilho pull_request (nunca pull_request_target): PR de fork roda sem segredos e com token só de leitura;
@@ -45,9 +47,10 @@ jobs:
           if git cat-file blob 'HEAD^1:scripts/check-sensitive-data.ps1' 2>/dev/null | grep -q 'SemGit'; then
             git cat-file blob 'HEAD^1:scripts/check-sensitive-data.ps1' > "$destino/check-sensitive-data.ps1"
             git cat-file blob 'HEAD^1:scripts/dominios-permitidos.txt' > "$destino/dominios-permitidos.txt"
+            git cat-file blob 'HEAD^1:scripts/paleta-design-system.txt' > "$destino/paleta-design-system.txt" 2>/dev/null || rm -f "$destino/paleta-design-system.txt"
             echo "Usando o verificador da main."
           else
-            cp scripts/check-sensitive-data.ps1 scripts/dominios-permitidos.txt "$destino/"
+            cp scripts/check-sensitive-data.ps1 scripts/dominios-permitidos.txt scripts/paleta-design-system.txt "$destino/"
             echo "::warning title=Verificador do PR::A main ainda não tem o verificador novo; usando a versão deste PR."
           fi
 

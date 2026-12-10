@@ -1,23 +1,32 @@
 # Segurança do repositório e da publicação
 
-Este repositório é público, e várias pessoas, inclusive não técnicas, colocam protótipos nele. Parte do código daqui
-vai para o WordPress de produção (pacotes `elementor/`, `implementacao/` e PHP). Por isso nada entra na `main` nem vai
-ao ar sem passar por três barreiras:
+Este repositório é privado. Várias pessoas, inclusive não técnicas e agentes, colocam protótipos nele, e parte do
+código vai para o WordPress de produção (pacotes `elementor/`, `implementacao/` e PHP). As decisões que levaram a
+este desenho estão em [`PLANO-MIGRACAO.md`](./PLANO-MIGRACAO.md).
 
-1. **Verificação automática em todo pull request** (`.github/workflows/verificar.yml`). Ela examina só o que o PR muda.
-2. **Revisão humana obrigatória** para quem não é administrador, e do responsável técnico (`.github/CODEOWNERS`)
-   sempre que o PR mexe em CI, scripts, skills de agente, PHP ou pacotes que vão para produção.
-3. **Publicação controlada** (`.github/workflows/publicar.yml`). Vai ao ar só a pasta de vitrine montada por
-   `scripts/montar-vitrine.ps1`, e só depois de o verificador aprovar essa pasta.
+Três barreiras:
+
+1. **Verificação automática em todo pull request** (`.github/workflows/verificar.yml`). Examina só o que o PR muda,
+   com o verificador e as listas **da main**: um PR não consegue afrouxar a própria verificação.
+2. **Publicação verificada** (`.github/workflows/publicar.yml`). Vai ao ar só a pasta de vitrine montada por
+   `scripts/montar-vitrine.ps1`, e só se o verificador não encontrar bloqueio nessa pasta. Com bloqueio, nada é
+   publicado. Essa barreira vale também para push direto na `main`, que o plano gratuito não consegue impedir.
+3. **Login para ver** (Cloudflare Access). A vitrine fica em `lp-phorte.pages.dev` e só abre para quem recebe o
+   código de acesso no e-mail.
+
+As pessoas com acesso ao repositório são de confiança. A verificação é uma segunda linha e pode não pegar tudo.
 
 ## Como publicar um protótipo (para quem não é técnico)
 
-1. Não envie arquivos direto para a `main`. No GitHub, ao enviar arquivos ("Add file → Upload files"), escolha
-   **"Create a new branch… and start a pull request"**. Ou entregue o material pelo card do ClickUp e o agente ou a
-   pessoa técnica faz o PR.
-2. Espere o check **verificar** ficar verde no PR. Se ficar vermelho, abra **Details**. O relatório diz o arquivo, a
-   linha e o motivo, sem mostrar o valor encontrado. Corrija e envie de novo no mesmo PR.
-3. O responsável técnico aprova e faz o merge. Em poucos minutos a página está na vitrine.
+1. No GitHub, ao enviar arquivos ("Add file → Upload files"), escolha **"Create a new branch… and start a pull
+   request"**. Ou entregue o material pelo card do ClickUp, e o agente ou a pessoa técnica faz o PR.
+2. Espere o check **verificar** ficar verde no PR. Se ficar vermelho, abra **Details**: o relatório diz o arquivo, a
+   linha e o motivo, sem mostrar o valor encontrado. Corrija e envie de novo no mesmo PR. Avisos amarelos não
+   impedem, mas leia.
+3. Quem é técnico faz o merge. Em poucos minutos a página está na vitrine.
+
+Imagens: converta para WebP com ffmpeg, até 200 KB por arquivo (`ffmpeg -i foto.jpg -vf "scale='min(1600,iw)':-2"
+-c:v libwebp -quality 78 foto.webp`). Logos: use os de `_marca/`, nunca uma cópia própria.
 
 Não coloque no repositório briefing, anexos do ClickUp, exportações do Drive ou do Canva, planilhas, PDFs grandes,
 dados de alunos ou leads, nem senhas ou chaves. Esse material fica no Drive restrito ou no acervo.
@@ -26,25 +35,24 @@ dados de alunos ou leads, nem senhas ou chaves. Esse material fica no Drive rest
 
 | Regra | Por quê |
 | --- | --- |
-| Chaves, tokens, senhas, webhooks, chave privada, JWT, token na URL, chave do RD Station | Credencial exposta |
+| Chaves, tokens, senhas, webhooks, chave privada, JWT, token na URL, chave do RD Station, arquivo sensível (`.env`, `.pem`, `wp-config`…) | Credencial exposta |
 | CPF válido | Dado pessoal |
-| Arquivo acima de 50 MB, nome de arquivo sensível (`.env`, `.pem`, `wp-config`, `.sql`…) | Regra do repositório e vazamento |
-| `SCRIPT-EXTERNO`: `<script src>` de domínio fora de `scripts/dominios-permitidos.txt` | Script de terceiro roda com acesso total à página (e ao WordPress, se o pacote for colado lá) |
-| `FORM-EXTERNO` e `ENVIO-DADOS`: formulário, `fetch`, `sendBeacon` ou XHR para domínio fora da lista | Captura de dados (phishing) com a marca Phorte |
+| Arquivo acima de 50 MB | Regra do repositório |
 | `JS-PERIGOSO`: `eval`, `new Function`, `document.write(unescape(…))`, mineradores | Execução de código escondido |
 | `SVG-ATIVO`: SVG com `<script>`, `on…=` ou `javascript:` | Imagem que executa código |
 | `PHP-PERIGOSO`: execução de comando, `eval`, `base64_decode`, criação de usuário ou administrador, include remoto | Funções típicas de porta dos fundos no WordPress |
-| `EXECUTAVEL` (`.exe`, `.bat`, `.vbs`, `.jar`…) e `LINK-SIMBOLICO` | Não têm lugar num site estático |
+| `EXECUTAVEL` (`.exe`, `.bat`, `.vbs`, `.jar`…) | Não tem lugar num site estático |
 
-**Avisos** (não bloqueiam, mas aparecem no PR): iframe ou redirecionamento para domínio fora da lista, código
-decodificado em tempo de execução (`atob`), rastreamento de produção (GTM/GA/Meta/Clarity) em protótipo, formulário
-RD Station real, e-mail de pessoa, arquivo compactado, script fora de `scripts/`, material interno e mudança em área
-sensível.
+**Avisos** (não bloqueiam, aparecem no PR): script, formulário, envio de dados, iframe ou redirecionamento para domínio
+fora de `scripts/dominios-permitidos.txt`; código ofuscado; rastreamento de produção; formulário RD Station real;
+e-mail de pessoa; arquivo compactado; script fora de `scripts/`; link simbólico; material interno; mudança em área
+sensível; imagem fora da regra; fonte ou cor fora do design system sem `IDENTIDADE.md`; logo fora de `_marca/`.
 
-Para liberar um domínio novo, edite `scripts/dominios-permitidos.txt` num PR. A mudança passa pelo CODEOWNERS.
+**Modo `-Rigoroso`** (conferência do agente antes de entregar): imagem fora da regra e fonte ou cor fora do padrão sem
+`IDENTIDADE.md` passam a bloquear.
 
-O CI usa sempre o verificador e a lista de domínios **da main**, não os do PR. Um PR não consegue afrouxar a própria
-verificação.
+Para liberar um domínio, edite `scripts/dominios-permitidos.txt` num PR. As cores do padrão vêm de
+`scripts/paleta-design-system.txt`, gerada por `scripts/sincronizar-design-system.ps1`: não edite à mão.
 
 ## Rodar localmente
 
@@ -55,42 +63,79 @@ powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -Ape
 # o que um PR traria em relação à main
 powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -Base origin/main
 
+# conferência do agente numa LP
+powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -Caminho .\Pos\minha-lp -SemGit -Rigoroso
+
 # montar a vitrine e verificar exatamente o que iria ao ar
 powershell -ExecutionPolicy Bypass -File .\scripts\montar-vitrine.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -Caminho $env:TEMP\lp-phorte-vitrine -SemGit
+
+# atualizar _design-system/, _marca/ e a paleta a partir do design system
+powershell -ExecutionPolicy Bypass -File .\scripts\sincronizar-design-system.ps1
 ```
 
 ## O que vai para a vitrine
 
-Só as pastas `Graduacao`, `Pos`, `Cursos-Livres`, `USCS`, `politicas`, `faq` e o `index.html` da raiz, e só extensões
-de site (HTML, CSS, JS, JSON, imagens, fontes, PDF, vídeo). Ficam fora as pastas `copy`, `referencias`, `elementor`,
-`implementacao`, `docs`, `scripts`, `_tools`, `tests`, `wordpress`, `output` e `rascunhos`, as exportações do
-ClickUp, do Drive e do Canva, os arquivos Markdown, PHP e compactados, e os arquivos acima de 25 MB. Toda página
-ganha `<meta name="robots" content="noindex, nofollow">` e a vitrine tem `robots.txt` bloqueando buscadores.
+Só as pastas `Graduacao`, `Pos`, `Cursos-Livres`, `USCS`, `politicas`, `faq`, `_marca`, `_design-system` e o
+`index.html` da raiz, e só extensões de site (HTML, CSS, JS, JSON, imagens, fontes, PDF, vídeo) mais os
+`IDENTIDADE.md`. Ficam fora as pastas `copy`, `referencias`, `elementor`, `implementacao`, `docs`, `scripts`,
+`_tools`, `tests`, `wordpress`, `output` e `rascunhos`, as exportações do ClickUp, do Drive e do Canva, os outros
+arquivos Markdown, PHP e compactados, e os arquivos a partir de 25 MB (limite do Cloudflare Pages). Toda página ganha
+`<meta name="robots" content="noindex, nofollow">`; a vitrine tem `robots.txt` e `_headers` com `X-Robots-Tag`.
 
-A vitrine continua **pública para quem tem o link**. Para exigir login, publique a mesma pasta atrás de um controle
-de acesso (Cloudflare Access, por exemplo). O script de montagem serve para qualquer hospedagem.
+## Configuração (administrador, uma vez, nesta ordem)
 
-## Configurações do GitHub (administrador, uma vez, nesta ordem)
+### 1. Conta e projeto no Cloudflare
 
-Repositório público no plano gratuito: todas as configurações abaixo estão disponíveis.
+1. Pergunte à TI se a Phorte já tem conta no Cloudflare. Se tiver, use-a. Se não, crie uma num **e-mail
+   institucional compartilhado** (caixa de grupo), não num e-mail pessoal. Ative 2FA; senha e códigos de
+   recuperação no Bitwarden. Convide uma segunda pessoa como administradora de reserva.
+2. **Workers & Pages → Create → Pages → Upload assets (Direct Upload)**, nome **`lp-phorte`**. Não conecte ao GitHub:
+   quem publica é o workflow. Para criar o projeto, suba qualquer pasta pequena (por exemplo, a vitrine montada
+   localmente); o workflow substitui na primeira publicação.
+3. Anote o **Account ID** (aparece na página inicial da conta).
+4. **My Profile → API Tokens → Create Token → Custom token**: permissão **Account → Cloudflare Pages → Edit**, só nesta
+   conta, com validade (por exemplo, 1 ano, com lembrete para renovar). Guarde no Bitwarden.
 
-1. **Fonte do Pages**: Settings → Pages → Source = **GitHub Actions**. A partir daí o GitHub para de publicar a `main`
-   inteira e só o workflow publica a vitrine.
-   ```bash
-   gh api -X PUT repos/Phorte-Marketing/lp-phorte/pages -f build_type=workflow
-   ```
-2. **Merge do PR** que traz estes arquivos. O workflow de publicação roda e a vitrine vai ao ar.
-3. **Regra da main** (ruleset): exige PR, check `verificar` verde, 1 aprovação, aprovação do CODEOWNERS e aprovação
-   depois do último push. Bloqueia push direto, force-push e apagar a `main`. O administrador pode fazer o merge de
-   PR sem esperar aprovação, mas também não consegue dar push direto.
-   ```bash
-   gh api -X POST repos/Phorte-Marketing/lp-phorte/rulesets --input docs/seguranca/ruleset-main.json
-   ```
-   O check `verificar` só pode ser exigido depois de ter rodado uma vez (no PR do passo 2).
-4. **Proteção contra push de segredos**: Settings → Code security → Secret scanning → **Push protection** = ligado.
-5. **Ações permitidas**: Settings → Actions → General → "Allow GitHub-owned actions" (ou selecionadas) e "Require
-   actions to be pinned to a full-length commit SHA". As permissões padrão do token já estão em leitura.
-6. **Organização**: exigir 2FA de todos os membros e impedir que membros criem repositórios públicos. Contas
-   compartilhadas (`MarketingPhorte`) são o ponto mais frágil: prefira uma conta pessoal por pessoa, com 2FA, e
-   papel **write** (para abrir branch e PR) ou **triage**.
+### 2. Login para ver (Cloudflare Access)
+
+1. **Zero Trust** (escolha o plano Free, 50 usuários) → nome da equipe `phorte` → login por **One-time PIN**.
+   O cadastro do Zero Trust pode pedir um cartão mesmo no plano Free; não há cobrança até 50 usuários.
+2. **Access → Applications → Add → Self-hosted**: domínios `lp-phorte.pages.dev` e `*.lp-phorte.pages.dev` (este
+   cobre as prévias de cada publicação). Sessão de 24 horas.
+3. Política **Phorte** (Allow): *Emails ending in* `@faculdadephorte.edu.br`, `@phorte.org.br`, `@posphorte.com.br`,
+   `@posuscs.com.br`.
+4. Política **Externos** (Allow): *Emails* com a lista de parceiros. Só o Marcelo mexe nela. Cada e-mail entra com
+   data de revisão de 90 dias: anote a data no campo de descrição e remova quem venceu.
+5. Teste numa aba anônima: a página pede e-mail; um e-mail fora das regras não recebe código.
+
+### 3. Segredos do repositório no GitHub
+
+Settings → Secrets and variables → Actions → New repository secret:
+
+- `CLOUDFLARE_API_TOKEN`: a chave do passo 1.4.
+- `CLOUDFLARE_ACCOUNT_ID`: o Account ID.
+
+Sem eles, o workflow de publicação monta, verifica, avisa e não publica.
+
+### 4. GitHub
+
+1. **Organização**: exigir 2FA de todos os membros; uma conta por pessoa (evite contas compartilhadas como
+   `MarketingPhorte`); papel **write** para quem abre branch e PR.
+2. **Ações permitidas**: Settings → Actions → General → "Require actions to be pinned to a full-length commit SHA".
+3. **Chave do agente do ClickUp**: chave fine-grained, só para `Phorte-Marketing/lp-phorte`, permissões *Contents:
+   Read and write* e *Pull requests: Read and write*, validade de 90 dias, no Bitwarden. O agente a lê de variável de
+   ambiente; nunca vai para arquivo do repositório.
+
+### 5. Virada (no mesmo dia)
+
+1. Merge do PR que traz esta configuração. Confira no Actions que a publicação rodou e que
+   `https://lp-phorte.pages.dev` pede login.
+2. Teste com o Marcelo e mais 2 pessoas, uma delas externa.
+3. Settings → General → **Change visibility → Private**.
+4. Settings → Pages → **Unpublish** (desliga `phorte-marketing.github.io/lp-phorte`).
+5. Avise a equipe: o endereço novo é `https://lp-phorte.pages.dev`, com login pelo e-mail. Os links antigos deixam de
+   funcionar e não são redirecionados.
+
+No repositório privado do plano gratuito não existem regra de branch, CODEOWNERS obrigatório nem segredos por
+ambiente. Por isso a publicação verifica de novo antes de publicar.
