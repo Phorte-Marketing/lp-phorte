@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dança: Arte, Esporte, Educação | Faculdade Phorte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&amp;display=swap">
+</head>
+<body>
+<!-- Cópia de referência lida de https://posphorte.com.br/pos-graduacao/danca-arte-esporte-educacao/ em 2026-12-10. Não é a fonte de produção. -->
+					
+
+
+
+
+
+<style>
+
+#lp-danca{
+
+  --bg:#F5F4F0; --surface:#FFFFFF; --ink:#111111; --line:#E7E7E5; --line-strong:#d3d2ce;
+
+  --muted:#716f6a;
+
+  --magenta:#E5007D; --cyan:#00A7D8; --yellow:#FFD500; --emerald:#00A67D; --orange:#FF7A00; --purple:#7137A8;
+
+  --font-d:'Anton',Impact,'Archivo Black',sans-serif;
+
+  --font-b:'DM Sans',Inter,-apple-system,BlinkMacSystemFont,sans-serif;
+
+  position:relative;
+
+  z-index:0;
+
+  isolation:isolate;
+
+  padding-top:env(safe-area-inset-top,0px);
+
+  padding-bottom:env(safe-area-inset-bottom,0px);
+
+}
+
+#lp-danca, #lp-danca *{box-sizing:border-box;}
+
+#lp-danca{scroll-behavior:smooth;}
+
+@media (prefers-reduced-motion:reduce){ #lp-danca{scroll-behavior:auto;} }
+
+#lp-danca{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-b); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+
+#lp-danca img{max-width:100%;}
+
+#lp-danca [hidden]{display:none!important;}
+
+#lp-danca ::selection{ background:var(--magenta); color:#fff; }
+
+#lp-danca a{ color:inherit; }
+
+#lp-danca .wrap{ max-width:1320px; margin-inline:auto; padding-inline:clamp(20px,5vw,72px); position:relative; }
+
+#lp-danca .hr{ height:1px; background:var(--line-strong); border:0; margin:0; }
+
+#lp-danca .kicker{ font-family:var(--font-b); text-transform:uppercase; letter-spacing:.14em; font-size:.74rem; font-weight:700; }
+
+#lp-danca .display{ font-family:var(--font-d); font-weight:400; text-transform:uppercase; line-height:.94; text-wrap:balance; }
+
+#lp-danca .prose{ max-width:62ch; }
+
+#lp-danca .prose.muted{ color:var(--muted); }
+
+
+
+/* grain */
+
+#lp-danca .grain{ position:fixed; inset:0; pointer-events:none; z-index:998; opacity:.045; mix-blend-mode:multiply; }
+
+#lp-danca .grain::after{ content:''; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+
+
+#lp-danca .progress{ position:fixed; top:env(safe-area-inset-top,0px); left:0; height:3px; width:100%; transform:scaleX(0); transform-origin:left center; will-change:transform; z-index:1000; background:linear-gradient(90deg,var(--magenta),var(--cyan)); }
+
+
+
+/* custom cursor */
+
+#lp-danca .custom-cursor{ position:fixed; top:0; left:0; width:66px; height:66px; margin:-33px 0 0 -33px; border-radius:999px; background:var(--magenta); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-b); font-size:.68rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; pointer-events:none; z-index:1300; opacity:0; transition:opacity .2s ease, background .2s ease; will-change:transform; }
+
+#lp-danca .custom-cursor.is-visible{ opacity:1; }
+
+#lp-danca .cursor-none{ cursor:none; }
+
+
+
+#lp-danca .btn{ font-family:var(--font-b); font-weight:700; font-size:.9rem; letter-spacing:.03em; text-transform:uppercase; display:inline-flex; align-items:center; gap:.6em; padding:1em 1.7em; border-radius:999px; border:1.5px solid var(--ink); background:var(--ink); color:var(--bg); cursor:pointer; text-decoration:none; }
+
+#lp-danca .btn--ghost{ background:transparent; color:var(--ink); }
+
+#lp-danca .btn--accent{ background:var(--magenta); border-color:var(--magenta); color:#fff; }
+
+#lp-danca .btn--light{ background:var(--bg); border-color:var(--bg); color:var(--ink); }
+
+#lp-danca .btn svg{ width:1em; height:1em; }
+
+
+
+/* ===== topnav ===== */
+
+#lp-danca .topnav{ position:sticky; top:env(safe-area-inset-top,0px); z-index:900; background:rgba(245,244,240,.9); backdrop-filter:blur(6px); border-bottom:1px solid var(--line-strong); }
+
+#lp-danca .topnav-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:12px; }
+
+#lp-danca .brandmark{ font-family:var(--font-d); font-size:.95rem; letter-spacing:.02em; display:flex; align-items:center; gap:.5em; }
+
+#lp-danca .brandmark .dot{ width:8px; height:8px; border-radius:50%; background:var(--magenta); }
+
+#lp-danca .topnav .btn{ padding:.65em 1.3em; font-size:.74rem; }
+
+
+
+/* floating CTA */
+
+#lp-danca .float-cta{ position:fixed; right:clamp(14px,3vw,28px); bottom:clamp(14px,3vw,28px); z-index:850; opacity:0; transform:translateY(14px) scale(.95); pointer-events:none; transition:opacity .3s ease, transform .3s ease; }
+
+#lp-danca .float-cta.is-visible{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+
+
+
+/* ===== HERO ===== */
+
+#lp-danca .hero{ min-height:96vh; display:flex; align-items:center; padding-block:clamp(90px,10vw,60px) clamp(40px,6vw,60px); position:relative; overflow:hidden; }
+
+#lp-danca .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(20px,4vw,40px); align-items:center; width:100%; }
+
+@media (max-width:920px){ #lp-danca .hero-grid{ grid-template-columns:1fr; } #lp-danca .hero{ min-height:auto; padding-top:40px;} }
+
+#lp-danca .hero-eyebrow{ display:flex; align-items:center; gap:.8em; margin-bottom:1.2em; }
+
+#lp-danca .hero-eyebrow .line{ width:44px; height:2px; background:var(--ink); }
+
+#lp-danca .hero-title{ font-size:clamp(2.6rem,6.4vw,5.4rem); line-height:1.03; }
+
+#lp-danca .hero-word{ display:block; overflow:visible; }
+
+#lp-danca .word-inner{ display:block; }
+
+#lp-danca .hero-title .k1{ color:var(--magenta); }
+
+#lp-danca .hero-title .k2{ -webkit-text-stroke:1px var(--ink); -webkit-text-fill-color:var(--ink); color:var(--ink); }
+
+#lp-danca .hero-title .accent-readable{ font-family:var(--font-d); font-weight:400; letter-spacing:.015em; line-height:1.05; }
+
+#lp-danca .hero-title .k3{ display:inline-block; transform:rotate(-2deg); }
+
+#lp-danca .hero-sub{ margin-top:1.3em; font-size:1.05rem; max-width:34ch; font-weight:500; }
+
+#lp-danca .hero-info{ display:inline-grid; grid-template-columns:repeat(4,auto); gap:0; margin-top:1.8em; border-top:1px solid var(--line-strong); border-left:1px solid var(--line-strong); }
+
+@media (max-width:560px){ #lp-danca .hero-info{ grid-template-columns:repeat(2,1fr); width:100%; } }
+
+#lp-danca .hero-info .stat{ padding:.8em 1.2em; border-right:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong); }
+
+#lp-danca .hero-info .stat .v{ display:block; font-family:var(--font-d); font-size:1.02rem; text-transform:uppercase; line-height:1; white-space:nowrap; }
+
+#lp-danca .hero-info .stat .l{ display:block; margin-top:.4em; font-size:.64rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); white-space:nowrap; }
+
+#lp-danca .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-top:2em; }
+
+#lp-danca .hero-badge{ display:inline-flex; align-items:center; gap:.6em; margin-top:1.4em; font-size:.76rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+
+#lp-danca .pulse{ width:8px; height:8px; border-radius:50%; background:var(--emerald); position:relative; flex:none; }
+
+#lp-danca .pulse::after{ content:''; position:absolute; inset:-4px; border-radius:50%; border:1.5px solid var(--emerald); animation: 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion:reduce){ #lp-danca .pulse::after{ animation:none; } }
+
+@keyframes lpDancaPulse{ 0%{ transform:scale(.6); opacity:1;} 100%{ transform:scale(1.8); opacity:0;} }
+
+
+
+#lp-danca .hero-stage{ position:relative; aspect-ratio:.82; max-height:80vh; width:100%; margin-left:0; }
+
+@media (max-width:920px){ #lp-danca .hero-stage{ aspect-ratio:.82; max-height:62vh; margin-top:20px; width:100%; margin-left:0; } }
+
+#lp-danca .hero-bgword{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-d); font-size:clamp(3.5rem,13vw,9rem); color:var(--line-strong); opacity:.7; white-space:nowrap; z-index:1; user-select:none; }
+
+#lp-danca .hero-blob{ position:absolute; border-radius:50%; filter:blur(18px); opacity:.65; z-index:2; }
+
+#lp-danca .hero-blob.b1{ width:46%; aspect-ratio:1; background:var(--magenta); top:4%; left:2%; }
+
+#lp-danca .hero-blob.b2{ width:36%; aspect-ratio:1; background:var(--yellow); bottom:10%; left:12%; }
+
+#lp-danca .hero-blob.b3{ width:40%; aspect-ratio:1; background:var(--cyan); bottom:-4%; right:0; }
+
+#lp-danca .hero-lines{ position:absolute; inset:-6%; z-index:3; width:112%; height:112%; }
+
+#lp-danca .hero-figure{ position:absolute; inset:2% 0% 0 2%; z-index:4; display:flex; align-items:flex-end; justify-content:center; cursor:none; }
+
+#lp-danca .hero-figure img{ width:102%; height:102%; object-fit:contain; object-position:center bottom; filter:grayscale(.22) contrast(1.08) saturate(1.04); }
+
+#lp-danca .hero-figure-note{ position:absolute; bottom:6px; right:6px; font-size:.62rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); background:rgba(245,244,240,.85); padding:.3em .6em; z-index:6; }
+
+#lp-danca .hero-shape{ position:absolute; z-index:5; }
+
+#lp-danca .hero-shape.s1{ top:6%; right:8%; }
+
+#lp-danca .hero-shape.s2{ bottom:14%; left:0; }
+
+
+
+
+
+/* ===== marquee ===== */
+
+#lp-danca .marquee{ overflow:hidden; white-space:nowrap; background:var(--ink); padding-block:.65em; position:relative; z-index:5; }
+
+#lp-danca .marquee--tilt{ transform:rotate(-3deg); margin-block:-18px; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+
+#lp-danca .marquee-track{ display:inline-flex; width:max-content; animation: 28s linear infinite; }
+
+@keyframes lpDancaMarquee{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+@media (prefers-reduced-motion:reduce){ #lp-danca .marquee-track{ animation:none; overflow-x:auto; } }
+
+#lp-danca .marquee-track span{ font-family:var(--font-d); text-transform:uppercase; font-size:clamp(1.1rem,3vw,2rem); color:var(--bg); padding-inline:.7em; display:inline-flex; align-items:center; gap:.7em; }
+
+#lp-danca .marquee-track span.pop{ color:var(--yellow); }
+
+
+
+/* ===== sections generic ===== */
+
+#lp-danca .section{ padding-block:clamp(64px,9vw,128px); position:relative; }
+
+#lp-danca .section-head{ display:flex; align-items:flex-start; gap:clamp(14px,3vw,28px); margin-bottom:clamp(28px,5vw,52px); }
+
+#lp-danca .section-head .num{ font-family:var(--font-d); font-size:clamp(2.2rem,4.6vw,3.6rem); color:var(--line-strong); line-height:.8; }
+
+#lp-danca .section-head h2{ margin:0; font-size:clamp(1.9rem,4.4vw,3.2rem); }
+
+#lp-danca .section-head .kicker{ display:block; margin-bottom:.5em; color:var(--muted); }
+
+#lp-danca .section--dark{ background:var(--ink); color:var(--bg); }
+
+#lp-danca .section--dark .section-head .kicker{ color:var(--yellow); }
+
+#lp-danca .section--dark .section-head .num{ color:rgba(245,244,240,.18); }
+
+#lp-danca .section--dark .section-head h2, #lp-danca .section--dark .diff-card h3{ color:var(--bg); }
+
+
+
+/* manifesto */
+
+#lp-danca .manifesto-lines{ overflow:visible; line-height:1.05; }
+
+#lp-danca .manifesto-line{ display:block; overflow:hidden; }
+
+#lp-danca .manifesto-line span{ display:block; }
+
+#lp-danca .manifesto-word-list{ display:flex; gap:.9em; flex-wrap:wrap; margin-top:1.6em; }
+
+#lp-danca .manifesto-word-list span{ font-family:var(--font-d); text-transform:uppercase; font-size:clamp(1rem,2.4vw,1.6rem); padding:.15em .1em; border-bottom:3px solid var(--line-strong); }
+
+#lp-danca .manifesto-word-list span:nth-child(1){ border-color:var(--magenta); }
+
+#lp-danca .manifesto-word-list span:nth-child(2){ border-color:var(--cyan); }
+
+#lp-danca .manifesto-word-list span:nth-child(3){ border-color:var(--yellow); }
+
+#lp-danca .manifesto-word-list span:nth-child(4){ border-color:var(--emerald); }
+
+#lp-danca .manifesto-grid{ display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(24px,5vw,60px); align-items:start; margin-top:clamp(24px,5vw,48px); }
+
+@media (max-width:800px){ #lp-danca .manifesto-grid{ grid-template-columns:1fr; } }
+
+#lp-danca .manifesto-svg{ position:absolute; left:0; right:0; top:38%; height:120px; pointer-events:none; z-index:0; }
+
+#lp-danca #manifesto{ padding-bottom:clamp(36px,5vw,72px); }
+
+#lp-danca #apresentacao{ padding-top:clamp(36px,5vw,72px); }
+
+
+
+/* image placeholders */
+
+#lp-danca .photo{ position:relative; overflow:hidden; background:linear-gradient(160deg,#e4e3df,#cfcecb); }
+
+#lp-danca .photo-note{ position:absolute; bottom:8px; left:8px; font-size:.64rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); background:rgba(245,244,240,.85); padding:.3em .6em; z-index:4; }
+
+#lp-danca .strip-layer{ position:absolute; inset:0; }
+
+#lp-danca .strip-layer.l1{ background:repeating-linear-gradient(90deg, rgba(229,0,125,.32) 0 10px, transparent 10px 42px); }
+
+#lp-danca .strip-layer.l2{ background:repeating-linear-gradient(90deg, transparent 0 24px, rgba(0,167,216,.30) 24px 34px, transparent 34px 62px); }
+
+#lp-danca .strip-layer.l3{ background:repeating-linear-gradient(90deg, transparent 0 50px, rgba(255,213,0,.34) 50px 60px, transparent 60px 96px); }
+
+
+
+/* about / 04 */
+
+#lp-danca .about-block{ display:grid; grid-template-columns:.42fr .58fr; gap:clamp(24px,4vw,56px); align-items:start; }
+
+@media (max-width:860px){ #lp-danca .about-block{ grid-template-columns:1fr; } }
+
+#lp-danca .presentation-block{ display:block; text-align:center; }
+
+#lp-danca .presentation-block > .about-photo{ display:none; }
+
+#lp-danca .presentation-block > .reveal-up{ max-width:1080px; margin-inline:auto; display:grid; grid-template-columns:.32fr .68fr; gap:clamp(28px,6vw,80px); text-align:left; align-items:start; }
+
+#lp-danca .presentation-block .presentation-label{ position:sticky; top:90px; }
+
+#lp-danca .presentation-block .presentation-copy .prose{ max-width:82ch; margin-inline:0; }
+
+#lp-danca .presentation-slogan{ font-family:var(--font-b)!important; font-weight:900; letter-spacing:-.02em; }
+
+@media (max-width:700px){ #lp-danca .presentation-block > .reveal-up{ grid-template-columns:1fr; gap:20px; } #lp-danca .presentation-block .presentation-label{ position:static; } }
+
+@media (max-width:700px){ #lp-danca .objective-photo{ padding:4px; } }
+
+@media (max-width:700px){ #lp-danca .objective-photo img{ width:112%; max-width:none; margin-inline:-6%; } }
+
+#lp-danca .about-num{ font-family:var(--font-d); font-size:clamp(3.4rem,7vw,6rem); color:var(--cyan); line-height:.75; margin-bottom:.2em; }
+
+#lp-danca .about-block + .about-block{ margin-top:clamp(56px,8vw,100px); padding-top:clamp(56px,8vw,100px); border-top:1px solid var(--line-strong); }
+
+#lp-danca .about-photo{ aspect-ratio:.9; }
+
+#lp-danca .objective-photo{ overflow:visible; display:flex; align-items:center; justify-content:center; padding:clamp(12px,2.5vw,28px); }
+
+#lp-danca .objective-photo img{ width:100%; max-width:100%; height:auto; max-height:none; object-fit:contain; object-position:center; display:block; }
+
+#lp-danca .objective-photo{ min-height:360px; background:transparent!important; }
+
+#lp-danca .objective-photo .objective-blob, #lp-danca .objective-photo .objective-lines{ display:none; }
+
+#lp-danca .objective-photo .objective-blob{ position:absolute; border-radius:50%; filter:blur(18px); opacity:.6; z-index:0; pointer-events:none; display:block; }
+
+#lp-danca .objective-photo .objective-blob.b1{ width:44%; aspect-ratio:1; background:var(--magenta); top:8%; left:8%; }
+
+#lp-danca .objective-photo .objective-blob.b2{ width:38%; aspect-ratio:1; background:var(--yellow); bottom:10%; right:8%; }
+
+#lp-danca .objective-photo .objective-blob.b3{ width:34%; aspect-ratio:1; background:var(--cyan); bottom:2%; left:22%; }
+
+#lp-danca .objective-photo .objective-lines{ position:absolute; inset:4%; width:92%; height:92%; z-index:1; pointer-events:none; display:block; }
+
+#lp-danca .objective-photo img{ position:relative; z-index:2; }
+
+#lp-danca .gesture-words{ position:absolute; inset:0; pointer-events:none; z-index:3; font-family:var(--font-d); text-transform:uppercase; color:rgba(245,244,240,.85); font-size:.8rem; letter-spacing:.06em; }
+
+#lp-danca .gesture-words span{ position:absolute; }
+
+#lp-danca .gesture-words span:nth-child(1){ top:8%; left:8%; }
+
+#lp-danca .gesture-words span:nth-child(2){ top:46%; right:8%; }
+
+#lp-danca .gesture-words span:nth-child(3){ bottom:8%; left:12%; }
+
+#lp-danca .ideal-list{ list-style:none; margin:1.2em 0 0; padding:0; display:flex; flex-direction:column; gap:.5em; }
+
+#lp-danca .ideal-list li{ font-size:.95rem; padding-left:1.4em; position:relative; }
+
+#lp-danca .ideal-list li::before{ content:''; position:absolute; left:0; top:.55em; width:8px; height:2px; background:var(--magenta); }
+
+
+
+/* 05 para quem se move */
+
+#lp-danca .band-list{ display:flex; flex-direction:column; border-top:1px solid var(--line-strong); }
+
+#lp-danca .band{ display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block:clamp(18px,3vw,30px); border-bottom:1px solid var(--line-strong); text-decoration:none; color:inherit; position:relative; overflow:hidden; transition:background .3s ease; cursor:none; }
+
+#lp-danca .band-num{ font-family:var(--font-d); font-size:1.1rem; color:var(--muted); flex:none; width:2.4em; }
+
+#lp-danca .band-title{ font-family:var(--font-d); font-size:clamp(1.05rem,2.6vw,1.7rem); text-transform:uppercase; flex:1; transition:transform .3s ease; }
+
+#lp-danca .band-arrow{ font-size:1.6rem; transition:transform .3s ease; flex:none; }
+
+#lp-danca .band:hover{ background:var(--tint,var(--magenta)); color:#fff; }
+
+#lp-danca .band:hover .band-title{ transform:translateX(10px); }
+
+#lp-danca .band:hover .band-arrow{ transform:translateX(8px) scale(1.15); }
+
+#lp-danca .band:nth-child(1){ --tint:var(--magenta); }
+
+#lp-danca .band:nth-child(2){ --tint:var(--cyan); }
+
+#lp-danca .band:nth-child(3){ --tint:var(--purple); }
+
+#lp-danca .band:nth-child(4){ --tint:var(--orange); }
+
+#lp-danca .audience-outro{ margin-top:clamp(32px,5vw,56px); padding-top:clamp(24px,4vw,40px); border-top:1px dashed var(--line-strong); }
+
+
+
+/* 06 diferenciais grid */
+
+#lp-danca .diff-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:rgba(245,244,240,.14); margin-top:clamp(32px,5vw,56px); }
+
+@media (max-width:760px){ #lp-danca .diff-grid{ grid-template-columns:1fr; } }
+
+#lp-danca .diff-card{ background:#161616; padding:clamp(28px,4vw,48px); position:relative; overflow:hidden; transition:background .3s ease, transform .3s ease; }
+
+#lp-danca .diff-card::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--accent); }
+
+#lp-danca .diff-card:hover{ background:#1d1d1d; transform:translateY(-4px); }
+
+#lp-danca .diff-card .diff-num{ font-family:var(--font-d); font-size:clamp(3rem,6vw,5rem); line-height:.8; color:var(--accent); }
+
+#lp-danca .diff-card h3{ font-size:clamp(1.2rem,2.4vw,1.7rem); margin:.4em 0 .5em; text-transform:uppercase; font-family:var(--font-d); font-weight:400; }
+
+#lp-danca .diff-card p{ margin:0; max-width:40ch; color:rgba(245,244,240,.72); font-size:.92rem; }
+
+
+
+/* 07 matriz */
+
+#lp-danca .eixo{ border-top:1px solid var(--line-strong); }
+
+#lp-danca .eixo:last-child{ border-bottom:1px solid var(--line-strong); }
+
+#lp-danca .eixo-toggle{ width:100%; display:flex; align-items:center; gap:clamp(16px,3vw,32px); padding-block:clamp(20px,3.4vw,34px); background:none; border:0; cursor:pointer; text-align:left; font-family:inherit; color:inherit; }
+
+#lp-danca .eixo-toggle .n{ font-family:var(--font-d); font-size:clamp(1.6rem,3.6vw,2.6rem); color:var(--line-strong); transition:color .25s ease; flex:none; width:2.2ch; }
+
+#lp-danca .eixo-toggle .t{ font-family:var(--font-d); font-size:clamp(1.3rem,3vw,2.1rem); text-transform:uppercase; flex:1; transition:transform .25s ease; }
+
+#lp-danca .eixo-toggle .plus{ font-size:1.6rem; font-weight:300; transition:transform .3s ease; flex:none; color:var(--muted); }
+
+#lp-danca .eixo-toggle:hover .n{ color:var(--purple); }
+
+#lp-danca .eixo-toggle:hover .t{ transform:translateX(8px); }
+
+#lp-danca .eixo-toggle.is-open .plus{ transform:rotate(45deg); color:var(--purple); }
+
+#lp-danca .eixo-panel{ height:0; overflow:hidden; }
+
+#lp-danca .eixo-panel-inner{ padding:0 0 clamp(24px,4vw,40px) calc(2.2ch + clamp(16px,3vw,32px)); }
+
+#lp-danca .eixo-disciplines{ list-style:none; margin:0; padding:0; columns:2; column-gap:32px; }
+
+@media (max-width:640px){ #lp-danca .eixo-disciplines{ columns:1; } }
+
+#lp-danca .eixo-disciplines li{ font-size:.92rem; padding:.5em 0; border-bottom:1px solid var(--line); break-inside:avoid; }
+
+
+
+/* 08 metodologia */
+
+#lp-danca .method-block{ display:grid; grid-template-columns:.52fr .48fr; gap:clamp(24px,4vw,56px); align-items:center; }
+
+@media (max-width:860px){ #lp-danca .method-block{ grid-template-columns:1fr; } }
+
+#lp-danca .method-photo{ aspect-ratio:1; background:transparent; }
+
+#lp-danca .method-list{ display:flex; flex-direction:column; gap:0; margin-top:1.4em; }
+
+#lp-danca .method-item{ padding-block:1.1em; border-top:1px solid var(--line-strong); }
+
+#lp-danca .method-item:last-child{ border-bottom:1px solid var(--line-strong); }
+
+#lp-danca .method-item .head{ display:flex; justify-content:space-between; align-items:baseline; gap:1em; font-family:var(--font-d); font-size:1.1rem; text-transform:uppercase; }
+
+#lp-danca .method-item .head b{ color:var(--emerald); font-family:var(--font-b); font-size:.78rem; letter-spacing:.05em; }
+
+#lp-danca .method-item p{ margin:.5em 0 0; font-size:.9rem; color:var(--muted); }
+
+
+
+/* 09 professores */
+
+#lp-danca .prof{ display:grid; grid-template-columns:.44fr .56fr; gap:clamp(24px,4vw,56px); align-items:center; padding-block:clamp(40px,6vw,72px); border-top:1px solid var(--line-strong); }
+
+#lp-danca .prof:last-child{ border-bottom:1px solid var(--line-strong); }
+
+#lp-danca .prof:nth-child(even){ direction:rtl; }
+
+#lp-danca .prof:nth-child(even) > *{ direction:ltr; }
+
+@media (max-width:820px){ #lp-danca .prof{ grid-template-columns:1fr; direction:ltr!important; } #lp-danca .prof > *{ direction:ltr!important; } }
+
+#lp-danca .prof-photo{ aspect-ratio:.85; background:transparent; position:relative; overflow:hidden; clip-path:inset(0 0 0 0); cursor:none; }
+
+#lp-danca .prof-photo img{ width:90%; height:90%; margin:0 auto; object-fit:contain; object-position:center bottom; display:block; }
+
+#lp-danca .professors-title{ color:var(--ink); }
+
+#lp-danca .prof-name{ font-size:clamp(1.6rem,3.4vw,2.4rem); margin:0 0 .2em; }
+
+#lp-danca .prof-role{ color:var(--orange); font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.9em; display:block; }
+
+
+
+/* 10 informações */
+
+#lp-danca .info-grid{ display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line-strong); border-left:1px solid var(--line-strong); }
+
+@media (max-width:760px){ #lp-danca .info-grid{ grid-template-columns:repeat(2,1fr); } }
+
+@media (max-width:460px){ #lp-danca .info-grid{ grid-template-columns:1fr; } }
+
+@media (min-width:761px){ #lp-danca .info-cell--wide{ grid-column:span 2; } }
+
+#lp-danca .info-cell{ padding:clamp(20px,3vw,32px); border-right:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong); }
+
+#lp-danca .info-cell .lbl{ font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); display:block; margin-bottom:.6em; }
+
+#lp-danca .info-cell .val{ font-family:var(--font-d); font-size:clamp(1.1rem,2.4vw,1.7rem); text-transform:uppercase; line-height:1.1; }
+
+#lp-danca .info-cell .val.ph{ color:var(--muted); font-family:var(--font-b); font-style:italic; font-size:.95rem; text-transform:none; }
+
+
+
+/* 11 investimento */
+
+#lp-danca .invest{ background:var(--yellow); color:var(--ink); }
+
+#lp-danca .invest-grid{ display:grid; grid-template-columns:minmax(0,760px); justify-content:center; gap:clamp(24px,4vw,56px); align-items:center; }
+
+@media (max-width:820px){ #lp-danca .invest-grid{ grid-template-columns:1fr; } }
+
+#lp-danca .offer-card{ background:var(--surface); border:2px solid var(--ink); border-radius:18px; padding:clamp(24px,4vw,44px); box-shadow:10px 10px 0 var(--ink); }
+
+#lp-danca .offer-card h2{ margin-top:0; }
+
+#lp-danca .invest-badges{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:1.4em; }
+
+#lp-danca .invest-badge{ font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:.5em 1em; border:1.5px solid var(--ink); border-radius:999px; }
+
+#lp-danca .invest-badge.solid{ background:var(--ink); color:var(--yellow); border-color:var(--ink); }
+
+#lp-danca .price-list{ display:flex; flex-direction:column; gap:.2em; margin-top:1.2em; }
+
+#lp-danca .price-row{ display:flex; align-items:baseline; gap:.8em; padding-block:.6em; border-bottom:1px solid rgba(17,17,17,.18); }
+
+#lp-danca .price-row .lbl{ font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; flex:1; }
+
+#lp-danca .price-row .val{ font-family:var(--font-d); font-size:clamp(1.3rem,2.6vw,1.9rem); }
+
+#lp-danca .invest-figure{ display:flex; align-items:center; justify-content:center; }
+
+#lp-danca .invest-figure .huge{ font-family:var(--font-d); font-size:clamp(4rem,11vw,8rem); line-height:.72; text-align:center; }
+
+#lp-danca .invest-figure .huge small{ display:block; font-family:var(--font-b); font-size:.16em; text-transform:uppercase; letter-spacing:.08em; font-weight:700; margin-bottom:.35em; line-height:1; }
+
+#lp-danca .invest-figure .huge span{ display:block; margin-top:.38em; }
+
+#lp-danca .invest .btn{ margin-top:1.8em; }
+
+#lp-danca .scarcity-note{ display:flex; align-items:center; gap:.65em; margin-top:1.5em; padding:.75em 1em; background:var(--magenta); color:#fff; font-size:.78rem; font-weight:900; text-transform:uppercase; letter-spacing:.04em; }
+
+#lp-danca .scarcity-note::before{ content:'!'; display:grid; place-items:center; width:1.45em; height:1.45em; border:1.5px solid #fff; border-radius:50%; font-size:.8em; }
+
+
+
+/* 12 faq */
+
+#lp-danca .faq{ border-top:1px solid var(--ink); }
+
+#lp-danca .faq-item{ border-bottom:1px solid var(--ink); }
+
+#lp-danca .faq-toggle{ width:100%; display:flex; align-items:center; gap:20px; padding-block:1.4em; background:none; border:0; cursor:pointer; text-align:left; font-family:inherit; color:inherit; }
+
+#lp-danca .faq-toggle .n{ font-family:var(--font-d); font-size:1.1rem; color:var(--muted); flex:none; }
+
+#lp-danca .faq-toggle .q{ flex:1; font-weight:700; font-size:1rem; }
+
+#lp-danca .faq-toggle .plus{ font-size:1.4rem; font-weight:300; color:var(--muted); transition:transform .3s ease; }
+
+#lp-danca .faq-toggle.is-open .plus{ transform:rotate(45deg); }
+
+#lp-danca .faq-panel{ height:0; overflow:hidden; }
+
+#lp-danca .faq-panel-inner{ padding:0 0 1.6em 2.6em; color:var(--muted); font-size:.92rem; max-width:56ch; }
+
+
+
+/* 13 cta final */
+
+#lp-danca .final{ background:var(--ink); color:var(--bg); position:relative; overflow:hidden; text-align:left; }
+
+#lp-danca .final-title{ font-size:clamp(2.6rem,8vw,6.4rem); }
+
+#lp-danca .final-title span{ display:block; overflow:hidden; }
+
+#lp-danca .final-title span b{ display:block; font-weight:400; color:var(--bg); }
+
+#lp-danca .final-title .hl{ color:var(--magenta); }
+
+#lp-danca .final-sub{ margin-top:1.4em; display:flex; gap:1.6em; flex-wrap:wrap; font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:rgba(245,244,240,.7); }
+
+#lp-danca .final-shape{ position:absolute; border-radius:50%; filter:blur(30px); opacity:.35; z-index:0; }
+
+#lp-danca .final .wrap{ position:relative; z-index:1; }
+
+#lp-danca .final .btn{ margin-top:2em; }
+
+
+
+/* reveal helper (no default hidden state — set only by JS) */
+
+#lp-danca .reveal-up{ }
+
+
+
+#lp-danca :where(a,button):focus-visible{outline:3px solid var(--cyan);outline-offset:3px;}
+
+</style>
+
+<div id="lp-danca">
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="progress" id="progress"></div>
+
+
+
+<a class="float-cta btn btn--accent" id="floatCta" data-magnet="" href="https://inscricao.posphorte.com.br/inscricao/pre-cadastro/danca-arte-esporte-educacao/5024/2?post_type=pos-graduacao&amp;p=57761&amp;utm_source=site&amp;utm_medium=float" target="_blank" rel="noopener">Garantir vaga</a>
+
+
+
+<!-- ============ 01 HERO ============ -->
+
+<header class="hero" id="hero">
+
+  <div class="wrap hero-grid">
+
+    <div class="hero-content">
+
+      <div class="hero-eyebrow"><span class="line"></span><span class="kicker">Pós-graduação</span></div>
+
+      <h1 class="hero-title display">
+
+        <span class="hero-word"><span class="word-inner accent-readable">DANÇA:</span></span>
+
+        <span class="hero-word"><span class="word-inner k1">ARTE,</span></span>
+
+        <span class="hero-word"><span class="word-inner">ESPORTE &amp;</span></span>
+
+        <span class="hero-word"><span class="word-inner k2 accent-readable">EDUCAÇÃO.</span></span>
+
+      </h1>
+
+      <p class="hero-sub">Muito mais do que coreografias e palcos.</p>
+
+      <div class="hero-info">
+
+        <div class="stat"><span class="v">360h</span><span class="l">Carga horária</span></div>
+
+        <div class="stat"><span class="v">12 meses</span><span class="l">Duração</span></div>
+
+        <div class="stat"><span class="v">Presencial</span><span class="l">Modalidade</span></div>
+
+        <div class="stat"><span class="v">Registrado</span><span class="l">no MEC</span></div>
+
+      </div>
+
+      <div class="hero-ctas">
+
+        <a class="btn btn--accent hero-cta" data-magnet="" href="https://inscricao.posphorte.com.br/inscricao/pre-cadastro/danca-arte-esporte-educacao/5024/2?post_type=pos-graduacao&amp;p=57761&amp;utm_source=site&amp;utm_medium=hero" target="_blank" rel="noopener">Quero me inscrever agora!</a>
+
+        <a class="btn btn--ghost hero-cta" href="#apresentacao">Conhecer o curso</a>
+
+      </div>
+
+      <div class="hero-badge hero-cta"><span class="pulse"></span>Início em 13/03/2027</div>
+
+    </div>
+
+
+
+    <div class="hero-stage">
+
+      <div class="hero-bgword" aria-hidden="true">MOVIMENTO</div>
+
+      <div class="hero-blob b1"></div>
+
+      <div class="hero-blob b2"></div>
+
+      <div class="hero-blob b3"></div>
+
+      <svg class="hero-lines" viewBox="0 0 400 460" fill="none" aria-hidden="true">
+
+        <path class="hero-line-draw" d="M20,380 C90,300 60,180 150,140 S260,120 300,40" stroke="#E5007D" stroke-width="3"></path>
+
+        <path class="hero-line-draw" d="M40,60 C110,140 60,260 180,300 S320,320 370,420" stroke="#00A7D8" stroke-width="2" opacity=".7"></path>
+
+      </svg>
+
+      
+
+      <svg class="hero-shape s1" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="#111" stroke-width="2"></circle></svg>
+
+      <svg class="hero-shape s2" width="60" height="20" viewBox="0 0 60 20" aria-hidden="true"><line x1="2" y1="18" x2="58" y2="2" stroke="#7137A8" stroke-width="2.5"></line></svg><div class="hero-figure cursor-zone" data-cursor="VER" style="clip-path: inset(0%);">
+
+        <img decoding="async" alt="Bailarina em movimento, em salto, representando a Pós-Graduação em Dança: Arte, Esporte e Educação" src="https://posphorte.com.br/wp-content/uploads/2026/09/90e7c4a6-7216-484e-b7b4-74e4b8fbb9da.png" width="1122" height="1402" loading="eager" fetchpriority="high">
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<div class="marquee" aria-hidden="true">
+
+  <div class="marquee-track">
+
+    <span>CORPO <span class="pop">•</span></span><span>ARTE <span class="pop">•</span></span><span>MOVIMENTO <span class="pop">•</span></span><span>RITMO <span class="pop">•</span></span><span>ENERGIA <span class="pop">•</span></span><span>EDUCAÇÃO <span class="pop">•</span></span><span>PERFORMANCE <span class="pop">•</span></span>
+
+    <span>CORPO <span class="pop">•</span></span><span>ARTE <span class="pop">•</span></span><span>MOVIMENTO <span class="pop">•</span></span><span>RITMO <span class="pop">•</span></span><span>ENERGIA <span class="pop">•</span></span><span>EDUCAÇÃO <span class="pop">•</span></span><span>PERFORMANCE <span class="pop">•</span></span>
+
+  </div>
+
+</div>
+
+
+
+<!-- ============ 02 MANIFESTO ============ -->
+
+<section class="section" id="manifesto" style="overflow:hidden;">
+
+  <div class="wrap">
+
+    <svg class="manifesto-svg" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+
+      <path class="manifesto-draw" d="M0,60 C150,10 250,110 400,60 S650,10 800,60 S950,100 1000,60" fill="none" stroke="#00A67D" stroke-width="2"></path>
+
+    </svg>
+
+    <h2 class="display manifesto-lines" style="font-size:clamp(2.4rem,7vw,5.6rem);position:relative;z-index:1;">
+
+      <span class="manifesto-line"><span>A DANÇA VAI ALÉM</span></span>
+
+      <span class="manifesto-line"><span style="color: var(--magenta);">DO ESPETÁCULO.</span></span>
+
+      <span class="manifesto-line"><span>E VOCÊ TAMBÉM.</span></span>
+
+    </h2>
+
+    <div class="manifesto-grid">
+
+      <div>
+
+        <p class="prose reveal-up" style="font-size:1.05rem">Esse curso foi feito para quem quer viver a dança por completo — como expressão artística, prática esportiva, ferramenta de educação e campo de pesquisa. Aqui, você se aprofunda na história da dança, entende sua evolução ao longo do tempo e mergulha nos contextos mais atuais, com um olhar técnico e acadêmico.</p>
+
+        <div class="manifesto-word-list">
+
+          <span>Corpo</span><span>Movimento</span><span>Arte</span><span>Educação</span>
+
+        </div>
+
+      </div>
+
+      <div class="reveal-up">
+
+        <p class="prose muted" style="font-size:.92rem;">Você vai desenvolver seu repertório, refinar sua prática e ampliar sua visão, explorando as diferentes modalidades da dança com embasamento teórico e científico.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============ 04 SOBRE O CURSO ============ -->
+
+<section class="section" id="apresentacao">
+
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <div><span class="kicker">Sobre o curso</span><h2 class="display">Apresentação &amp; objetivo</h2></div>
+
+    </div>
+
+
+
+    <div class="about-block presentation-block">
+
+      <div class="reveal-up">
+
+        <div class="presentation-label">
+
+          <div class="about-num">01</div>
+
+          <h3 style="font-family:var(--font-d);font-size:1.5rem;text-transform:uppercase;margin:0 0 .6em;">Apresentação</h3>
+
+        </div>
+
+        <div class="presentation-copy">
+
+          <p class="prose">Pós-Graduação em Dança: Arte, Esporte e Educação. Muito mais do que coreografias e palcos. Esse curso foi feito para quem quer viver a dança por completo — como expressão artística, prática esportiva, ferramenta de educação e campo de pesquisa. O treinamento esportivo é apenas uma das possibilidades da formação: o módulo <strong>Treinamento e Saúde</strong> também aborda bem-estar, promoção da saúde, saúde integral, qualidade de vida e conhecimento e cuidado do corpo por meio da dança.</p>
+
+          <p class="prose">Aqui, você se aprofunda na história da dança, entende sua evolução ao longo do tempo e mergulha nos contextos mais atuais, com um olhar técnico e acadêmico. Você vai desenvolver seu repertório, refinar sua prática e ampliar sua visão, explorando as diferentes modalidades com embasamento teórico e científico.</p>
+
+          <p class="prose presentation-slogan" style="text-transform:uppercase;font-size:1.2rem;margin-top:1em;">A dança vai além do espetáculo. E você também.</p>
+
+          <a class="btn btn--ghost" style="margin-top:1em;" href="https://wa.me/551122221222" target="_blank" rel="noopener" data-magnet="">Fale agora</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="about-block">
+
+      <div class="reveal-up">
+
+        <div class="about-num" style="color:var(--purple);">02</div>
+
+        <h3 style="font-family:var(--font-d);font-size:1.5rem;text-transform:uppercase;margin:0 0 .6em;">Objetivo do curso</h3>
+
+        <p class="prose">O curso busca apresentar a dança e suas diversas modalidades nos contextos artístico, esportivo e educacional, promovendo uma visão livre de preconceitos e conceitos ultrapassados que limitam sua compreensão. A formação visa ampliar o conhecimento técnico-profissional e proporcionar uma base acadêmica sólida, atendendo às demandas do mercado de trabalho tanto brasileiro quanto internacional.</p>
+
+        <p class="prose">Além disso, o curso incentiva a compreensão e aplicação do conhecimento acadêmico e da pesquisa científica para valorizar a dança em diversas áreas, do lazer ao alto rendimento, sem se restringir à competição. A formação também contempla bem-estar, promoção da saúde, saúde integral, qualidade de vida e conhecimento e cuidado do corpo por meio da dança, além do ensino formal e do condicionamento físico. Também aborda o entendimento do mercado e as oportunidades de negócios no setor.</p>
+
+      </div>
+
+      <div class="photo about-photo objective-photo reveal-up cursor-zone" data-cursor="EXPLORAR" style="aspect-ratio:auto;height:auto;background:transparent">
+
+        <div class="objective-blob b1"></div>
+
+        <div class="objective-blob b2"></div>
+
+        <div class="objective-blob b3"></div>
+
+        <svg class="objective-lines" viewBox="0 0 400 460" fill="none" aria-hidden="true">
+
+          <path d="M20,380 C90,300 60,180 150,140 S260,120 300,40" stroke="#E5007D" stroke-width="3"></path>
+
+          <path d="M40,60 C110,140 60,260 180,300 S320,320 370,420" stroke="#00A7D8" stroke-width="2" opacity=".7"></path>
+
+        </svg>
+
+        <img decoding="async" alt="Dupla de dançarinos em movimento, estilo urbano/hip hop" style="--smush-placeholder-width: 736px; --smush-placeholder-aspect-ratio: 736/736;width:100%;height:auto;display:block" src="https://posphorte.com.br/wp-content/uploads/2026/09/dancando.png" width="736" height="736">
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<div class="marquee marquee--tilt" aria-hidden="true">
+
+  <div class="marquee-track" style="animation-duration:34s;">
+
+    <span>DANÇA <span class="pop">•</span></span><span>ARTE <span class="pop">•</span></span><span>ESPORTE <span class="pop">•</span></span><span>EDUCAÇÃO <span class="pop">•</span></span><span>MOVIMENTO <span class="pop">•</span></span>
+
+    <span>DANÇA <span class="pop">•</span></span><span>ARTE <span class="pop">•</span></span><span>ESPORTE <span class="pop">•</span></span><span>EDUCAÇÃO <span class="pop">•</span></span><span>MOVIMENTO <span class="pop">•</span></span>
+
+  </div>
+
+</div>
+
+
+
+<!-- ============ 05 PARA QUEM É ============ -->
+
+<section class="section" id="publico">
+
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <span class="num">04</span>
+
+      <div><span class="kicker">Público-alvo</span><h2 class="display">Para quem<br>se move?</h2></div>
+
+    </div>
+
+    <div class="band-list reveal-up">
+
+      <div class="band"><span class="band-num">01</span><span class="band-title">Graduados em Dança</span><span class="band-arrow">→</span></div>
+
+      <div class="band"><span class="band-num">02</span><span class="band-title">Graduados em Educação Física</span><span class="band-arrow">→</span></div>
+
+      <div class="band"><span class="band-num">03</span><span class="band-title">Graduados em Pedagogia ou Artes</span><span class="band-arrow">→</span></div>
+
+      <div class="band"><span class="band-num">04</span><span class="band-title">Professores, educadores e pesquisadores que atuam (ou querem atuar) com dança</span><span class="band-arrow">→</span></div>
+
+    </div>
+
+    <div class="audience-outro reveal-up">
+
+      <p class="prose">Se você já sente que a dança é mais que movimento — é ferramenta de transformação, educação e cultura — esse curso é pra você. Ao final, você se torna um profissional completo: com conhecimento técnico, visão científica e preparo real para atuar com excelência tanto no mercado quanto na vida acadêmica. Você não será só mais um. Será referência.</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============ 06 DIFERENCIAIS ============ -->
+
+<section class="section section--dark" id="diferenciais">
+
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <span class="num">05</span>
+
+      <div><span class="kicker">Diferenciais</span><h2 class="display">Por que<br>essa pós?</h2></div>
+
+    </div>
+
+    <div class="diff-grid">
+
+      <div class="diff-card reveal-up" style="--accent:var(--magenta)">
+
+        <div class="diff-num">01</div>
+
+        <h3>Curso registrado no MEC</h3>
+
+        <p>Formação com registro oficial junto ao Ministério da Educação — validade nacional para a sua titulação de pós-graduação.</p>
+
+      </div>
+
+      <div class="diff-card reveal-up" style="--accent:var(--cyan)">
+
+        <div class="diff-num">02</div>
+
+        <h3>Metodologia híbrida — 360h</h3>
+
+        <p>220h presenciais, 60h ao vivo/online e 80h em EAD: prática, vivência e flexibilidade em um único percurso de 12 meses.</p>
+
+      </div>
+
+      <div class="diff-card reveal-up" style="--accent:var(--yellow)">
+
+        <div class="diff-num">03</div>
+
+        <h3>Coordenação de referência nacional</h3>
+
+        <p>Carla Salvagni — 40 anos de atuação, 15 anos de participação na Dança dos Famosos, da TV Globo, treinadora e árbitra internacional pela WDSF, autora do livro "Dança na Arte, no Esporte e na Educação".</p>
+
+      </div>
+
+      <div class="diff-card reveal-up" style="--accent:var(--emerald)">
+
+        <div class="diff-num">04</div>
+
+        <h3>Turma com vagas limitadas</h3>
+
+        <p>Encontros presenciais concentrados em um final de semana por mês — com início em 13/03/2027.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============ 07 MATRIZ ============ -->
+
+<section class="section" id="matriz">
+
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <span class="num">06</span>
+
+      <div><span class="kicker">Matriz curricular</span><h2 class="display">O que você<br>vai explorar</h2></div>
+
+    </div>
+
+
+
+    <div class="eixo reveal-up">
+
+      <button class="eixo-toggle" data-target="eixo-1" aria-expanded="false"><span class="n">01</span><span class="t">Dança, Arte e Cultura</span><span class="plus">+</span></button>
+
+      <div class="eixo-panel" id="eixo-1"><div class="eixo-panel-inner"><ul class="eixo-disciplines">
+
+        <li>A Dança Moderna e a Dança Contemporânea</li>
+
+        <li>Ritmo e Musicalidade para Dança e Coreografia</li>
+
+        <li>O Sagrado e o Místico na Dança</li>
+
+        <li>Danças Americanas do RAG ao Rock</li>
+
+        <li>Danças Circulares, Identidade e Universalidade</li>
+
+        <li>História da Dança</li>
+
+        <li>Música, Dança e Cultura Afro-Brasileira</li>
+
+        <li>Música e Danças Latinas</li>
+
+        <li>A Teatralidade e Expressão Corporal no Espetáculo de Dança</li>
+
+        <li>Tradições, Comportamento e Cultura Europeia no Brasil</li>
+
+        <li>Música Popular e Identidade Nacional</li>
+
+      </ul></div></div>
+
+    </div>
+
+
+
+    <div class="eixo reveal-up">
+
+      <button class="eixo-toggle" data-target="eixo-2" aria-expanded="false"><span class="n">02</span><span class="t">Dança, Esporte e Saúde</span><span class="plus">+</span></button>
+
+      <div class="eixo-panel" id="eixo-2"><div class="eixo-panel-inner"><ul class="eixo-disciplines">
+
+        <li>Dança, Saúde e Movimento: uma Abordagem Integrada</li>
+
+        <li>Arbitragem em Dança</li>
+
+        <li>Danças Urbanas, Cultura Hip Hop e Academia</li>
+
+        <li>Biomecânica no Ballet Clássico</li>
+
+        <li>Planejamento, Periodização e Plano de Aula/Treino</li>
+
+        <li>Treinamento em Dança Esportiva Latina</li>
+
+        <li>Treinamento Esportivo Aplicado à Dança — do Pilates ao Condicionamento Físico</li>
+
+        <li>A Dança e as Deficiências</li>
+
+        <li>Competição em Dança e Olimpíadas</li>
+
+        <li>Desenvolvimento Motor e Aprendizagem</li>
+
+        <li>Fisiologia Aplicada aos Programas Personalizados em Saúde</li>
+
+      </ul></div></div>
+
+    </div>
+
+
+
+    <div class="eixo reveal-up">
+
+      <button class="eixo-toggle" data-target="eixo-3" aria-expanded="false"><span class="n">03</span><span class="t">Dança e Educação</span><span class="plus">+</span></button>
+
+      <div class="eixo-panel" id="eixo-3"><div class="eixo-panel-inner"><ul class="eixo-disciplines">
+
+        <li>Danças Populares do Norte e Nordeste</li>
+
+        <li>Dança na Escola: Movimento, Autonomia e Expressão</li>
+
+        <li>Rudolf Laban: Educação do Movimento na Educação Escolar</li>
+
+        <li>Introdução à Dança de Salão</li>
+
+        <li>Processos de Ensino-Aprendizagem na Dança Esportiva Standard</li>
+
+        <li>Tecnologia, Saúde Mental e Emocional Associadas à Dança</li>
+
+        <li>Dança e Envelhecimento Humano</li>
+
+        <li>Dança, Editais e Políticas Públicas</li>
+
+        <li>Desenvolvimento Motor e Aprendizagem</li>
+
+        <li>Processo Ensino-Aprendizagem nas Diferentes Faixas Etárias</li>
+
+      </ul></div></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============ 08 METODOLOGIA ============ -->
+
+<section class="section" id="metodologia" style="background:var(--surface);">
+
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <span class="num">07</span>
+
+      <div><span class="kicker">Experiência &amp; metodologia</span><h2 class="display">Como você<br>vai aprender</h2></div>
+
+    </div>
+
+    <div class="method-block">
+
+      <div class="photo method-photo reveal-up cursor-zone" data-cursor="EXPLORAR">
+
+        <img decoding="async" alt="Experiência de aprendizagem em dança" style="--smush-placeholder-width: 1122px; --smush-placeholder-aspect-ratio: 1122/1402;width:100%;height:100%;object-fit:contain;display:block" src="https://posphorte.com.br/wp-content/uploads/2026/09/942def28-341c-4f48-8895-270b73016265.png" width="1122" height="1402">
+
+      </div>
+
+      <div class="reveal-up">
+
+        <p class="prose muted" style="font-size:.92rem;">360h organizadas em três formatos complementares:</p>
+
+        <div class="method-list">
+
+          <div class="method-item"><div class="head"><span>Presencial</span><b>220h</b></div><p>O curso enfatiza vivências práticas em ambientes de aplicação. Os encontros presenciais ocorrem nos finais de semana (sábado e domingo, das 8h às 18h), com um máximo de um final de semana por mês.</p></div>
+
+          <div class="method-item"><div class="head"><span>Ao vivo / online</span><b>60h</b></div><p>As aulas serão ministradas pelos docentes na modalidade ao vivo/online pela plataforma Webex, permitindo que você as assista da sua casa. Ocorrem aos sábados e/ou domingos e ficam gravadas para revisão a qualquer momento durante o curso.</p></div>
+
+          <div class="method-item"><div class="head"><span>Conteúdo EAD</span><b>80h</b></div><p>Nas aulas de Educação a Distância, os conteúdos são disponibilizados de forma que você pode estudar onde e quando quiser, organizados ao longo da duração do curso na plataforma de ensino.</p></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============ 09 PROFESSORES ============ -->
+
+<section class="section" id="professores">
+
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <span class="num">08</span>
+
+      <div><span class="kicker">Corpo docente</span><h2 class="display professors-title">Quem conduz<br>esse movimento</h2></div>
+
+    </div>
+
+
+
+    <div class="prof">
+
+      <div class="prof-photo reveal-up cursor-zone" data-cursor="VER"><img decoding="async" alt="Carla Salvagni" src="https://posphorte.com.br/wp-content/uploads/2026/09/5d5b3543-4d0f-443d-a2ce-eef2167cdbc9.png" width="1122" height="1402" style="--smush-placeholder-width: 1122px; --smush-placeholder-aspect-ratio: 1122/1402;"></div>
+
+      <div class="reveal-up">
+
+        <h3 class="prof-name">Carla Salvagni</h3>
+
+        <span class="prof-role">Coordenadora do curso</span>
+
+        <p class="prose">Dançarina, educadora e referência nacional em Dança de Salão e Dança Esportiva. Formada em Educação Física pela USP, com especialização em Fisiologia do Exercício, atua há 40 anos na área, com formação clássica pela Royal Academy of Dance e experiência em diversos estilos.</p>
+
+        <p class="prose">É treinadora e árbitra internacional pela WDSF, participou por 15 anos da Dança dos Famosos, da TV Globo, é presidente do Instituto Paese, criadora e coordenadora do curso de pós-graduação Dança: Arte, Esporte e Educação (Phorte). Também atuou como jurada e consultora no programa Bailando por um Sonho (SBT).</p>
+
+        <p class="prose">Autora, palestrante e apresentadora, lançou o canal @dancasemfiltro e seu livro "Dança na Arte, no Esporte e na Educação" (Phorte, 2025), reunindo saberes acadêmicos e vivências práticas sobre o universo da dança.</p>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="prof">
+
+      <div class="prof-photo reveal-up cursor-zone" data-cursor="VER"><img decoding="async" alt="Marcos Otsu" src="https://posphorte.com.br/wp-content/uploads/2026/09/4258b140-5bf4-4d0a-9d1b-55ddc16dac73.png" width="1122" height="1402" style="--smush-placeholder-width: 1122px; --smush-placeholder-aspect-ratio: 1122/1402;"></div>
+
+      <div class="reveal-up">
+
+        <h3 class="prof-name">Marcos Otsu</h3>
+
+        <span class="prof-role">Professor e coordenador</span>
+
+        <p class="prose">Graduado em Educação Física e pós-graduado em Ergonomia, atua na área de fitness desde 1988. Leciona em cursos de extensão universitária desde 2004 e, desde 2014, é professor e coordenador da Pós-graduação Dança: Arte, Esporte, Educação.</p>
+
+        <p class="prose">Perfil sólido, focado no essencial: técnica bem ensinada, respeito aos fundamentos e resultados consistentes para os alunos. Recebeu a Comenda de Honra ao Mérito Profissional, na Câmara Municipal de São Paulo, em reconhecimento à sua trajetória.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============ 10 INFORMAÇÕES ============ -->
+
+<section class="section" id="informacoes" style="background:var(--surface);">
+
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <span class="num">09</span>
+
+      <div><span class="kicker">Consulta rápida</span><h2 class="display">Informações<br>do curso</h2></div>
+
+    </div>
+
+    <div class="info-grid reveal-up">
+
+      <div class="info-cell"><span class="lbl">Modalidade</span><span class="val">Presencial</span></div>
+
+      <div class="info-cell"><span class="lbl">Carga horária</span><span class="val">360h</span></div>
+
+      <div class="info-cell"><span class="lbl">Duração</span><span class="val">12 meses</span></div>
+
+      <div class="info-cell"><span class="lbl">Início</span><span class="val">13/03/2027</span></div>
+
+      <div class="info-cell"><span class="lbl">Registro</span><span class="val" style="font-size:1rem;">Curso registrado no MEC</span></div>
+
+      <div class="info-cell"><span class="lbl">Encontros presenciais</span><span class="val" style="font-size:.95rem;">Sáb. e dom., 8h–18h · 1 fim de semana/mês</span></div>
+
+      <div class="info-cell"><span class="lbl">Aulas ao vivo</span><span class="val" style="font-size:.95rem;">Plataforma Webex · gravadas</span></div>
+
+      <div class="info-cell info-cell--wide"><span class="lbl">Local das aulas</span><span class="val" style="font-size:1rem;">Rua Rui Barbosa, 422 · Bela Vista · Unidade I</span></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============ 11 INVESTIMENTO ============ -->
+
+<section class="section invest" id="investimento">
+
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <span class="num">10</span>
+
+      <div><span class="kicker">Investimento</span><h2 class="display">Investimento</h2></div>
+
+    </div>
+
+    <div class="invest-grid">
+
+      <div class="offer-card reveal-up">
+
+        <div class="invest-badges">
+
+          <span class="invest-badge solid"></span>
+
+          <span class="invest-badge">Últimas 10 vagas</span>
+
+          <span class="invest-badge">Início 13/03/2027</span>
+
+        </div>
+
+        
+
+        <div class="price-list">
+
+          <div class="price-row"><span class="lbl">Inscrição</span><span class="val">R$ 150,00</span></div>
+
+          <div class="price-row"><span class="lbl">Em até</span><span class="val">18x R$ 415,00</span></div>
+
+          <div class="price-row"><span class="lbl">ou</span><span class="val">12x R$ 607,00</span></div>
+
+        </div>
+
+        <div class="scarcity-note">Últimas 10 vagas disponíveis</div>
+
+        <a class="btn" style="background:var(--ink);border-color:var(--ink);color:var(--yellow);" data-magnet="" href="https://inscricao.posphorte.com.br/inscricao/pre-cadastro/danca-arte-esporte-educacao/5024/2?post_type=pos-graduacao&amp;p=57761&amp;utm_source=site&amp;utm_medium=investimento" target="_blank" rel="noopener">Garantir minha vaga</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============ 12 FAQ ============ -->
+
+<section class="section" id="faq" style="background:var(--surface);">
+
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <span class="num">11</span>
+
+      <div><span class="kicker">Dúvidas</span><h2 class="display">Ainda tem<br>dúvidas?</h2></div>
+
+    </div>
+
+    <div class="faq reveal-up">
+
+      <div class="faq-item">
+
+        <button class="faq-toggle" data-target="faq-1" aria-expanded="false"><span class="n">01</span><span class="q">Preciso ser dançarino profissional para fazer o curso?</span><span class="plus">+</span></button>
+
+        <div class="faq-panel" id="faq-1"><div class="faq-panel-inner">Não. A formação é voltada tanto para profissionais da dança quanto para pessoas que desejam ampliar seus conhecimentos e sua atuação na área.</div></div>
+
+      </div>
+
+      <div class="faq-item">
+
+        <button class="faq-toggle" data-target="faq-2" aria-expanded="false"><span class="n">02</span><span class="q">O curso é voltado apenas para dança esportiva e competição?</span><span class="plus">+</span></button>
+
+        <div class="faq-panel" id="faq-2"><div class="faq-panel-inner">Não. Embora o treinamento esportivo faça parte da formação, o curso possui uma abordagem mais ampla, contemplando também bem-estar, promoção da saúde, qualidade de vida e saúde integral por meio da dança.</div></div>
+
+      </div>
+
+      <div class="faq-item">
+
+        <button class="faq-toggle" data-target="faq-3" aria-expanded="false"><span class="n">03</span><span class="q">O que vou aprender no módulo de Treinamento e Saúde?</span><span class="plus">+</span></button>
+
+        <div class="faq-panel" id="faq-3"><div class="faq-panel-inner">O módulo aborda conhecimentos relacionados ao treinamento e à prática da dança considerando não apenas o desempenho, mas também o cuidado com o corpo, a saúde, o bem-estar e a prática segura.</div></div>
+
+      </div>
+
+      <div class="faq-item">
+
+        <button class="faq-toggle" data-target="faq-4" aria-expanded="false"><span class="n">04</span><span class="q">Para quem este curso é indicado?</span><span class="plus">+</span></button>
+
+        <div class="faq-panel" id="faq-4"><div class="faq-panel-inner">Para profissionais e estudantes de dança, professores, treinadores e demais pessoas que desejam aprofundar seus conhecimentos e utilizar a dança em diferentes contextos profissionais.</div></div>
+
+      </div>
+
+      <div class="faq-item">
+
+        <button class="faq-toggle" data-target="faq-5" aria-expanded="false"><span class="n">05</span><span class="q">O curso prepara apenas para trabalhar com atletas?</span><span class="plus">+</span></button>
+
+        <div class="faq-panel" id="faq-5"><div class="faq-panel-inner">Não. Os conhecimentos podem ser aplicados tanto no contexto esportivo quanto em práticas voltadas à saúde, bem-estar, ensino e desenvolvimento por meio da dança.</div></div>
+
+      </div>
+
+      <div class="faq-item">
+
+        <button class="faq-toggle" data-target="faq-6" aria-expanded="false"><span class="n">06</span><span class="q">Quem são os profissionais responsáveis pela formação?</span><span class="plus">+</span></button>
+
+        <div class="faq-panel" id="faq-6"><div class="faq-panel-inner">A formação é coordenada por Carla Salvagni, dançarina, educadora, treinadora e árbitra internacional pela WDSF, e por Marcos Otsu, profissional de Educação Física, professor e coordenador com ampla experiência na área.</div></div>
+
+      </div>
+
+      <div class="faq-item">
+
+        <button class="faq-toggle" data-target="faq-7" aria-expanded="false"><span class="n">07</span><span class="q">Vou receber certificado ao concluir o curso?</span><span class="plus">+</span></button>
+
+        <div class="faq-panel" id="faq-7"><div class="faq-panel-inner">Sim. Ao concluir a formação, você receberá a certificação correspondente à pós-graduação de 360 horas. Os detalhes oficiais da certificação e da instituição responsável devem ser confirmados no momento da inscrição.</div></div>
+
+      </div>
+
+      <div class="faq-item">
+
+        <button class="faq-toggle" data-target="faq-8" aria-expanded="false"><span class="n">08</span><span class="q">Como funcionam as aulas e por quanto tempo terei acesso ao curso?</span><span class="plus">+</span></button>
+
+        <div class="faq-panel" id="faq-8"><div class="faq-panel-inner">O curso tem duração de 12 meses e combina 220 horas presenciais, 60 horas de aulas ao vivo pela Webex — que ficam gravadas — e 80 horas de conteúdo EAD para estudo na plataforma.</div></div>
+
+      </div>
+
+      <div class="faq-item">
+
+        <button class="faq-toggle" data-target="faq-9" aria-expanded="false"><span class="n">09</span><span class="q">Quais áreas de atuação o curso pode complementar?</span><span class="plus">+</span></button>
+
+        <div class="faq-panel" id="faq-9"><div class="faq-panel-inner">A formação pode complementar a atuação no ensino da dança, treinamento, saúde e bem-estar, projetos educacionais, pesquisa e outras possibilidades relacionadas aos diferentes contextos da dança.</div></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============ 13 CTA FINAL ============ -->
+
+<section class="section final" id="cta-final">
+
+  <div class="final-shape" style="width:340px;background:var(--magenta);top:-10%;right:-6%;"></div>
+
+  <div class="final-shape" style="width:260px;background:var(--cyan);bottom:-14%;left:2%;"></div>
+
+  <div class="wrap">
+
+    <h2 class="final-title display reveal-up">
+
+      <span><b>TRANSFORME</b></span>
+
+      <span><b class="hl">MOVIMENTO</b></span>
+
+      <span><b>EM CONHECIMENTO.</b></span>
+
+    </h2>
+
+    <div class="final-sub reveal-up">
+
+      <span>360h</span><span>12 meses</span><span>Presencial</span><span>Início 13/03/2027</span><span>Registrado no MEC</span>
+
+    </div>
+
+    <a class="btn btn--accent" data-magnet="" href="https://inscricao.posphorte.com.br/inscricao/pre-cadastro/danca-arte-esporte-educacao/5024/2?post_type=pos-graduacao&amp;p=57761&amp;utm_source=site&amp;utm_medium=cta-final" target="_blank" rel="noopener">Quero me inscrever agora!</a>
+
+  </div>
+
+</section>
+
+
+
+</div>
+
+
+
+<!-- Script externo removido na cópia: cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js (domínio fora da lista permitida) -->
+
+<!-- Script externo removido na cópia: cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js (domínio fora da lista permitida) -->
+
+<script>
+
+(function(){
+
+  var root = document.getElementById('lp-danca');
+
+  if (!root) return;
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
+
+  var hasGsap = !!window.gsap && !!window.ScrollTrigger;
+
+  if(hasGsap && !reduce){ gsap.registerPlugin(ScrollTrigger); }
+
+
+
+  /* progress bar */
+
+  var bar = root.querySelector('#progress');
+
+  var scrollFramePending = false;
+
+  function onScroll(){
+
+    if(scrollFramePending) return;
+
+    scrollFramePending = true;
+
+    requestAnimationFrame(function(){
+
+      scrollFramePending = false;
+
+      var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+
+      var progress = scrollable > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollable)) : 0;
+
+      if(bar) bar.style.transform = 'scaleX(' + progress + ')';
+
+    });
+
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+
+
+  /* floating CTA visibility */
+
+  var floatCta = root.querySelector('#floatCta');
+
+  var hero = root.querySelector('#hero');
+
+  if(floatCta && hero){
+
+    if('IntersectionObserver' in window){
+
+      var ioFloat = new IntersectionObserver(function(entries){
+
+        entries.forEach(function(e){ floatCta.classList.toggle('is-visible', !e.isIntersecting); });
+
+      }, {threshold:0});
+
+      ioFloat.observe(hero);
+
+    } else {
+
+      floatCta.classList.add('is-visible');
+
+    }
+
+  }
+
+
+
+  /* magnetic buttons */
+
+  if(fine && !reduce){
+
+    root.querySelectorAll('[data-magnet]').forEach(function(btn){
+
+      btn.addEventListener('mousemove', function(e){
+
+        var r = btn.getBoundingClientRect();
+
+        var x = (e.clientX - r.left - r.width/2) * 0.25;
+
+        var y = (e.clientY - r.top - r.height/2) * 0.35;
+
+        btn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+
+      });
+
+      btn.addEventListener('mouseleave', function(){ btn.style.transform = 'translate(0,0)'; });
+
+    });
+
+  }
+
+
+
+  /* custom cursor */
+
+  if(fine && !reduce){
+
+    var bubble = document.createElement('div');
+
+    bubble.className = 'custom-cursor';
+
+    bubble.setAttribute('aria-hidden', 'true');
+
+    root.appendChild(bubble);
+
+    var zones = root.querySelectorAll('.cursor-zone');
+
+    zones.forEach(function(z){
+
+      z.addEventListener('mouseenter', function(){ bubble.textContent = z.dataset.cursor || 'VER'; bubble.classList.add('is-visible'); z.classList.add('cursor-none'); });
+
+      z.addEventListener('mouseleave', function(){ bubble.classList.remove('is-visible'); z.classList.remove('cursor-none'); });
+
+    });
+
+    window.addEventListener('mousemove', function(e){
+
+      bubble.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+
+    }, {passive:true});
+
+  }
+
+
+
+  /* accordions (matriz + faq) — smooth height via GSAP, fallback via style.height */
+
+  function wireAccordion(toggleSel){
+
+    root.querySelectorAll(toggleSel).forEach(function(btn){
+
+      btn.addEventListener('click', function(){
+
+        var panel = root.querySelector('#' + btn.dataset.target);
+
+        if(!panel) return;
+
+        var open = btn.getAttribute('aria-expanded') === 'true';
+
+        btn.setAttribute('aria-expanded', String(!open));
+
+        btn.classList.toggle('is-open', !open);
+
+        if(hasGsap && !reduce){
+
+          if(!open){
+
+            gsap.set(panel, {height:'auto'});
+
+            var h = panel.offsetHeight;
+
+            gsap.fromTo(panel, {height:0}, {height:h, duration:.5, ease:'power2.out'});
+
+          } else {
+
+            gsap.to(panel, {height:0, duration:.4, ease:'power2.in'});
+
+          }
+
+        } else {
+
+          panel.style.height = open ? '0px' : (panel.scrollHeight + 'px');
+
+        }
+
+      });
+
+    });
+
+  }
+
+  wireAccordion('.eixo-toggle');
+
+  wireAccordion('.faq-toggle');
+
+
+
+  if(!hasGsap || reduce){
+
+    root.querySelectorAll('.reveal-up').forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; el.style.removeProperty('translate'); });
+
+    root.querySelectorAll('.prof-photo, .hero-figure').forEach(function(el){ el.style.clipPath='none'; });
+
+    root.querySelectorAll('.hero-cta, .hero-badge').forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; });
+
+    root.querySelectorAll('.hero-blob').forEach(function(el){ el.style.opacity='.65'; el.style.transform='none'; });
+
+    root.querySelectorAll('.hero-line-draw, .manifesto-draw').forEach(function(el){ el.style.strokeDasharray='none'; el.style.strokeDashoffset='0'; });
+
+    root.querySelectorAll('.manifesto-line span, .manifesto-word-list span, .final-title span b').forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; });
+
+    return;
+
+  }
+
+
+
+  /* ---- hero intro timeline ---- */
+
+  root.querySelectorAll('.hero-line-draw').forEach(function(p){
+
+    var len = p.getTotalLength();
+
+    gsap.set(p, {strokeDasharray:len, strokeDashoffset:len});
+
+  });
+
+  gsap.set(root.querySelectorAll('.hero-word .word-inner'), {yPercent:110});
+
+  gsap.set(root.querySelectorAll('.hero-figure'), {clipPath:'inset(100% 0% 0% 0%)'});
+
+  gsap.set(root.querySelectorAll('.hero-blob'), {scale:.3, opacity:0});
+
+  gsap.set(root.querySelectorAll('.hero-cta, .hero-badge'), {y:14, opacity:0});
+
+
+
+  var heroTl = gsap.timeline({defaults:{ease:'power3.out'}});
+
+  heroTl
+
+    .to(root.querySelectorAll('.hero-word .word-inner'), {yPercent:0, duration:.65, stagger:.08})
+
+    .to(root.querySelectorAll('.hero-figure'), {clipPath:'inset(0% 0% 0% 0%)', duration:.8}, '-=.35')
+
+    .to(root.querySelectorAll('.hero-blob'), {scale:1, opacity:.65, duration:.6, stagger:.1}, '-=.55')
+
+    .to(root.querySelectorAll('.hero-line-draw'), {strokeDashoffset:0, duration:.9, stagger:.12}, '-=.5')
+
+    .to(root.querySelectorAll('.hero-cta'), {y:0, opacity:1, duration:.5, stagger:.08}, '-=.35')
+
+    .to(root.querySelectorAll('.hero-badge'), {y:0, opacity:1, duration:.4}, '-=.2');
+
+
+
+  /* hero parallax */
+
+  if(fine && !reduce){
+
+    var stage = root.querySelector('.hero-stage');
+
+    var layers = [
+
+      {sel:'.hero-figure', ax:6, ay:4},
+
+      {sel:'.hero-shape', ax:16, ay:12},
+
+      {sel:'.hero-blob', ax:24, ay:18},
+
+      {sel:'.hero-bgword', ax:-10, ay:-6},
+
+      {sel:'.hero-line-draw', ax:34, ay:24}
+
+    ];
+
+    if(stage){
+
+      stage.addEventListener('mousemove', function(e){
+
+        var r = stage.getBoundingClientRect();
+
+        var nx = ((e.clientX - r.left) / r.width - .5) * 2;
+
+        var ny = ((e.clientY - r.top) / r.height - .5) * 2;
+
+        layers.forEach(function(l){
+
+          gsap.to(root.querySelectorAll(l.sel), {x: nx*l.ax, y: ny*l.ay, duration:.6, ease:'power3.out', overwrite:'auto'});
+
+        });
+
+      });
+
+      stage.addEventListener('mouseleave', function(){
+
+        layers.forEach(function(l){ gsap.to(root.querySelectorAll(l.sel), {x:0, y:0, duration:.6}); });
+
+      });
+
+    }
+
+  }
+
+
+
+  /* manifesto reveal */
+
+  gsap.set(root.querySelectorAll('.manifesto-line span'), {yPercent:100});
+
+  gsap.to(root.querySelectorAll('.manifesto-line span'), {yPercent:0, duration:.8, stagger:.1, ease:'power3.out', scrollTrigger:{trigger:root.querySelector('#manifesto'), start:'top 75%'}});
+
+  gsap.set(root.querySelectorAll('.manifesto-word-list span'), {opacity:0, y:16});
+
+  gsap.to(root.querySelectorAll('.manifesto-word-list span'), {opacity:1, y:0, duration:.5, stagger:.08, scrollTrigger:{trigger:root.querySelector('.manifesto-word-list'), start:'top 85%'}});
+
+  var mPath = root.querySelector('.manifesto-draw');
+
+  if(mPath){
+
+    var mLen = mPath.getTotalLength();
+
+    gsap.set(mPath, {strokeDasharray:mLen, strokeDashoffset:mLen});
+
+    gsap.to(mPath, {strokeDashoffset:0, ease:'none', scrollTrigger:{trigger:root.querySelector('#manifesto'), start:'top bottom', end:'bottom top', scrub:true}});
+
+  }
+
+
+
+  /* generic reveal-up */
+
+  gsap.utils.toArray('.reveal-up', root).forEach(function(el){
+
+    gsap.fromTo(el, {y:28, opacity:0}, {y:0, opacity:1, duration:.7, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}});
+
+  });
+
+
+
+  /* strip parallax (about + metodologia photos) */
+
+  gsap.utils.toArray('.strip-layer', root).forEach(function(el){
+
+    var speed = parseFloat(el.dataset.speed || '-20');
+
+    gsap.to(el, {yPercent:speed, ease:'none', scrollTrigger:{trigger:el.closest('.photo'), start:'top bottom', end:'bottom top', scrub:true}});
+
+  });
+
+
+
+  /* professor photo mask reveal */
+
+  gsap.utils.toArray('.prof-photo', root).forEach(function(el){
+
+    gsap.fromTo(el, {clipPath:'inset(0% 0% 100% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 85%'}});
+
+  });
+
+
+
+  /* final CTA title mask reveal */
+
+  gsap.set(root.querySelectorAll('.final-title span b'), {yPercent:100});
+
+  gsap.to(root.querySelectorAll('.final-title span b'), {yPercent:0, duration:.8, stagger:.1, ease:'power3.out', scrollTrigger:{trigger:root.querySelector('.final-title'), start:'top 80%'}});
+
+
+
+  /* decorative lateral drift */
+
+  gsap.utils.toArray('.hero-shape', root).forEach(function(el, i){
+
+    gsap.to(el, {x: i%2===0 ? -40 : 40, ease:'none', scrollTrigger:{trigger:el, start:'top bottom', end:'bottom top', scrub:true}});
+
+  });
+
+
+
+  ScrollTrigger.refresh();
+
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+
+})();
+
+</script>
+
+				
+</body>
+</html>
