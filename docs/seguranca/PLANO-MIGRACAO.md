@@ -88,4 +88,19 @@ formulários de demonstração; limpeza das referências antigas e dos arquivos 
 **Fase 3 — Marcelo**: conta do Cloudflare, projeto do Pages, Access, segredos do repositório, 2FA na organização,
 chave do agente, push com OK explícito e a virada (Q17). Passo a passo em `docs/seguranca/README.md`.
 
+## Ordem de envio e merge
+
+As mudanças estão em quatro repositórios. Nada depende de ir junto, mas esta ordem evita retrabalho:
+
+1. **Pos-Phorte-Design-System**, branch `fix/kit-html-logo-branco`: versiona o `kit-html/` com o logo branco certo.
+   Antes do `git pull` da `main` no PC de trabalho, a pasta `kit-html/` solta (não rastreada) precisa sair dali, senão
+   o Git recusa o pull. Ela é igual ao commit, exceto pelo logo errado, e tem cópia em `wip/pc-trabalho-2026-11-23`.
+2. **clickup-webdesign-agent**, branch `chore/verificador-lp-phorte`: verificador sincronizado.
+3. **lp-phorte**, branch `chore/verificador-seguranca`. Depois do merge do item 1, `scripts/sincronizar-design-system.ps1`
+   (sem `-Ref`) deve terminar sem diferença: `_design-system/ORIGEM.txt` registra a versão pelo hash do conteúdo, que
+   não muda quando a branch entra na `main`.
+4. **second-brain-phorte**, branch `lp-phorte/plano-migracao`: cartões no quadro e nota no projeto.
+
+Depois do merge do lp-phorte, a virada segue a Fase 3.
+
 **Fase 4 — depois da virada**: conversão das imagens (Q25) e prévias por branch (Q18).

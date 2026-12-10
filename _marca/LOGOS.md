@@ -1,6 +1,6 @@
 # Logos oficiais
 
-Cópia gerada por scripts/sincronizar-design-system.ps1 a partir de Pos-Phorte-Design-System (fix/kit-html-logo-branco, b3733fd). Não edite aqui: corrija no design system e rode o script de novo.
+Cópia gerada por scripts/sincronizar-design-system.ps1 a partir de Pos-Phorte-Design-System (versão em _design-system/ORIGEM.txt). Não edite aqui: corrija no design system e rode o script de novo.
 
 **Use o arquivo, nunca recrie.** Agente nenhum redesenha, recolore, distorce, recorta ou "moderniza" um logo
 institucional (Faculdade Phorte, Pós Phorte, Phorte Educacional, USCS, parceiros). Se faltar a versão certa,

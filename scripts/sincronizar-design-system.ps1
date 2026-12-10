@@ -42,7 +42,7 @@ try {
     Expand-Archive -LiteralPath $zip -DestinationPath $tmp
 
     $utf8 = New-Object System.Text.UTF8Encoding($false)
-    $aviso = "Cópia gerada por scripts/sincronizar-design-system.ps1 a partir de Pos-Phorte-Design-System ($Ref, $commit). Não edite aqui: corrija no design system e rode o script de novo."
+    $aviso = 'Cópia gerada por scripts/sincronizar-design-system.ps1 a partir de Pos-Phorte-Design-System (versão em _design-system/ORIGEM.txt). Não edite aqui: corrija no design system e rode o script de novo.'
 
     # _design-system/
     $dsDestino = Join-Path $repo '_design-system'
@@ -59,6 +59,12 @@ try {
         '3. Logos: use `_marca/` (todas as versões oficiais) e o guia `_marca/LOGOS.md`. Nunca recrie um logo.'
     )
     [System.IO.File]::WriteAllText((Join-Path $dsDestino 'LEIA-ME.md'), ($leia -join "`n") + "`n", $utf8)
+    # Origem por conteúdo (hash da árvore no Git): não muda quando a mesma versão passa de uma branch para a main.
+    $versoes = @('# Versão do design system copiada (hash do conteúdo no Git do Pos-Phorte-Design-System).')
+    foreach ($c in 'kit-html', 'public/logos', 'app/styleguide/fundacao/logotipos/dados.ts') {
+        $versoes += ('{0} {1}' -f (& git -C $Origem rev-parse "${Ref}:$c").Trim(), $c)
+    }
+    [System.IO.File]::WriteAllText((Join-Path $dsDestino 'ORIGEM.txt'), ($versoes -join "`n") + "`n", $utf8)
 
     # _marca/ (preserva uscs/)
     $marca = Join-Path $repo '_marca'
