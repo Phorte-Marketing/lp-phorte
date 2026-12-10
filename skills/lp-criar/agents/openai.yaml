@@ -1,0 +1,4 @@
+interface:
+  display_name: "Criar LP Phorte/USCS"
+  short_description: "Monta landing pages e protótipos HTML"
+  default_prompt: "Use $lp-criar para montar a landing page pedida na tarefa, seguindo o design system e os obrigatórios."

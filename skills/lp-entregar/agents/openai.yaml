@@ -1,0 +1,4 @@
+interface:
+  display_name: "Entregar LP"
+  short_description: "Imagens, verificação, PR e relatório"
+  default_prompt: "Use $lp-entregar para converter as imagens, rodar a verificação rigorosa, abrir o PR e comentar a entrega no ClickUp."

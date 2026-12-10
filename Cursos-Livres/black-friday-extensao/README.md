@@ -4,8 +4,8 @@ Prévia estática de dois modelos visuais para a campanha da Black Friday. A nav
 
 ## Links de revisão no GitHub Pages
 
-- Direção 02: https://srbunnie.github.io/lp-phorte/Cursos-Livres/black-friday-extensao/direcao-02/
-- Primeira proposta: https://srbunnie.github.io/lp-phorte/Cursos-Livres/black-friday-extensao/
+- Direção 02: https://lp-phorte.pages.dev/Cursos-Livres/black-friday-extensao/direcao-02/
+- Primeira proposta: https://lp-phorte.pages.dev/Cursos-Livres/black-friday-extensao/
 
 O usuário autorizou commit, push e disponibilização da prévia no GitHub Pages em 23/10/2026. Esses links apresentam protótipos para revisão; a campanha comercial continua dependendo da confirmação de condições e destinos.
 

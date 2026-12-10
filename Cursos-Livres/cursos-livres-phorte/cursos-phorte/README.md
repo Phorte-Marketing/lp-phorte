@@ -5,7 +5,7 @@ Landing page responsiva de cursos livres da Faculdade Phorte, construída com HT
 ## Preview
 
 - [Abrir a landing page](./index.html)
-- GitHub Pages: https://srbunnie.github.io/lp-phorte/Cursos-Livres/cursos-livres-phorte/cursos-phorte/
+- GitHub Pages: https://lp-phorte.pages.dev/Cursos-Livres/cursos-livres-phorte/cursos-phorte/
 
 ## Arquivos
 

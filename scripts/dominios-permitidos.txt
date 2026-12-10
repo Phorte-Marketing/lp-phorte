@@ -1,0 +1,34 @@
+# Domínios de onde as páginas podem carregar script, iframe, formulário ou envio de dados.
+# Usado por scripts/check-sensitive-data.ps1. Um domínio vale também para os subdomínios dele.
+# Incluir um domínio aqui é decisão de segurança: a mudança passa pela revisão do responsável técnico (CODEOWNERS).
+# Prefira CDNs que servem bibliotecas conhecidas. Não inclua CDNs que servem qualquer pacote publicado por qualquer
+# pessoa (jsdelivr, unpkg) sem fixar a versão e revisar o que está sendo carregado.
+
+# Sites próprios da Phorte e eventos
+posphorte.com.br
+faculdadephorte.edu.br
+phorte.com
+phorte.org.br
+phorteeducacional.com.br
+phorteeducacional.org.br
+futebolefutsal.com.br
+meetingdecorrida.com.br
+encontropikler.com.br
+
+# Fontes, vídeo e mapas
+fonts.googleapis.com
+fonts.gstatic.com
+youtube.com
+youtube-nocookie.com
+drive.google.com
+maps.google.com
+www.google.com
+
+# Bibliotecas e ferramentas
+cdn.elementor.com
+cdn.tailwindcss.com
+cdnjs.cloudflare.com
+
+# Rastreamento e formulários de marketing (o verificador avisa à parte quando aparecem em protótipo)
+googletagmanager.com
+d335luupugsy2.cloudfront.net

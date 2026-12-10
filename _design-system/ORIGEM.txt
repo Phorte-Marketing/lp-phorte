@@ -1,0 +1,4 @@
+# Versão do design system copiada (hash do conteúdo no Git do Pos-Phorte-Design-System).
+069b4b81561d3ba50f500907da9df9c4f45ac8ef kit-html
+1b9a63ab827e2b98b105d069d4c4b323464ffab4 public/logos
+aa609bb650a2ca7e5c8ab5ee557d9a37726e89e3 app/styleguide/fundacao/logotipos/dados.ts

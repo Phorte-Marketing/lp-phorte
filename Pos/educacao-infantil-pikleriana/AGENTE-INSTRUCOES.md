@@ -47,13 +47,13 @@ Os arquivos `.docx` dentro do pacote exportado também são referências de cont
 
 ### 3. Artes e recursos
 
-Use os arquivos disponíveis em:
+Os arquivos de trabalho saíram do repositório em 2026-12-10 e estão no acervo (fora do Git). Use os arquivos em:
 
-`docs e base/clickup-attachments-2026-08-18-11-28/`
+`ACERVO_ROOT/phorte/site-phorte/lp-phorte/Pos/educacao-infantil-pikleriana/docs e base/clickup-attachments-2026-08-18-11-28/`
 
 e no pacote:
 
-`docs e base/09 I A ORGANIZAÇÃO DO TEMPO NA ABORDAGEM PIKLERIANA-20260818T141848Z-1-001/`
+`ACERVO_ROOT/phorte/site-phorte/lp-phorte/Pos/educacao-infantil-pikleriana/docs e base/09 I A ORGANIZAÇÃO DO TEMPO NA ABORDAGEM PIKLERIANA-20260818T141848Z-1-001/`
 
 Dentro do pacote, observe especialmente as pastas `REFERENCIAS A SEREM SEGUIDAS` e `RECURSOS A SEREM UTILIZADOS`.
 

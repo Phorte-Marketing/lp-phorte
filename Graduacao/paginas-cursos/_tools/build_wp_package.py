@@ -1,15 +1,17 @@
 # Gera os arquivos para o template do Elementor (um por curso): CSS, JS e bloco de salário.
-# Uso: python -I _tools/build_wp_package.py marketing 60913 [pages]
-#   pages = usa as imagens publicadas no GitHub Pages (revisão); sem isso deixa IMG_<arquivo> para trocar pelo upload do WordPress.
+# Uso: python -I _tools/build_wp_package.py marketing 60913 [midia <pasta de uploads do WordPress>]
+#   midia = aponta as imagens para a mídia do WordPress, sem o sufixo de hash do arquivo local
+#           (ex.: midia https://faculdadephorte.edu.br/wp-content/uploads/2024/12/ → ADM-BG-64885a.webp vira .../ADM-BG.webp);
+#   sem isso deixa IMG_<arquivo> para trocar pelo upload do WordPress.
+#   A vitrine (lp-phorte.pages.dev) exige login e nunca serve imagem para o site de produção.
 import json
 import os
 import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-PAGES = "https://srbunnie.github.io/lp-phorte/Graduacao/paginas-cursos/%s/v1/assets/img/"
 slug, tpl = sys.argv[1], sys.argv[2]
-pages = len(sys.argv) > 3 and sys.argv[3] == "pages"
+midia = sys.argv[4] if len(sys.argv) > 4 and sys.argv[3] == "midia" else None
 
 css = open(os.path.join(ROOT, slug, "v1", "assets", "local.css"), encoding="utf-8").read()
 css = css.replace(".elementor-38681", ".elementor-" + tpl)
@@ -22,8 +24,11 @@ drop = [r"^\.swiper[^\n]*$", r"^\.elementor-swiper-button\{cursor[^\n]*$",
         r"^\s*\.jet-listing-grid__slider \.jet-listing-grid__items>\.jet-listing-grid__item\{flex:0 0[^\n]*$"]
 for d in drop:
     css = re.sub(d + "\n?", "", css, flags=re.M)
-repl = (PAGES % slug) if pages else "IMG_"
-css = re.sub(r'(background-image:url\()"img/([^"]+)"', lambda m: '%s"%s%s"' % (m.group(1), repl, m.group(2)), css)
+def img(nome):
+    if midia:
+        return midia.rstrip("/") + "/" + re.sub(r"-[0-9a-f]{6}(\.[a-z0-9]+)$", r"\1", nome)
+    return "IMG_" + nome
+css = re.sub(r'(background-image:url\()"img/([^"]+)"', lambda m: '%s"%s"' % (m.group(1), img(m.group(2))), css)
 css += "\n" + open(os.path.join(ROOT, "_shared", "salario-02.css"), encoding="utf-8").read()
 # "Conheça o curso" em grade (até 1280px): o Swiper duplica os slides para o loop; os clones ficam escondidos
 css += "\n@media (max-width:1280px){.elementor-element-28e351a6 .swiper-slide-duplicate{display:none!important}}\n"

@@ -76,7 +76,7 @@
     ["recursos-humanos", "Recursos Humanos"], ["traducao-e-interpretacao", "Tradução e Interpretação"]
   ];
   var vers = [["v1", "v1 · Cópia do site"], ["v2", "v2 · Editorial claro"], ["v3", "v3 · Impacto Phorte"], ["v4", "v4 · Refinada"], ["v5", "v5 · Vercel (externo)"]];
-  var base = "https://srbunnie.github.io/lp-phorte/Graduacao/paginas-cursos/";
+  var base = "https://lp-phorte.pages.dev/Graduacao/paginas-cursos/";
   var VERCEL = "https://graduacao-phorte.vercel.app/graduacao/";
   function href(c, v) { return v[0] === "v5" ? VERCEL + c[0] + "/" : c[0] + "/" + v[0] + "/index.html"; }
   function full(c, v) { return v[0] === "v5" ? href(c, v) : base + href(c, v); }

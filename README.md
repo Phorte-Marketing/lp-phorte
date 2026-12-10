@@ -1,6 +1,6 @@
 # Projetos de Landing Pages — Phorte e USCS
 
-> 🌐 **Demonstração no GitHub Pages:** [https://srbunnie.github.io/lp-phorte/](https://srbunnie.github.io/lp-phorte/)
+> 🌐 **Vitrine (com login pelo e-mail):** [https://lp-phorte.pages.dev/](https://lp-phorte.pages.dev/) · Segurança e publicação: [`docs/seguranca/README.md`](docs/seguranca/README.md)
 
 Este repositório reúne objetos estáticos de landing pages desenvolvidos para apresentação e compartilhamento com stakeholders da Phorte e da USCS. A pasta centraliza protótipos navegáveis, layouts, imagens, textos, referências e materiais de demonstração utilizados pela equipe de quatro pessoas.
 
@@ -75,7 +75,7 @@ Não são permitidos APIs, servidores, bancos de dados, chaves, senhas, tokens, 
 
 Antes de cada commit ou push, a equipe deve executar a revisão definida em [`SECURITY.md`](./SECURITY.md). A verificação de arquivos `.env` e valores hardcoded é uma etapa obrigatória para evitar vazamentos acidentais.
 
-O estado atual, as prioridades e o histórico funcional estão documentados em [`PROJECT-STATUS.md`](./PROJECT-STATUS.md). As skills compartilhadas para esta rotina estão em `skills/revisar-prototipos-phorte` e `skills/preparar-commit-phorte`.
+O estado atual, as prioridades e o histórico funcional estão documentados em [`PROJECT-STATUS.md`](./PROJECT-STATUS.md). Para criar e entregar LPs, os agentes usam `skills/lp-criar`, `skills/lp-marca` e `skills/lp-entregar`; logos oficiais em `_marca/` e design system em `_design-system/`.
 
 ## README de cada projeto
 

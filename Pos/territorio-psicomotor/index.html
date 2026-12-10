@@ -1,0 +1,2182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Território Psicomotor | Faculdade Phorte</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap">
+</head>
+<body>
+<!-- Cópia de referência lida de https://posphorte.com.br/territorio-psicomotor/ em 2026-12-10. Não é a fonte de produção. -->
+<script>/* Cópia de referência: envio de dados e decodificação desativados. */
+function __copiaSemEnvio(){return Promise.reject(new Error("Envio desativado: cópia de referência."));}
+function __copiaSemDecodificar(){return "";}
+function __CopiaSemXHR(){this.open=function(){};this.send=function(){};this.setRequestHeader=function(){};}
+</script>
+					
+
+
+
+
+
+<style>
+
+/* =====================================================================
+
+   GUIA RÁPIDO DE EDIÇÃO — VERSÃO EM BLOCOS
+
+   (fica dentro do CSS de propósito: assim não aparece em prévias de link)
+
+   =====================================================================
+
+   • Ordem no WordPress . cada arquivo vai num bloco HTML, nesta ordem:
+
+                            00 css-geral-e-icones (este bloco)
+
+                            01 banner
+
+                            02 formulario
+
+                            03 sobre-a-live
+
+                            04 professoras
+
+                            05 para-quem-e
+
+                            06 rodape
+
+                            99 script-geral (sempre o último)
+
+   • Escopo ............. cada bloco fica dentro de <div class="lp-live">. O seletor
+
+                          :is(#lp-live,.lp-live) tem a mesma força de um id, então o tema
+
+                          continua sem alterar cores/fontes da página.
+
+   • Formulário ......... fica todo no bloco 02 (HTML + CSS + script próprios). Ele se encaixa
+
+                          sozinho na coluna da direita do banner (na vaga #inscricao do bloco 01).
+
+                          Se a vaga não existir, o cartão aparece centralizado onde o bloco 02
+
+                          foi colado.
+
+   • Imagens ............ objeto `imagens` no bloco 99. Troque só a URL: o layout não muda.
+
+                          Campo vazio = fundo rosado no lugar da foto. Fotos de cena e das
+
+                          professoras entram como background (o WordPress e plugins de
+
+                          lazy-load não mexem nelas).
+
+   • Enquadramento ...... --pos em cada foto (seção "6. PROFESSORAS") e --hero-pos (seção 4)
+
+                          ajustam o ponto focal sem recortar rostos.
+
+   • Prévia do link ..... (WhatsApp, LinkedIn) defina título, descrição e imagem no plugin de
+
+                          SEO da página (Yoast / Rank Math).
+
+   • Cores .............. seção "1. TOKENS" (--red = vermelho institucional Phorte).
+
+   ===================================================================== */
+
+
+
+/* =========================================================
+
+   1. TOKENS
+
+   ========================================================= */
+
+:is(#lp-live,.lp-live){
+
+  --red:#D82332;
+
+  --red-deep:#B51B28;
+
+  --red-soft:#C75F63;
+
+  --rose:#F6D6D5;
+
+  --rose-2:#FBECEA;
+
+  --off:#FAF7F4;
+
+  --beige:#F3ECE4;
+
+  --paper:#FFFDFB;
+
+  --ink:#111111;
+
+  --text:#2B2725;
+
+  --muted:#6A6260;
+
+  --line:#E7DDD4;
+
+  --f-display:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --f-body:"Inter","Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --ease:cubic-bezier(.22,.8,.24,1);
+
+  --wrap:1240px;
+
+  --gutter:clamp(16px,4vw,40px);
+
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .24 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+}
+
+
+
+/* =========================================================
+
+   2. RESET ESCOPADO
+
+   ========================================================= */
+
+:is(#lp-live,.lp-live){background:var(--off);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;text-align:left}
+
+:is(#lp-live,.lp-live){margin:0}
+
+:is(#lp-live,.lp-live) *,:is(#lp-live,.lp-live) *::before,:is(#lp-live,.lp-live) *::after{box-sizing:border-box}
+
+:is(#lp-live,.lp-live) h1,:is(#lp-live,.lp-live) h2,:is(#lp-live,.lp-live) h3,:is(#lp-live,.lp-live) h4,:is(#lp-live,.lp-live) p,:is(#lp-live,.lp-live) ul,:is(#lp-live,.lp-live) li,:is(#lp-live,.lp-live) figure,:is(#lp-live,.lp-live) fieldset,:is(#lp-live,.lp-live) legend{margin:0;padding:0;border:0;color:inherit;font:inherit;letter-spacing:normal;text-transform:none;background:none}
+
+:is(#lp-live,.lp-live) ul{list-style:none}
+
+:is(#lp-live,.lp-live) a{color:inherit;text-decoration:none;background:none}
+
+:is(#lp-live,.lp-live) button,:is(#lp-live,.lp-live) input{font:inherit;color:inherit;margin:0;letter-spacing:normal;text-transform:none}
+
+:is(#lp-live,.lp-live) img{display:block;max-width:100%;height:auto;border:0;box-shadow:none}
+
+:is(#lp-live,.lp-live) svg{display:block;overflow:visible}
+
+:is(#lp-live,.lp-live) strong{font-weight:600;color:var(--ink)}
+
+:is(#lp-live,.lp-live) .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0}
+
+:is(#lp-live,.lp-live) .lp-wrap{width:100%;max-width:calc(var(--wrap) + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
+
+:is(#lp-live,.lp-live) .lp-red{color:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+:is(#lp-live,.lp-live) section{position:relative}
+
+:is(#lp-live,.lp-live) :focus-visible{outline:3px solid rgba(216,35,50,.4);outline-offset:3px;border-radius:6px}
+
+
+
+/* textura de papel muito sutil */
+
+:is(#lp-live,.lp-live) .lp-grain::before{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.07;pointer-events:none;z-index:0;mix-blend-mode:multiply}
+
+
+
+/* =========================================================
+
+   3. TIPOGRAFIA E BOTÕES
+
+   ========================================================= */
+
+:is(#lp-live,.lp-live) .lp-h2{font-family:var(--f-display);font-weight:800;color:var(--ink);font-size:clamp(30px,3.7vw,50px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+
+:is(#lp-live,.lp-live) .lp-lead{font-size:clamp(17px,1.45vw,20px);color:var(--muted);line-height:1.65;max-width:62ch}
+
+
+
+:is(#lp-live,.lp-live) .lp-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;border:0;border-radius:999px;font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .45s var(--ease),background-color .3s ease,color .3s ease,box-shadow .45s var(--ease)}
+
+:is(#lp-live,.lp-live) .lp-btn .lp-ic{width:18px;height:18px;stroke-width:2.2;transition:transform .45s var(--ease)}
+
+:is(#lp-live,.lp-live) .lp-btn:hover .lp-ic{transform:translateX(4px)}
+
+:is(#lp-live,.lp-live) .lp-btn:active{transform:scale(.98)}
+
+:is(#lp-live,.lp-live) .lp-btn--primary{background:var(--red);color:#fff;box-shadow:0 14px 28px -16px rgba(216,35,50,.75)}
+
+:is(#lp-live,.lp-live) .lp-btn--primary:hover{background:var(--red-deep);transform:translateY(-2px);box-shadow:0 18px 34px -16px rgba(216,35,50,.85)}
+
+:is(#lp-live,.lp-live) .lp-btn--ghost{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+
+:is(#lp-live,.lp-live) .lp-btn--ghost:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
+
+:is(#lp-live,.lp-live) .lp-btn--white{background:#fff;color:var(--red);box-shadow:0 18px 40px -18px rgba(60,0,8,.55)}
+
+:is(#lp-live,.lp-live) .lp-btn--white:hover{background:var(--off);transform:translateY(-2px)}
+
+:is(#lp-live,.lp-live) .lp-btn--white:focus-visible{outline-color:#fff}
+
+
+
+/* =========================================================
+
+   4. HERO + FORMULÁRIO
+
+   ========================================================= */
+
+:is(#lp-live,.lp-live) .lp-hero{--hero-pos:62% 50%;padding:clamp(22px,2.6vw,36px) 0 clamp(90px,8vw,120px);overflow:hidden;isolation:isolate;background:radial-gradient(120% 80% at 100% 0%,#FDF0EE 0%,rgba(253,240,238,0) 55%),var(--off)}
+
+:is(#lp-live,.lp-live) .lp-blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0;will-change:transform}
+
+:is(#lp-live,.lp-live) .lp-hero .lp-blob--a{width:min(52vw,760px);aspect-ratio:1;right:-12vw;top:-18vw;background:radial-gradient(closest-side,rgba(246,214,213,.9),rgba(246,214,213,0));animation:lp-drift 24s ease-in-out infinite alternate}
+
+:is(#lp-live,.lp-live) .lp-hero .lp-blob--b{width:min(34vw,460px);aspect-ratio:1;left:-12vw;bottom:-10vw;background:radial-gradient(closest-side,rgba(246,214,213,.7),rgba(246,214,213,0));animation:lp-drift 30s ease-in-out infinite alternate-reverse}
+
+
+
+:is(#lp-live,.lp-live) .lp-hero__grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,17vw,260px) minmax(380px,410px);align-items:stretch}
+
+:is(#lp-live,.lp-live) .lp-hero__text{position:relative;z-index:3;align-self:center;padding:8px clamp(24px,3.4vw,52px) 8px 0}
+
+
+
+:is(#lp-live,.lp-live) .lp-brandrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-bottom:clamp(26px,3.4vw,44px)}
+
+:is(#lp-live,.lp-live) .lp-logo{width:clamp(132px,11vw,164px);height:auto}
+
+:is(#lp-live,.lp-live) .lp-brandrow__sep{width:1px;height:34px;background:var(--line)}
+
+:is(#lp-live,.lp-live) .lp-live{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--ink)}
+
+:is(#lp-live,.lp-live) .lp-live svg{width:26px;height:18px}
+
+:is(#lp-live,.lp-live) .lp-live i{font-style:normal;color:var(--line);font-weight:400}
+
+:is(#lp-live,.lp-live) .lp-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:999px;background:var(--rose);color:var(--red-deep);font-family:var(--f-display);font-weight:700;font-size:11.5px;letter-spacing:.14em}
+
+:is(#lp-live,.lp-live) .lp-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(216,35,50,.5);animation:lp-pulse 2.4s ease-out infinite}
+
+
+
+:is(#lp-live,.lp-live) .lp-h1{font-family:var(--f-display);color:var(--ink);font-size:clamp(31px,3.35vw,50px);line-height:1.04;letter-spacing:-.022em;font-weight:800}
+
+:is(#lp-live,.lp-live) .lp-h1 > span{display:block}
+
+:is(#lp-live,.lp-live) .lp-h1 .l2{color:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-h1 .l3{margin-top:.5em;font-weight:600;font-size:.56em;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+
+:is(#lp-live,.lp-live) .lp-hero .lp-lead{margin-top:22px;max-width:58ch}
+
+
+
+:is(#lp-live,.lp-live) .lp-facts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 0;margin-top:28px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+:is(#lp-live,.lp-live) .lp-facts li{display:flex;align-items:center;gap:9px;padding:0 12px;font-family:var(--f-display);font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap}
+
+:is(#lp-live,.lp-live) .lp-facts li:first-child{padding-left:0}
+
+:is(#lp-live,.lp-live) .lp-facts li:last-child{padding-right:0}
+
+:is(#lp-live,.lp-live) .lp-facts li + li{border-left:1px solid var(--line)}
+
+:is(#lp-live,.lp-live) .lp-facts .lp-ic{width:32px;height:32px;padding:7px;border-radius:50%;background:var(--rose-2);color:var(--red);stroke-width:2}
+
+
+
+:is(#lp-live,.lp-live) .lp-hosts{display:flex;align-items:center;gap:16px;margin-top:24px;font-size:16.5px;color:var(--muted);line-height:1.5}
+
+:is(#lp-live,.lp-live) .lp-avatars{display:flex;flex:none}
+
+:is(#lp-live,.lp-live) .lp-avatar{width:44px;height:44px;border-radius:50%;border:3px solid var(--off);background:var(--rose) center 22%/cover no-repeat;margin-left:-12px}
+
+:is(#lp-live,.lp-live) .lp-avatar:first-child{margin-left:0}
+
+
+
+/* foto principal — recorte orgânico integrado ao fundo */
+
+:is(#lp-live,.lp-live) .lp-hero__media{position:relative;z-index:1;margin-right:-104px;min-height:600px}
+
+:is(#lp-live,.lp-live) .lp-media{position:absolute;inset:18px 0 26px 0;background:linear-gradient(160deg,var(--rose),#EFC3C2) var(--hero-pos)/cover no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M24 1C46-1 78 2 91 10c10 6 8 26 7 44-1 20 3 34-10 42-17 8-50 4-69 1C4 95 1 83 2 64 3 45-2 21 5 10 9 3 15 2 24 1Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M24 1C46-1 78 2 91 10c10 6 8 26 7 44-1 20 3 34-10 42-17 8-50 4-69 1C4 95 1 83 2 64 3 45-2 21 5 10 9 3 15 2 24 1Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+
+:is(#lp-live,.lp-live) .lp-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,247,244,0) 55%,rgba(246,214,213,.55) 100%),linear-gradient(90deg,rgba(250,247,244,.28) 0%,rgba(250,247,244,0) 30%)}
+
+:is(#lp-live,.lp-live) .lp-media-line{position:absolute;top:0;left:-18px;width:100%;height:calc(100% - 6px);z-index:-1;transform:rotate(-3deg);pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-media-line path{fill:none;stroke:var(--red-soft);stroke-width:1.4;opacity:.55}
+
+:is(#lp-live,.lp-live) .lp-hoop{position:absolute;border-radius:50%;pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-hero .lp-hoop--1{width:74px;height:74px;left:-30px;top:12%;border:2px solid var(--red);opacity:.85;animation:lp-float 9s ease-in-out infinite}
+
+:is(#lp-live,.lp-live) .lp-hero .lp-hoop--2{width:120px;height:120px;left:-58px;bottom:6%;border:10px solid rgba(246,214,213,.9);animation:lp-float 12s ease-in-out infinite reverse}
+
+:is(#lp-live,.lp-live) .lp-trail{position:absolute;left:-12%;right:30%;bottom:-70px;height:160px;z-index:0;pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-trail path{fill:none;stroke:var(--red-soft);stroke-width:1.5;stroke-dasharray:2 9;stroke-linecap:round;opacity:.6;animation:lp-dash 40s linear infinite}
+
+
+
+
+
+/* ondas de transição */
+
+:is(#lp-live,.lp-live) .lp-waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(60px,8vw,120px);z-index:1;pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-waves path{fill:none;stroke-linecap:round}
+
+
+
+/* =========================================================
+
+   5. SOBRE A LIVE
+
+   ========================================================= */
+
+:is(#lp-live,.lp-live) .lp-about{padding:clamp(70px,9vw,140px) 0 clamp(90px,10vw,150px);overflow:hidden}
+
+:is(#lp-live,.lp-live) .lp-about__grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.2vw,32px)}
+
+:is(#lp-live,.lp-live) .lp-about__title{grid-column:1 / 10}
+
+:is(#lp-live,.lp-live) .lp-about__title .lp-h2{max-width:15ch}
+
+:is(#lp-live,.lp-live) .lp-about__title .lp-h2{font-size:clamp(32px,4.4vw,62px)}
+
+:is(#lp-live,.lp-live) .lp-about__figure{grid-column:1 / 6;grid-row:2 / 4;position:relative;margin-top:clamp(36px,5vw,64px);align-self:start}
+
+:is(#lp-live,.lp-live) .lp-about__photo{position:relative;aspect-ratio:4 / 5;border-radius:40% 60% 46% 54% / 34% 30% 70% 66%;overflow:hidden;background:linear-gradient(160deg,var(--rose),#EFC3C2)}
+
+:is(#lp-live,.lp-live) .lp-about__photo .lp-bgimg{position:absolute;inset:0;background:center 40%/cover no-repeat;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+
+:is(#lp-live,.lp-live) .lp-about__figure.is-in .lp-bgimg{transform:scale(1)}
+
+:is(#lp-live,.lp-live) .lp-about__ring{position:absolute;right:-26px;top:-22px;width:96px;height:96px;border-radius:50%;border:2px solid var(--red)}
+
+:is(#lp-live,.lp-live) .lp-about__dot{position:absolute;left:-16px;bottom:18%;width:34px;height:34px;border-radius:50%;background:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-about__blob{position:absolute;inset:8% -14% -10% 16%;z-index:-1;border-radius:58% 42% 50% 50% / 46% 54% 46% 54%;background:var(--rose-2)}
+
+:is(#lp-live,.lp-live) .lp-about__body{grid-column:7 / 13;grid-row:2;margin-top:clamp(36px,5vw,64px)}
+
+:is(#lp-live,.lp-live) .lp-quote{position:relative;padding-left:26px;font-family:var(--f-display);font-weight:600;color:var(--ink);font-size:clamp(19px,1.75vw,24px);line-height:1.42;letter-spacing:-.01em}
+
+:is(#lp-live,.lp-live) .lp-quote::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--red),var(--red-soft))}
+
+:is(#lp-live,.lp-live) .lp-about__body p + p{margin-top:16px}
+
+:is(#lp-live,.lp-live) .lp-about__text{margin-top:28px;font-size:clamp(17px,1.4vw,19px);color:var(--muted);line-height:1.7}
+
+:is(#lp-live,.lp-live) .lp-about__invite{grid-column:7 / 13;grid-row:3;position:relative;margin-top:30px;padding:clamp(24px,2.6vw,34px);border-radius:24px;background:var(--rose-2);overflow:hidden}
+
+:is(#lp-live,.lp-live) .lp-about__invite p{position:relative;font-size:16.5px;line-height:1.65;color:var(--text)}
+
+:is(#lp-live,.lp-live) .lp-about__invite p + p{margin-top:12px}
+
+:is(#lp-live,.lp-live) .lp-about__invite .lp-btn{position:relative;margin-top:22px}
+
+:is(#lp-live,.lp-live) .lp-about__invite svg.lp-swirl{position:absolute;right:-30px;bottom:-24px;width:220px;height:140px;opacity:.9}
+
+:is(#lp-live,.lp-live) .lp-swirl path{fill:none;stroke:#F2C8C6;stroke-width:2}
+
+:is(#lp-live,.lp-live) .lp-draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease) .2s}
+
+:is(#lp-live,.lp-live) .lp-draw.is-in path,:is(#lp-live,.lp-live) .is-in .lp-draw path{stroke-dashoffset:0}
+
+:is(#lp-live,.lp-live) .lp-about__path{position:absolute;left:-4%;top:12%;width:60%;height:auto;z-index:0;pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-about__path path{fill:none;stroke:var(--red-soft);stroke-width:1.5;opacity:.45}
+
+
+
+/* =========================================================
+
+   6. PROFESSORAS
+
+   ========================================================= */
+
+:is(#lp-live,.lp-live) .lp-team{background:var(--beige);padding:clamp(60px,8vw,120px) 0 clamp(90px,10vw,150px)}
+
+:is(#lp-live,.lp-live) .lp-wave-top{position:absolute;left:0;right:0;top:1px;width:100%;height:clamp(40px,6vw,90px);transform:translateY(-100%);pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-team .lp-wave-top path{fill:var(--beige)}
+
+:is(#lp-live,.lp-live) .lp-head{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);align-items:end}
+
+:is(#lp-live,.lp-live) .lp-head .lp-lead{max-width:44ch}
+
+:is(#lp-live,.lp-live) .lp-cards{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,30px);margin-top:clamp(40px,5vw,64px)}
+
+:is(#lp-live,.lp-live) .lp-prof{position:relative;display:flex;flex-direction:column;background:var(--paper);border-radius:26px;overflow:hidden;border:1px solid rgba(231,221,212,.8);transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+
+:is(#lp-live,.lp-live) .lp-prof:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(90,30,30,.4)}
+
+:is(#lp-live,.lp-live) .lp-prof__photo{position:relative;aspect-ratio:1 / 1.02;overflow:hidden;background:linear-gradient(160deg,var(--rose),#EFC3C2);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V88C82 97 64 101 46 96 28 91 13 88 0 93Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V88C82 97 64 101 46 96 28 91 13 88 0 93Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+
+:is(#lp-live,.lp-live) .lp-prof__photo .lp-bgimg{position:absolute;inset:0;background:var(--pos,center 25%)/cover no-repeat;transition:transform 1.1s var(--ease)}
+
+:is(#lp-live,.lp-live) .lp-prof:hover .lp-bgimg{transform:scale(1.035)}
+
+:is(#lp-live,.lp-live) .lp-prof__arc{position:absolute;right:22px;top:-4px;width:58px;height:58px;transform:translateY(-100%);pointer-events:none;z-index:2}
+
+:is(#lp-live,.lp-live) .lp-prof__arc path{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round}
+
+:is(#lp-live,.lp-live) .lp-prof__body{position:relative;padding:8px clamp(22px,2vw,28px) clamp(24px,2.4vw,32px)}
+
+:is(#lp-live,.lp-live) .lp-prof__deg{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-prof__deg::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-prof__name{margin-top:8px;font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:clamp(19px,1.6vw,22px);line-height:1.25;letter-spacing:-.01em}
+
+:is(#lp-live,.lp-live) .lp-prof__bio{margin-top:12px;font-size:16px;line-height:1.65;color:var(--muted)}
+
+
+
+/* =========================================================
+
+   7. PARA QUEM É
+
+   ========================================================= */
+
+:is(#lp-live,.lp-live) .lp-who{background:var(--rose-2);padding:clamp(60px,8vw,120px) 0 clamp(100px,11vw,170px)}
+
+:is(#lp-live,.lp-live) .lp-who .lp-wave-top path{fill:var(--rose-2)}
+
+:is(#lp-live,.lp-live) .lp-who__title{position:relative;z-index:1;max-width:22ch}
+
+:is(#lp-live,.lp-live) .lp-who__grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);margin-top:clamp(32px,4vw,56px);align-items:start}
+
+:is(#lp-live,.lp-live) .lp-who__intro p{font-size:16.5px;line-height:1.7;color:var(--text)}
+
+:is(#lp-live,.lp-live) .lp-who__intro p + p{margin-top:18px;color:var(--muted)}
+
+:is(#lp-live,.lp-live) .lp-aud{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,3vw,44px)}
+
+:is(#lp-live,.lp-live) .lp-aud li{position:relative;padding:26px 0 28px;border-top:1px solid rgba(199,95,99,.28)}
+
+:is(#lp-live,.lp-live) .lp-aud__ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--red);box-shadow:0 10px 24px -16px rgba(150,40,50,.5);transition:background-color .35s ease,color .35s ease,transform .5s var(--ease)}
+
+:is(#lp-live,.lp-live) .lp-aud__ic .lp-ic{width:24px;height:24px}
+
+:is(#lp-live,.lp-live) .lp-aud li:hover .lp-aud__ic{background:var(--red);color:#fff;transform:rotate(-6deg) scale(1.04)}
+
+:is(#lp-live,.lp-live) .lp-aud h3{margin-top:18px;font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:clamp(17px,1.4vw,19px);line-height:1.3}
+
+:is(#lp-live,.lp-live) .lp-aud p{margin-top:8px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+
+:is(#lp-live,.lp-live) .lp-who .lp-blob--c{width:min(46vw,620px);aspect-ratio:1;right:-14vw;top:10%;background:radial-gradient(closest-side,rgba(246,214,213,.95),rgba(246,214,213,0));animation:lp-drift 26s ease-in-out infinite alternate}
+
+:is(#lp-live,.lp-live) .lp-who__hoops{position:absolute;left:-60px;bottom:40px;width:220px;height:220px;pointer-events:none;opacity:.8}
+
+:is(#lp-live,.lp-live) .lp-who__hoops circle{fill:none;stroke:var(--red-soft);stroke-width:1.4}
+
+
+
+/* =========================================================
+
+   8. CTA FINAL
+
+   ========================================================= */
+
+:is(#lp-live,.lp-live) .lp-cta{background:radial-gradient(60% 70% at 16% 78%,#E2404C 0%,rgba(226,64,76,0) 100%),radial-gradient(55% 75% at 100% 100%,#B51E2B 0%,rgba(181,30,43,0) 100%),var(--red);color:#fff;padding:clamp(90px,10vw,150px) 0 clamp(90px,10vw,140px);isolation:isolate;text-align:center}
+
+:is(#lp-live,.lp-live) .lp-cta .lp-wave-top path{fill:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-cta .lp-wave-top{z-index:2}
+
+:is(#lp-live,.lp-live) .lp-cta__lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-cta__lines path{fill:none;stroke:#fff;stroke-width:1.4;opacity:.16}
+
+:is(#lp-live,.lp-live) .lp-cta__ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.22);pointer-events:none;z-index:-1}
+
+:is(#lp-live,.lp-live) .lp-cta__ring--1{width:180px;height:180px;left:6%;top:14%;animation:lp-float 11s ease-in-out infinite}
+
+:is(#lp-live,.lp-live) .lp-cta__ring--2{width:90px;height:90px;right:9%;bottom:16%;border-width:10px;border-color:rgba(255,255,255,.12);animation:lp-float 9s ease-in-out infinite reverse}
+
+:is(#lp-live,.lp-live) .lp-cta .lp-h2{color:#fff;max-width:20ch;margin:0 auto;font-size:clamp(30px,4vw,56px)}
+
+:is(#lp-live,.lp-live) .lp-cta__sub{max-width:52ch;margin:22px auto 0;font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(255,255,255,.9)}
+
+:is(#lp-live,.lp-live) .lp-cta__facts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 0;margin-top:34px;font-family:var(--f-display);font-weight:600;font-size:clamp(15px,1.3vw,17px)}
+
+:is(#lp-live,.lp-live) .lp-cta__facts li{display:flex;align-items:center;gap:9px;padding:0 20px;white-space:nowrap}
+
+:is(#lp-live,.lp-live) .lp-cta__facts li + li{border-left:1px solid rgba(255,255,255,.35)}
+
+:is(#lp-live,.lp-live) .lp-cta__cert{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);font-family:var(--f-display);font-weight:600;font-size:14px;letter-spacing:.02em}
+
+:is(#lp-live,.lp-live) .lp-cta .lp-btn{margin-top:36px;min-height:60px;padding:0 34px;font-size:14.5px}
+
+
+
+/* =========================================================
+
+   9. RODAPÉ
+
+   ========================================================= */
+
+:is(#lp-live,.lp-live) .lp-foot{background:var(--off);padding:40px 0 34px;border-top:1px solid var(--line)}
+
+:is(#lp-live,.lp-live) .lp-foot__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+
+:is(#lp-live,.lp-live) .lp-foot .lp-logo{width:132px}
+
+:is(#lp-live,.lp-live) .lp-foot__info{font-size:13.5px;line-height:1.6;color:var(--muted)}
+
+:is(#lp-live,.lp-live) .lp-foot__info strong{font-family:var(--f-display)}
+
+:is(#lp-live,.lp-live) .lp-foot a.lp-foot__link{font-family:var(--f-display);font-weight:600;font-size:13.5px;color:var(--ink);border-bottom:1.5px solid var(--red);padding-bottom:2px;transition:color .25s ease}
+
+:is(#lp-live,.lp-live) .lp-foot a.lp-foot__link:hover{color:var(--red)}
+
+
+
+/* =========================================================
+
+   10. MOTION
+
+   ========================================================= */
+
+@keyframes lp-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+@keyframes lp-fade{from{opacity:0}to{opacity:1}}
+
+@keyframes lp-reveal{from{opacity:0;clip-path:inset(12% 0 12% 0 round 40px);transform:scale(1.04)}to{opacity:1;clip-path:inset(0 0 0 0 round 0);transform:none}}
+
+@keyframes lp-drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-4%,5%,0) scale(1.08)}}
+
+@keyframes lp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+@keyframes lp-dash{to{stroke-dashoffset:-600}}
+
+@keyframes lp-pulse{0%{box-shadow:0 0 0 0 rgba(216,35,50,.45)}80%,100%{box-shadow:0 0 0 9px rgba(216,35,50,0)}}
+
+
+
+/* entrada do hero: só CSS */
+
+:is(#lp-live,.lp-live) [data-enter]{animation:lp-up 1s var(--ease) both;animation-delay:var(--d,0s)}
+
+:is(#lp-live,.lp-live) .lp-hero__media[data-enter]{animation-name:lp-reveal;animation-duration:1.4s}
+
+
+
+/* revelação durante a rolagem (ativada pelo script) */
+
+:is(#lp-live,.lp-live).lp-motion [data-reveal]{transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+
+:is(#lp-live,.lp-live).lp-motion [data-reveal]:not(.is-in){opacity:0;transform:translateY(28px)}
+
+:is(#lp-live,.lp-live).lp-motion .lp-prof[data-reveal].is-in{transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+
+
+
+@media (prefers-reduced-motion:reduce){
+
+  :is(#lp-live,.lp-live) *,:is(#lp-live,.lp-live) *::before,:is(#lp-live,.lp-live) *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+
+  :is(#lp-live,.lp-live) [data-reveal]{opacity:1!important;transform:none!important}
+
+  :is(#lp-live,.lp-live) .lp-draw path{stroke-dashoffset:0!important}
+
+  :is(#lp-live,.lp-live) .lp-bgimg{transform:none!important}
+
+}
+
+
+
+/* =========================================================
+
+   11. RESPONSIVO
+
+   ========================================================= */
+
+@media (max-width:1279px){
+
+  :is(#lp-live,.lp-live) .lp-hero__grid{grid-template-columns:minmax(0,1fr) clamp(170px,15vw,200px) minmax(360px,390px)}
+
+  :is(#lp-live,.lp-live) .lp-hero__media{margin-right:-90px}
+
+}
+
+@media (max-width:1099px){
+
+  :is(#lp-live,.lp-live) .lp-hero{--hero-pos:50% 45%;padding-bottom:clamp(90px,12vw,130px)}
+
+  :is(#lp-live,.lp-live) .lp-hero__grid{grid-template-columns:minmax(0,1fr)}
+
+  :is(#lp-live,.lp-live) .lp-hero__text{padding:0;max-width:760px}
+
+  :is(#lp-live,.lp-live) .lp-hero__media{margin:34px calc(var(--gutter) * -1) 0;min-height:0;height:clamp(260px,50vw,440px)}
+
+  :is(#lp-live,.lp-live) .lp-media{inset:0;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 10C18 2 36 0 56 5s34 6 44-1V84c-16 10-34 12-52 8S14 86 0 92Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 10C18 2 36 0 56 5s34 6 44-1V84c-16 10-34 12-52 8S14 86 0 92Z'/%3E%3C/svg%3E")}
+
+  :is(#lp-live,.lp-live) .lp-media::after{background:linear-gradient(180deg,rgba(250,247,244,0) 40%,rgba(246,214,213,.6) 100%)}
+
+  :is(#lp-live,.lp-live) .lp-media-line{display:none}
+
+  :is(#lp-live,.lp-live) .lp-hero .lp-hoop--1{left:auto;right:7%;top:-26px}
+
+  :is(#lp-live,.lp-live) .lp-hero .lp-hoop--2{display:none}
+
+  :is(#lp-live,.lp-live) .lp-hero__form{width:100%;max-width:600px;justify-self:center;margin-top:-90px}
+
+  :is(#lp-live,.lp-live) .lp-trail{display:none}
+
+
+
+  :is(#lp-live,.lp-live) .lp-about__title,:is(#lp-live,.lp-live) .lp-about__figure,:is(#lp-live,.lp-live) .lp-about__body,:is(#lp-live,.lp-live) .lp-about__invite{grid-column:1 / -1;grid-row:auto}
+
+  :is(#lp-live,.lp-live) .lp-about__figure{width:min(100%,520px);margin-top:40px}
+
+  :is(#lp-live,.lp-live) .lp-about__body{margin-top:48px}
+
+
+
+  :is(#lp-live,.lp-live) .lp-head{grid-template-columns:1fr}
+
+  :is(#lp-live,.lp-live) .lp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  :is(#lp-live,.lp-live) .lp-cards > li:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - clamp(9px,1.1vw,15px))}
+
+  :is(#lp-live,.lp-live) .lp-who__grid{grid-template-columns:1fr}
+
+}
+
+@media (max-width:767px){
+
+  :is(#lp-live,.lp-live) .lp-brandrow{gap:12px 16px}
+
+  :is(#lp-live,.lp-live) .lp-brandrow__sep{display:none}
+
+  :is(#lp-live,.lp-live) .lp-brandrow .lp-logo{flex-basis:100%;max-width:140px}
+
+  :is(#lp-live,.lp-live) .lp-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+
+  :is(#lp-live,.lp-live) .lp-facts li{padding:0;border-left:0!important;font-size:14px}
+
+  :is(#lp-live,.lp-live) .lp-hosts{align-items:flex-start;font-size:16px}
+
+  :is(#lp-live,.lp-live) .lp-hero__form{margin-top:-70px}
+
+  :is(#lp-live,.lp-live) .lp-cards{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
+
+  :is(#lp-live,.lp-live) .lp-prof__photo{aspect-ratio:1 / .96}
+
+  :is(#lp-live,.lp-live) .lp-cards > li:last-child:nth-child(odd){width:auto;justify-self:stretch}
+
+  :is(#lp-live,.lp-live) .lp-aud{grid-template-columns:1fr}
+
+  :is(#lp-live,.lp-live) .lp-aud li{display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:22px 0}
+
+  :is(#lp-live,.lp-live) .lp-aud h3{margin-top:2px}
+
+  :is(#lp-live,.lp-live) .lp-aud p{grid-column:2}
+
+  :is(#lp-live,.lp-live) .lp-cta__facts{flex-direction:column;gap:10px}
+
+  :is(#lp-live,.lp-live) .lp-cta__facts li{padding:0;border:0!important}
+
+  :is(#lp-live,.lp-live) .lp-cta .lp-btn{width:100%;padding:0 18px;font-size:13.5px}
+
+  :is(#lp-live,.lp-live) .lp-about__ring{right:-8px;width:72px;height:72px}
+
+  :is(#lp-live,.lp-live) .lp-about__dot{left:-6px}
+
+  :is(#lp-live,.lp-live) .lp-foot__row{flex-direction:column;align-items:flex-start}
+
+  :is(#lp-live,.lp-live) .lp-blob{animation:none}
+
+}
+
+
+
+/* =========================================================
+
+   12. PÁGINA DE INSCRIÇÃO (copy própria)
+
+   ========================================================= */
+
+:is(#lp-live,.lp-live) .lp-livetag{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 13px;border-radius:999px;background:var(--red);color:#fff;font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.18em;line-height:1}
+
+:is(#lp-live,.lp-live) .lp-livetag::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:lp-pulse-w 2.2s ease-out infinite}
+
+@keyframes lp-pulse-w{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}80%,100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+
+:is(#lp-live,.lp-live) .lp-h1--frase{letter-spacing:-.025em;font-size:clamp(32px,4vw,60px)}
+
+:is(#lp-live,.lp-live) .lp-h1--frase .l3{font-size:.6em}
+
+
+
+/* banner sem imagem: texto | formulário */
+
+:is(#lp-live,.lp-live) .lp-hero--ins .lp-hero__grid{grid-template-columns:minmax(0,1fr) minmax(380px,440px);column-gap:clamp(40px,7vw,120px)}
+
+:is(#lp-live,.lp-live) .lp-hero--ins .lp-hero__text{padding-right:0}
+
+:is(#lp-live,.lp-live) .lp-hero--ins .lp-hero__text .lp-lead{max-width:60ch}
+
+:is(#lp-live,.lp-live) .lp-hero--ins .lp-hero__form::before{content:"";position:absolute;inset:-60px -90px -60px -70px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(246,214,213,.85),rgba(246,214,213,0));pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-hero--ins .lp-hero__form::after{content:"";position:absolute;left:-38px;top:90px;width:78px;height:78px;border-radius:50%;border:2px solid var(--red);z-index:-1;animation:lp-float 9s ease-in-out infinite;pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-hero--ins .lp-trail{right:42%}
+
+
+
+:is(#lp-live,.lp-live) .lp-about--ins .lp-about__figure{grid-column:1 / 6;grid-row:1 / 3;margin-top:0}
+
+:is(#lp-live,.lp-live) .lp-about--ins .lp-about__body{grid-column:7 / 13;grid-row:1;margin-top:0;align-self:center}
+
+:is(#lp-live,.lp-live) .lp-about__head{position:relative;font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:clamp(24px,2.5vw,36px);line-height:1.25;letter-spacing:-.02em;text-wrap:pretty}
+
+:is(#lp-live,.lp-live) .lp-about__head::before{content:"";display:block;width:56px;height:4px;margin-bottom:24px;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--red-soft))}
+
+:is(#lp-live,.lp-live) .lp-about--ins .lp-about__text{margin-top:26px}
+
+:is(#lp-live,.lp-live) .lp-about--ins .lp-about__text p + p{margin-top:16px}
+
+
+
+:is(#lp-live,.lp-live) .lp-team--ins .lp-head{grid-template-columns:1fr}
+
+
+
+:is(#lp-live,.lp-live) .lp-who--ins .lp-who__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;margin-top:0}
+
+:is(#lp-live,.lp-live) .lp-who--ins .lp-who__title{max-width:12ch}
+
+:is(#lp-live,.lp-live) .lp-who--ins .lp-who__intro p{font-family:var(--f-display);font-weight:500;font-size:clamp(18px,1.6vw,22px);line-height:1.55;color:var(--ink)}
+
+:is(#lp-live,.lp-live) .lp-who--ins .lp-who__intro p + p{margin-top:22px;padding-top:22px;border-top:1px solid rgba(199,95,99,.28)}
+
+
+
+/* rodapé */
+
+:is(#lp-live,.lp-live) .lp-foot--ins{position:relative;background:var(--off);border-top:0;padding:clamp(56px,7vw,96px) 0 clamp(28px,3vw,40px)}
+
+:is(#lp-live,.lp-live) .lp-foot--ins .lp-wave-top path{fill:var(--off)}
+
+:is(#lp-live,.lp-live) .lp-foot__top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:center}
+
+:is(#lp-live,.lp-live) .lp-foot__slogan{max-width:20ch;font-family:var(--f-display);font-weight:800;color:var(--ink);font-size:clamp(24px,2.8vw,40px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+
+:is(#lp-live,.lp-live) .lp-foot--ins .lp-logo{width:clamp(150px,13vw,190px)}
+
+:is(#lp-live,.lp-live) .lp-foot__links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;margin-top:clamp(32px,4vw,48px);padding-top:24px;border-top:1px solid var(--line)}
+
+:is(#lp-live,.lp-live) .lp-foot__links a{display:inline-flex;align-items:center;gap:11px;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);transition:color .25s ease}
+
+:is(#lp-live,.lp-live) .lp-foot__links a:hover{color:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-foot__links .lp-ic{width:38px;height:38px;padding:9px;border-radius:50%;background:var(--rose-2);color:var(--red);stroke-width:2;transition:background-color .3s ease,color .3s ease}
+
+:is(#lp-live,.lp-live) .lp-foot__links a:hover .lp-ic{background:var(--red);color:#fff}
+
+:is(#lp-live,.lp-live) .lp-foot__links small{display:block;font-family:var(--f-body);font-weight:400;font-size:12.5px;color:var(--muted);line-height:1.2}
+
+@media (max-width:767px){
+
+  :is(#lp-live,.lp-live) .lp-foot__top{grid-template-columns:1fr}
+
+  :is(#lp-live,.lp-live) .lp-foot--ins .lp-logo{grid-row:1;width:150px}
+
+  :is(#lp-live,.lp-live) .lp-foot__links{flex-direction:column;align-items:flex-start}
+
+  :is(#lp-live,.lp-live) .lp-hero--ins .lp-facts li:last-child{grid-column:1 / -1}
+
+}
+
+
+
+@media (max-width:1099px){
+
+  :is(#lp-live,.lp-live) .lp-about--ins .lp-about__figure,:is(#lp-live,.lp-live) .lp-about--ins .lp-about__body{grid-column:1 / -1;grid-row:auto}
+
+  :is(#lp-live,.lp-live) .lp-about--ins .lp-about__body{margin-top:48px}
+
+  :is(#lp-live,.lp-live) .lp-who--ins .lp-who__grid{grid-template-columns:1fr;gap:28px}
+
+  :is(#lp-live,.lp-live) .lp-who--ins .lp-who__title{max-width:none}
+
+  :is(#lp-live,.lp-live) .lp-who--ins .lp-who__hoops{display:none}
+
+  :is(#lp-live,.lp-live) .lp-hero--ins .lp-hero__grid{grid-template-columns:1fr}
+
+  :is(#lp-live,.lp-live) .lp-hero--ins .lp-hero__form{margin-top:44px}
+
+  :is(#lp-live,.lp-live) .lp-hero--ins .lp-hero__form::after{left:auto;right:-22px;top:-30px;width:64px;height:64px}
+
+}
+
+</style>
+
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+
+  <symbol id="lp-i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+
+  <symbol id="lp-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+
+  <symbol id="lp-i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+
+  <symbol id="lp-i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+
+  <symbol id="lp-i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+
+  <symbol id="lp-i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+
+  <symbol id="lp-i-teach" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+
+  <symbol id="lp-i-coord" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+
+  <symbol id="lp-i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+
+  <symbol id="lp-i-health" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+
+</svg>
+
+				
+
+					<div class="lp-live">
+
+<p class="sr-only">O Espaço Escolar como Território Psicomotor: práticas e estratégias de movimento</p>
+
+
+
+  <section class="lp-hero lp-hero--ins lp-grain" id="inicio" aria-labelledby="lp-titulo">
+
+    <span class="lp-blob lp-blob--a" data-parallax="-0.05" aria-hidden="true"></span>
+
+    <span class="lp-blob lp-blob--b" aria-hidden="true"></span>
+
+
+
+    <div class="lp-wrap">
+
+      <div class="lp-hero__grid">
+
+
+
+        <div class="lp-hero__text">
+
+          <div class="lp-brandrow" data-enter style="--d:.05s">
+
+            <span class="lp-livetag">LIVE</span>
+
+          </div>
+
+
+
+          <h1 class="lp-h1 lp-h1--frase" id="lp-titulo">
+
+            <span class="l1" data-enter style="--d:.15s">O Espaço Escolar como</span>
+
+            <span class="l2" data-enter style="--d:.25s">Território Psicomotor:</span>
+
+            <span class="l3" data-enter style="--d:.35s">práticas e estratégias de movimento</span>
+
+          </h1>
+
+
+
+          <p class="lp-lead" data-enter style="--d:.45s">Reconheça o corpo como protagonista dos processos de aprendizagem para favorecer a autonomia, a consciência corporal e a interação entre as crianças, com foco em estratégias psicomotoras que atribuam novos sentidos aos espaços e às experiências do cotidiano escolar.</p>
+
+
+
+          <ul class="lp-facts" data-enter style="--d:.55s">
+
+            <li><svg class="lp-ic" aria-hidden="true"><use href="#lp-i-cal"/></svg><span>17/11</span></li>
+
+            <li><svg class="lp-ic" aria-hidden="true"><use href="#lp-i-clock"/></svg><span>Às 19h30</span></li>
+
+            <li><svg class="lp-ic" aria-hidden="true"><use href="#lp-i-yt"/></svg><span>Pelo Youtube</span></li>
+
+          </ul>
+
+
+
+          <div class="lp-hosts" data-enter style="--d:.65s">
+
+            <span class="lp-avatars" aria-hidden="true">
+
+              <span class="lp-avatar" data-img="barbara" style="background-size:220%;background-position:46% 13%"></span>
+
+              <span class="lp-avatar" data-img="janice" style="background-size:230%;background-position:50% 3%"></span>
+
+              <span class="lp-avatar" data-img="renata" style="background-size:230%;background-position:52% 3%"></span>
+
+            </span>
+
+            <p>Com as professoras <strong>Ma. Bárbara Barreto</strong>, <strong>Esp. Janice Cabral</strong> e <strong>Dra. Renata Pinto</strong></p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="lp-hero__form" id="inscricao" data-enter style="--d:.35s"></div>
+
+
+
+      </div>
+
+    </div>
+
+
+
+    <svg class="lp-trail" viewBox="0 0 900 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C120 40 230 150 360 96S600 10 720 70 860 120 900 60"/></svg>
+
+    <svg class="lp-waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+
+      <path d="M0 78C180 40 340 108 560 86S920 26 1120 58 1340 100 1440 70" stroke="#F6D6D5" stroke-width="10" opacity=".9"/>
+
+      <path d="M0 96C200 62 380 122 600 100S960 46 1160 76 1360 112 1440 92" stroke="#C75F63" stroke-width="1.5" opacity=".55"/>
+
+    </svg>
+
+  </section>
+
+</div>
+
+				
+
+					<style>
+
+/* =====================================================================
+
+   BLOCO 02 — FORMULÁRIO DE INSCRIÇÃO
+
+   (cole depois do bloco 01; precisa do bloco 00 na página)
+
+   =====================================================================
+
+   • Encaixe ............ o script deste bloco move o cartão (#lp-formcard) para a coluna da
+
+                          direita do banner (vaga #inscricao do bloco 01). Para usar outro
+
+                          formulário (ex.: RD Station), troque o conteúdo de dentro do
+
+                          #lp-formcard e mantenha o cartão: ele continua indo para o banner.
+
+   • Envio .............. objeto CONFIG no <script> deste bloco. CONFIG.envio = "rdstation"
+
+                          (já escolhido): preencha CONFIG.rdstation.chaveRd e confira o
+
+                          identificador e os campos personalizados. Sem a chave, NADA é enviado
+
+                          e a página avisa que o envio não está configurado (nunca simula
+
+                          sucesso). Depois da confirmação do backend, redireciona para
+
+                          CONFIG.paginaObrigado.
+
+   ===================================================================== */
+
+
+
+/* bloco colado sem a vaga do banner: o cartão aparece centralizado */
+
+:is(#lp-live,.lp-live).lp-live--form{padding:clamp(40px,6vw,80px) var(--gutter)}
+
+:is(#lp-live,.lp-live).lp-live--form > .lp-formcard{max-width:440px;margin:0 auto}
+
+
+
+/* formulário */
+
+:is(#lp-live,.lp-live) .lp-hero__form{position:relative;z-index:3;align-self:center;scroll-margin-top:24px}
+
+:is(#lp-live,.lp-live) .lp-formcard{position:relative;background:var(--paper);border:1px solid rgba(231,221,212,.9);border-radius:28px;padding:clamp(22px,2vw,28px);box-shadow:0 1px 0 rgba(17,17,17,.03),0 34px 70px -38px rgba(90,30,30,.38)}
+
+:is(#lp-live,.lp-live) .lp-formcard::before{content:"";position:absolute;top:0;left:32px;width:56px;height:4px;border-radius:0 0 4px 4px;background:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-form__title{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:clamp(21px,1.7vw,24px);line-height:1.2;letter-spacing:-.015em}
+
+:is(#lp-live,.lp-live) .lp-form__sub{margin-top:6px;font-size:14.5px;color:var(--muted);line-height:1.5}
+
+:is(#lp-live,.lp-live) .lp-form{margin-top:16px}
+
+:is(#lp-live,.lp-live) .lp-field{display:grid;gap:6px;margin-top:12px}
+
+:is(#lp-live,.lp-live) .lp-field:first-child{margin-top:0}
+
+:is(#lp-live,.lp-live) .lp-label,:is(#lp-live,.lp-live) .lp-legend{display:block;font-family:var(--f-display);font-weight:600;font-size:13.5px;line-height:1.35;color:var(--ink)}
+
+:is(#lp-live,.lp-live) .lp-req{color:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-input{display:block;width:100%;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:var(--f-body);font-size:15px;color:var(--ink);box-shadow:none;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s ease,box-shadow .2s ease}
+
+:is(#lp-live,.lp-live) .lp-input::placeholder{color:#A69C97}
+
+:is(#lp-live,.lp-live) .lp-input:hover{border-color:#D9CCC1}
+
+:is(#lp-live,.lp-live) .lp-input:focus{border-color:var(--red-soft);box-shadow:0 0 0 4px rgba(216,35,50,.12)}
+
+:is(#lp-live,.lp-live) .lp-input[aria-invalid="true"]{border-color:var(--red);background:#FFF8F8}
+
+:is(#lp-live,.lp-live) .lp-err{display:none;align-items:flex-start;gap:6px;font-size:12.5px;line-height:1.4;color:var(--red-deep)}
+
+:is(#lp-live,.lp-live) .lp-err.is-on{display:flex}
+
+
+
+:is(#lp-live,.lp-live) .lp-group{margin-top:14px}
+
+:is(#lp-live,.lp-live) .lp-legend{margin-bottom:7px}
+
+:is(#lp-live,.lp-live) .lp-opts{display:grid;gap:6px}
+
+:is(#lp-live,.lp-live) .lp-opts--2{grid-template-columns:1fr 1fr}
+
+:is(#lp-live,.lp-live) .lp-opt{position:relative;display:block;cursor:pointer}
+
+:is(#lp-live,.lp-live) .lp-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-opt__box{display:flex;align-items:center;gap:10px;min-height:40px;padding:7px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:13.5px;line-height:1.32;color:var(--text);transition:border-color .2s ease,background-color .2s ease,color .2s ease}
+
+:is(#lp-live,.lp-live) .lp-opt__dot{position:relative;flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #CDBFB5;background:#fff;transition:border-color .2s ease}
+
+:is(#lp-live,.lp-live) .lp-opt__dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--red);transform:scale(0);transition:transform .25s var(--ease)}
+
+:is(#lp-live,.lp-live) .lp-opt:hover .lp-opt__box{border-color:#D9CCC1}
+
+:is(#lp-live,.lp-live) .lp-opt input:checked + .lp-opt__box{border-color:var(--red);background:var(--rose-2);color:var(--ink)}
+
+:is(#lp-live,.lp-live) .lp-opt input:checked + .lp-opt__box .lp-opt__dot{border-color:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-opt input:checked + .lp-opt__box .lp-opt__dot::after{transform:scale(1)}
+
+:is(#lp-live,.lp-live) .lp-opt input:focus-visible + .lp-opt__box{box-shadow:0 0 0 4px rgba(216,35,50,.16);border-color:var(--red-soft)}
+
+:is(#lp-live,.lp-live) .lp-group[aria-invalid="true"] .lp-opt__box{border-color:rgba(216,35,50,.45)}
+
+:is(#lp-live,.lp-live) .lp-group .lp-err{margin-top:7px}
+
+
+
+:is(#lp-live,.lp-live) .lp-check{display:flex;align-items:flex-start;gap:11px;margin-top:16px;cursor:pointer;font-size:14px;line-height:1.4;color:var(--ink)}
+
+:is(#lp-live,.lp-live) .lp-check input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+
+:is(#lp-live,.lp-live) .lp-check__box{flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:-1px;border:1.5px solid #CDBFB5;border-radius:6px;background:#fff;color:#fff;transition:background-color .2s ease,border-color .2s ease}
+
+:is(#lp-live,.lp-live) .lp-check__box svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .25s var(--ease)}
+
+:is(#lp-live,.lp-live) .lp-check input:checked + .lp-check__box{background:var(--red);border-color:var(--red)}
+
+:is(#lp-live,.lp-live) .lp-check input:checked + .lp-check__box svg{opacity:1;transform:none}
+
+:is(#lp-live,.lp-live) .lp-check input:focus-visible + .lp-check__box{box-shadow:0 0 0 4px rgba(216,35,50,.18)}
+
+:is(#lp-live,.lp-live) .lp-privacy{margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+:is(#lp-live,.lp-live) .lp-privacy a{color:var(--red-deep);text-decoration:underline;text-underline-offset:2px}
+
+:is(#lp-live,.lp-live) .lp-submit{width:100%;margin-top:16px;min-height:54px}
+
+:is(#lp-live,.lp-live) .lp-submit[disabled]{cursor:progress;opacity:.85;transform:none}
+
+:is(#lp-live,.lp-live) .lp-spin{display:none;width:18px;height:18px;border-radius:50%;border:2.4px solid rgba(255,255,255,.4);border-top-color:#fff;animation:lp-rot .8s linear infinite}
+
+:is(#lp-live,.lp-live) .lp-submit.is-loading .lp-spin{display:block}
+
+:is(#lp-live,.lp-live) .lp-submit.is-loading .lp-ic{display:none}
+
+:is(#lp-live,.lp-live) .lp-status{display:none;align-items:flex-start;gap:9px;margin-top:14px;padding:12px 14px;border-radius:12px;font-size:13.5px;line-height:1.45}
+
+:is(#lp-live,.lp-live) .lp-status.is-on{display:flex}
+
+:is(#lp-live,.lp-live) .lp-status .lp-ic{width:18px;height:18px;margin-top:1px}
+
+:is(#lp-live,.lp-live) .lp-status--error{background:#FDECEC;color:#8E1420}
+
+:is(#lp-live,.lp-live) .lp-status--info{background:var(--beige);color:var(--text)}
+
+:is(#lp-live,.lp-live) .lp-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+@keyframes lp-rot{to{transform:rotate(360deg)}}
+
+:is(#lp-live,.lp-live) .lp-submit{text-transform:none;letter-spacing:.01em;font-size:16px}
+
+@media (max-width:767px){
+
+  :is(#lp-live,.lp-live) .lp-formcard{border-radius:24px}
+
+  :is(#lp-live,.lp-live) .lp-opts--2{grid-template-columns:1fr 1fr}
+
+}
+
+</style>
+
+
+
+<div class="lp-live lp-live--form" id="lp-form-bloco">
+
+          <div class="lp-formcard" id="lp-formcard">
+
+            <h2 class="lp-form__title" id="lp-form-titulo">Para participar, preencha o formulário:</h2>
+
+
+
+            <!-- Formulário RD Station de produção removido (ver skills/lp-criar) -->
+<form id="lp-form" class="lp-form" action="#" onsubmit="return false" style="display:grid;gap:12px;max-width:520px;margin:0 auto;padding:20px;border:1px dashed #999;border-radius:8px;background:#fff;color:#222;font:16px/1.4 system-ui,sans-serif;text-align:left">
+  <p style="margin:0;font-weight:600">Formulário de demonstração (cópia de referência — não envia dados)</p>
+  <label style="display:grid;gap:4px">Nome <input type="text" name="nome" autocomplete="name" required></label>
+  <label style="display:grid;gap:4px">E-mail <input type="email" name="email" autocomplete="email" required></label>
+  <label style="display:grid;gap:4px">Telefone <input type="tel" name="telefone" autocomplete="tel" required></label>
+  <label style="display:grid;gap:4px">Curso de interesse <input type="text" name="curso" value="Território Psicomotor"></label>
+  <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="consentimento_lgpd" required> <span>Autorizo a Faculdade Phorte a usar meus dados para contato sobre este curso, conforme a LGPD e a Política de Privacidade.</span></label>
+  <button type="submit">Enviar (demonstração)</button>
+</form>
+
+          </div>
+
+</div>
+
+
+
+<script>
+
+(function(){
+
+  'use strict';
+
+
+
+  /* ---------- encaixe na coluna da direita do banner (vaga #inscricao do bloco 01) ---------- */
+
+  function encaixar(){
+
+    var bloco = document.getElementById('lp-form-bloco');
+
+    var card = document.getElementById('lp-formcard');
+
+    var vaga = document.getElementById('inscricao');
+
+    if (!bloco || !card || !vaga || vaga.contains(card)) return;
+
+    vaga.appendChild(card);
+
+    bloco.style.display = 'none';
+
+  }
+
+  encaixar();
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', encaixar);
+
+
+
+  /* =========================================================
+
+     CONFIG — envio do formulário
+
+     envio: "rdstation" | "hubspot" | "webhook" | "" (vazio = não envia nada)
+
+     ========================================================= */
+
+  var CONFIG = {
+
+    envio: "rdstation",
+
+    paginaObrigado: "https://posphorte.com.br/obrigada-live-educacao/",
+
+
+
+    // RD Station Marketing — API de conversões (confirma o cadastro antes de redirecionar)
+
+    rdstation: {
+
+      // Token PÚBLICO da conta RD Station Marketing (vazio = não envia nada). Nunca use o token privado aqui.
+
+      chaveRd: "",
+
+      // nome da conversão que aparece no RD (histórico do lead, segmentações e automações)
+
+      identificador: "",
+
+      // campos personalizados da conta RD: "cf_" + nome interno do campo.
+
+      // Nome, e-mail e telefone também vão nos campos padrão do RD (name, email, mobile_phone).
+
+      // Campo vazio = não envia aquele campo personalizado.
+
+      campos: {
+
+        nome: "cf_nome_completo",
+
+        email: "cf_digite_o_seu_melhor_e_mail",
+
+        telefone: "cf_ddd_telefone",
+
+        educacaoInfantil: "cf_voce_trabalha_com_educacao_infantil",
+
+        objetivo: "cf_qual_seu_principal_objetivo_ao_participar_da_live"
+
+      },
+
+      // tags opcionais aplicadas ao lead, ex.: ["live-psicomotricidade"]
+
+      tags: []
+
+    },
+
+
+
+    // HubSpot Forms API (CORS liberado; confirma o cadastro antes de redirecionar)
+
+    hubspot: {
+
+      portalId: "",
+
+      formGuid: "",
+
+      // nomes internos das propriedades no HubSpot
+
+      campos: {
+
+        nome: "firstname",
+
+        email: "email",
+
+        telefone: "phone",
+
+        educacaoInfantil: "trabalha_com_educacao_infantil",
+
+        objetivo: "objetivo_live"
+
+      },
+
+      // ID do tipo de assinatura de marketing (Configurações > Marketing > E-mail > Tipos de assinatura).
+
+      // Vazio = o aceite vai só como campo do contato.
+
+      subscriptionTypeId: "",
+
+      campoAceite: ""
+
+    },
+
+
+
+    // Webhook genérico (Zapier, Make, n8n, API própria).
+
+    // Precisa responder 2xx e liberar CORS para esta página; só então a inscrição é confirmada.
+
+    webhook: {
+
+      url: "",
+
+      formato: "json" // "json" ou "form" (application/x-www-form-urlencoded)
+
+    },
+
+
+
+    evento: {
+
+      nome: "O Espaço Escolar como Território Psicomotor: práticas e estratégias de movimento",
+
+      data: "2026-11-17T19:30:00-03:00"
+
+    },
+
+    tempoLimiteMs: 15000
+
+  };
+
+
+
+  function $(s, c){ return (c || document).querySelector(s); }
+
+  function $$(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+
+
+
+  /* ---------- formulário ---------- */
+
+  var form = document.getElementById('lp-form');
+
+  var status = document.getElementById('lp-status');
+
+  var btn = $('.lp-submit', form);
+
+  var btnTxt = $('.lp-submit__txt', form);
+
+  var btnLabel = btnTxt.textContent;
+
+  var tel = document.getElementById('lp-tel');
+
+
+
+  function digits(v){ return String(v || '').replace(/\D/g, ''); }
+
+  function telDigits(v){
+
+    var d = digits(v);
+
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+
+    return d.slice(0, 11);
+
+  }
+
+  function maskTel(v){
+
+    var d = telDigits(v);
+
+    if (!d) return '';
+
+    if (d.length <= 2) return '(' + d;
+
+    var ddd = d.slice(0, 2), r = d.slice(2);
+
+    if (r.length <= 4) return '(' + ddd + ') ' + r;
+
+    if (d.length <= 10) return '(' + ddd + ') ' + r.slice(0, 4) + '-' + r.slice(4);
+
+    return '(' + ddd + ') ' + r.slice(0, 5) + '-' + r.slice(5);
+
+  }
+
+  tel.addEventListener('input', function(){
+
+    var atEnd = tel.selectionStart === tel.value.length;
+
+    tel.value = maskTel(tel.value);
+
+    if (atEnd) tel.setSelectionRange(tel.value.length, tel.value.length);
+
+  });
+
+
+
+  var rules = {
+
+    nome: function(){
+
+      var v = form.nome.value.trim().replace(/\s+/g, ' ');
+
+      if (!v) return 'Informe seu nome completo.';
+
+      if (v.split(' ').length < 2 || v.length < 5) return 'Informe nome e sobrenome.';
+
+      return '';
+
+    },
+
+    email: function(){
+
+      var v = form.email.value.trim();
+
+      if (!v) return 'Informe seu e-mail.';
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Informe um e-mail válido.';
+
+      return '';
+
+    },
+
+    telefone: function(){
+
+      var d = telDigits(tel.value);
+
+      if (!d) return 'Informe seu telefone ou WhatsApp.';
+
+      var dddOk = /^[1-9][1-9]$/.test(d.slice(0, 2));
+
+      var ok = dddOk && (d.length === 10 ? /^[2-5]/.test(d.charAt(2)) : (d.length === 11 && d.charAt(2) === '9'));
+
+      return ok ? '' : 'Informe um telefone válido com DDD.';
+
+    },
+
+    educacao_infantil: function(){ return form.querySelector('input[name="educacao_infantil"]:checked') ? '' : 'Selecione uma opção.'; },
+
+    objetivo: function(){ return form.querySelector('input[name="objetivo"]:checked') ? '' : 'Selecione uma opção.'; }
+
+  };
+
+  var targets = {
+
+    nome: {el: form.nome, err: 'lp-nome-err'},
+
+    email: {el: form.email, err: 'lp-email-err'},
+
+    telefone: {el: tel, err: 'lp-tel-err'},
+
+    educacao_infantil: {el: document.getElementById('lp-g-ei'), err: 'lp-ei-err'},
+
+    objetivo: {el: document.getElementById('lp-g-obj'), err: 'lp-obj-err'}
+
+  };
+
+  function showErr(key, msg){
+
+    var t = targets[key], e = document.getElementById(t.err);
+
+    t.el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+
+    e.textContent = msg;
+
+    e.classList.toggle('is-on', !!msg);
+
+  }
+
+  function check(key){ var m = rules[key](); showErr(key, m); return !m; }
+
+
+
+  ['nome', 'email', 'telefone'].forEach(function(k){
+
+    var el = targets[k].el;
+
+    el.addEventListener('blur', function(){ if (el.value.trim()) check(k); });
+
+    el.addEventListener('input', function(){ if (el.getAttribute('aria-invalid') === 'true') check(k); });
+
+  });
+
+  ['educacao_infantil', 'objetivo'].forEach(function(k){
+
+    $$('input[name="' + k + '"]', form).forEach(function(r){ r.addEventListener('change', function(){ check(k); }); });
+
+  });
+
+
+
+  function setStatus(type, msg){
+
+    status.className = 'lp-status' + (msg ? ' is-on lp-status--' + type : '');
+
+    status.innerHTML = msg ? '<svg class="lp-ic" aria-hidden="true"><use href="#lp-i-alert"/></svg><span></span>' : '';
+
+    if (msg) status.querySelector('span').textContent = msg;
+
+  }
+
+  function setLoading(on){
+
+    btn.disabled = on;
+
+    btn.classList.toggle('is-loading', on);
+
+    btn.setAttribute('aria-busy', on ? 'true' : 'false');
+
+    btnTxt.textContent = on ? 'Enviando...' : btnLabel;
+
+  }
+
+
+
+  function utms(){
+
+    var out = {}, q = new URLSearchParams(location.search);
+
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function(k){ if (q.get(k)) out[k] = q.get(k); });
+
+    return out;
+
+  }
+
+  function getCookie(n){ var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+
+
+
+  function dados(){
+
+    return {
+
+      nome: form.nome.value.trim().replace(/\s+/g, ' '),
+
+      email: form.email.value.trim().toLowerCase(),
+
+      telefone: '+55' + telDigits(tel.value),
+
+      educacaoInfantil: form.querySelector('input[name="educacao_infantil"]:checked').value,
+
+      objetivo: form.querySelector('input[name="objetivo"]:checked').value,
+
+      aceiteComunicacoes: document.getElementById('lp-aceite').checked
+
+    };
+
+  }
+
+
+
+  function comTempo(promise){
+
+    return new Promise(function(resolve, reject){
+
+      var t = setTimeout(function(){ reject(new Error('timeout')); }, CONFIG.tempoLimiteMs);
+
+      promise.then(function(r){ clearTimeout(t); resolve(r); }, function(e){ clearTimeout(t); reject(e); });
+
+    });
+
+  }
+
+
+
+  function enviarHubspot(d){
+
+    var h = CONFIG.hubspot, c = h.campos;
+
+    var fields = [
+
+      {name: c.nome, value: d.nome},
+
+      {name: c.email, value: d.email},
+
+      {name: c.telefone, value: d.telefone},
+
+      {name: c.educacaoInfantil, value: d.educacaoInfantil},
+
+      {name: c.objetivo, value: d.objetivo}
+
+    ];
+
+    if (h.campoAceite) fields.push({name: h.campoAceite, value: d.aceiteComunicacoes ? 'true' : 'false'});
+
+    var u = utms();
+
+    Object.keys(u).forEach(function(k){ fields.push({name: k, value: u[k]}); });
+
+    var body = {
+
+      fields: fields,
+
+      context: {pageUri: location.href, pageName: document.title}
+
+    };
+
+    var hutk = getCookie('hubspotutk');
+
+    if (hutk) body.context.hutk = hutk;
+
+    if (h.subscriptionTypeId){
+
+      body.legalConsentOptions = {consent: {
+
+        consentToProcess: true,
+
+        text: form.querySelector('.lp-privacy').textContent.trim(),
+
+        communications: [{value: d.aceiteComunicacoes, subscriptionTypeId: Number(h.subscriptionTypeId), text: 'Eu concordo em receber comunicações.'}]
+
+      }};
+
+    }
+
+    return __copiaSemEnvio('#envio-desativado' + encodeURIComponent(h.portalId) + '/' + encodeURIComponent(h.formGuid), {
+
+      method: 'POST',
+
+      headers: {'Content-Type': 'application/json'},
+
+      body: JSON.stringify(body)
+
+    });
+
+  }
+
+
+
+  function enviarRdstation(d){
+
+    var r = CONFIG.rdstation, c = r.campos, u = utms();
+
+    var payload = {
+
+      conversion_identifier: r.identificador,
+
+      name: d.nome,
+
+      email: d.email,
+
+      mobile_phone: d.telefone
+
+    };
+
+    // aceite marcado = libera e-mail marketing; desmarcado não envia nada (não desfaz um aceite antigo do contato)
+
+    if (d.aceiteComunicacoes) payload.available_for_mailing = true;
+
+    if (c.nome) payload[c.nome] = d.nome;
+
+    if (c.email) payload[c.email] = d.email;
+
+    if (c.telefone) payload[c.telefone] = maskTel(tel.value);
+
+    if (c.educacaoInfantil) payload[c.educacaoInfantil] = d.educacaoInfantil;
+
+    if (c.objetivo) payload[c.objetivo] = d.objetivo;
+
+    if (d.aceiteComunicacoes) payload.legal_bases = [{category: 'communications', type: 'consent', status: 'granted'}];
+
+    if (r.tags && r.tags.length) payload.tags = r.tags;
+
+    if (u.utm_source) payload.traffic_source = u.utm_source;
+
+    if (u.utm_medium) payload.traffic_medium = u.utm_medium;
+
+    if (u.utm_campaign) payload.traffic_campaign = u.utm_campaign;
+
+    if (u.utm_term) payload.traffic_value = u.utm_term;
+
+    // liga a conversão ao visitante quando o código de monitoramento do RD está no site
+
+    try { var trk = JSON.parse(getCookie('rdtrk') || '{}'); if (trk.id) payload.client_tracking_id = trk.id; } catch(e){}
+
+    return __copiaSemEnvio('#envio-desativado' + encodeURIComponent(r.chaveRd), {
+
+      method: 'POST',
+
+      headers: {'Content-Type': 'application/json'},
+
+      body: JSON.stringify({event_type: 'CONVERSION', event_family: 'CDP', payload: payload})
+
+    });
+
+  }
+
+
+
+  function enviarWebhook(d){
+
+    var payload = Object.assign({}, d, utms(), {
+
+      evento: CONFIG.evento.nome,
+
+      dataEvento: CONFIG.evento.data,
+
+      pagina: location.href,
+
+      enviadoEm: new Date().toISOString()
+
+    });
+
+    var json = CONFIG.webhook.formato !== 'form';
+
+    var body;
+
+    if (json) body = JSON.stringify(payload);
+
+    else {
+
+      body = new URLSearchParams();
+
+      Object.keys(payload).forEach(function(k){ body.append(k, String(payload[k])); });
+
+    }
+
+    return __copiaSemEnvio(CONFIG.webhook.url, {
+
+      method: 'POST',
+
+      headers: {'Content-Type': json ? 'application/json' : 'application/x-www-form-urlencoded;charset=UTF-8'},
+
+      body: body
+
+    });
+
+  }
+
+
+
+  function configurado(){
+
+    if (CONFIG.envio === 'hubspot') return !!(CONFIG.hubspot.portalId && CONFIG.hubspot.formGuid);
+
+    if (CONFIG.envio === 'rdstation') return !!(CONFIG.rdstation.chaveRd && CONFIG.rdstation.identificador);
+
+    if (CONFIG.envio === 'webhook') return /^https:\/\//i.test(CONFIG.webhook.url);
+
+    return false;
+
+  }
+
+
+
+  function irParaObrigado(){
+
+    try { sessionStorage.setItem('lpLiveInscricao', String(Date.now())); } catch(e){}
+
+    var url = CONFIG.paginaObrigado;
+
+    location.assign(url + (url.indexOf('?') > -1 ? '&' : '?') + 'inscricao=confirmada');
+
+  }
+
+
+
+  var enviando = false;
+
+  form.addEventListener('submit', function(ev){
+
+    ev.preventDefault();
+
+    if (enviando) return;
+
+    setStatus('', '');
+
+
+
+    var firstBad = null;
+
+    Object.keys(rules).forEach(function(k){
+
+      if (!check(k) && !firstBad) firstBad = k;
+
+    });
+
+    if (firstBad){
+
+      setStatus('error', 'Revise os campos destacados para concluir sua inscrição.');
+
+      var el = targets[firstBad].el;
+
+      (el.tagName === 'FIELDSET' ? el.querySelector('input') : el).focus();
+
+      return;
+
+    }
+
+    if (form.website.value) return; // robôs
+
+
+
+    if (!configurado()){
+
+      setStatus('info', 'Envio ainda não configurado: nenhum dado foi enviado.');
+
+      if (window.console) console.warn('[Live Phorte] Configure CONFIG.envio (hubspot ou webhook) para registrar as inscrições.');
+
+      return;
+
+    }
+
+
+
+    enviando = true;
+
+    setLoading(true);
+
+    var d = dados();
+
+    var req = CONFIG.envio === 'rdstation' ? enviarRdstation(d) : CONFIG.envio === 'hubspot' ? enviarHubspot(d) : enviarWebhook(d);
+
+
+
+    comTempo(req).then(function(res){
+
+      if (!res || !res.ok) throw new Error('status ' + (res && res.status));
+
+      irParaObrigado();
+
+    }).catch(function(err){
+
+      if (window.console) console.error('[Live Phorte] Falha no envio:', err);
+
+      enviando = false;
+
+      setLoading(false);
+
+      setStatus('error', 'Não foi possível concluir sua inscrição agora. Verifique sua conexão e tente novamente.');
+
+    });
+
+  });
+
+})();
+
+</script>
+
+				
+
+					<div class="lp-live">
+
+  <section class="lp-about lp-about--ins lp-grain" id="sobre" aria-labelledby="lp-sobre-titulo">
+
+    <div class="lp-wrap">
+
+      <div class="lp-about__grid">
+
+        <figure class="lp-about__figure" data-reveal>
+
+          <span class="lp-about__blob" data-parallax="-0.06" aria-hidden="true"></span>
+
+          <div class="lp-about__photo">
+
+            <div class="lp-bgimg" data-img="sobreLive" role="img" aria-label="Criança realizando um circuito de movimento com bambolês e cones"></div>
+
+          </div>
+
+          <span class="lp-about__ring" data-parallax="0.08" aria-hidden="true"></span>
+
+          <span class="lp-about__dot" aria-hidden="true"></span>
+
+        </figure>
+
+
+
+        <div class="lp-about__body">
+
+          <h2 class="lp-about__head" id="lp-sobre-titulo" data-reveal>Antes das palavras, a criança se comunica com o movimento. Na escola, ao reconhecer essa linguagem, o professor abre espaço para <span class="lp-red">autonomia, interação e descoberta.</span></h2>
+
+          <div class="lp-about__text" data-reveal style="--d:.1s">
+
+            <p>Na perspectiva da Psicomotricidade, cada gesto, deslocamento e experiência corporal revela aspectos do desenvolvimento infantil que merecem atenção e intencionalidade pedagógica. Ao considerar o movimento, pátios, corredores, parques, quadras e salões deixam de ser apenas espaços físicos de lazer e passam a integrar propostas que articulam percepção, afetividade e aprendizagem.</p>
+
+            <p>Aprofunde sua compreensão sobre como aplicar os princípios da Psicomotricidade à realidade escolar em um encontro online e ao vivo. Aproveite para dialogar com especialistas, esclarecer dúvidas e conhecer estratégias que valorizem o corpo nas práticas educativas.</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+				
+
+					<div class="lp-live">
+
+  <section class="lp-team lp-team--ins lp-grain" id="professoras" aria-labelledby="lp-prof-titulo">
+
+    <svg class="lp-wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C220 10 420 10 640 40s440 60 800 0V90H0Z"/></svg>
+
+    <div class="lp-wrap">
+
+      <div class="lp-head">
+
+        <h2 class="lp-h2" id="lp-prof-titulo" data-reveal>Sobre as <span class="lp-red">professoras</span></h2>
+
+      </div>
+
+
+
+      <ul class="lp-cards">
+
+        <li class="lp-prof" data-reveal>
+
+          <div class="lp-prof__photo"><div class="lp-bgimg" data-img="janice" style="--pos:center 22%" role="img" aria-label="Foto da Profª. Esp. Janice Cabral"></div></div>
+
+          <div class="lp-prof__body">
+
+            <svg class="lp-prof__arc" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 58A52 52 0 0 1 58 6"/><path d="M22 58A36 36 0 0 1 58 22" opacity=".45"/></svg>
+
+            <h3 class="lp-prof__name">Profª. Esp. Janice Cabral</h3>
+
+            <p class="lp-prof__bio">Psicomotricista, Psicóloga, Instrutora de Mindfulness e Qualidade de Vida e Mindfulness Criança e Adolescente, Coordenadora da Pós Graduação Lato Sensu em Psicomotricidade, Educação e Desenvolvimento Infantil da Faculdade Phorte e Sócia Titular da Associação Brasileira de Psicomotricidade.</p>
+
+          </div>
+
+        </li>
+
+        <li class="lp-prof" data-reveal style="--d:.12s">
+
+          <div class="lp-prof__photo"><div class="lp-bgimg" data-img="renata" style="--pos:center 22%" role="img" aria-label="Foto da Profª. Drª. Renata Pinto"></div></div>
+
+          <div class="lp-prof__body">
+
+            <svg class="lp-prof__arc" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 58A52 52 0 0 1 58 6"/><path d="M22 58A36 36 0 0 1 58 22" opacity=".45"/></svg>
+
+            <h3 class="lp-prof__name">Profª. Drª. Renata Pinto</h3>
+
+            <p class="lp-prof__bio">Doutora e Mestra em Ciências, com ênfase em Pediatria, pela Faculdade de Medicina da Universidade de São Paulo (FMUSP), Psicomotricista, Fisioterapeuta, Profissional de Educação Física e Pedagoga, Coordenadora da Pós Graduação Lato Sensu em Psicomotricidade, Educação e Desenvolvimento Infantil da Faculdade Phorte e Sócia Titular da Associação Brasileira de Psicomotricidade.</p>
+
+          </div>
+
+        </li>
+
+        <li class="lp-prof" data-reveal style="--d:.24s">
+
+          <div class="lp-prof__photo"><div class="lp-bgimg" data-img="barbara" style="--pos:center 22%" role="img" aria-label="Foto da Profª. Ma. Bárbara Barreto"></div></div>
+
+          <div class="lp-prof__body">
+
+            <svg class="lp-prof__arc" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 58A52 52 0 0 1 58 6"/><path d="M22 58A36 36 0 0 1 58 22" opacity=".45"/></svg>
+
+            <h3 class="lp-prof__name">Profª. Ma. Bárbara Barreto</h3>
+
+            <p class="lp-prof__bio">Doutoranda em Psicologia da Educação e Mestra em Educação: Formação de Formadores pela Pontifícia Universidade Católica de São Paulo (PUC-SP). Psicomotricista, Pedagoga e Profissional de Educação Física, Professora da Pós Graduação Lato Sensu em Psicomotricidade, Educação e Desenvolvimento Infantil da Faculdade Phorte e Sócia Titular da Associação Brasileira de Psicomotricidade.</p>
+
+          </div>
+
+        </li>
+
+      </ul>
+
+    </div>
+
+  </section>
+
+</div>
+
+				
+
+					<div class="lp-live">
+
+  <section class="lp-who lp-who--ins" id="para-quem" aria-labelledby="lp-quem-titulo">
+
+    <svg class="lp-wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C260 80 520 90 780 60S1240 0 1440 40V90H0Z"/></svg>
+
+    <span class="lp-blob lp-blob--c" data-parallax="-0.05" aria-hidden="true"></span>
+
+    <svg class="lp-who__hoops" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100"/><circle cx="110" cy="110" r="70" opacity=".6"/><circle cx="110" cy="110" r="40" opacity=".35"/></svg>
+
+    <div class="lp-wrap">
+
+      <div class="lp-who__grid">
+
+        <h2 class="lp-h2 lp-who__title" id="lp-quem-titulo" data-reveal>Para quem é essa <span class="lp-red">live:</span></h2>
+
+        <div class="lp-who__intro" data-reveal style="--d:.1s">
+
+          <p>Este encontro é voltado para professores da Educação Infantil e do Ensino Fundamental, coordenadores pedagógicos e estudantes que buscam compreender o papel do corpo e do movimento na aprendizagem para desenvolver estratégias psicomotoras que ampliem as possibilidades educativas dos espaços escolares.</p>
+
+          <p>O encontro também oferece contribuições relevantes para profissionais da saúde (Educação Física, Fisioterapia, Terapia Ocupacional, Psicologia, Fonoaudiologia e áreas afins) que atuam com o desenvolvimento infantil e buscam integrar os fundamentos da Psicomotricidade às suas práticas profissionais.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+				
+
+					<div class="lp-live">
+
+<footer class="lp-foot lp-foot--ins">
+
+  <svg class="lp-wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C200 10 460 0 720 36s520 50 720 4V90H0Z"/></svg>
+
+  <div class="lp-wrap">
+
+    <div class="lp-foot__top">
+
+      <p class="lp-foot__slogan">Uma jornada de sucesso começa com uma escolha <span class="lp-red">PHORTE!</span></p>
+
+      <img decoding="async" class="lp-logo" data-img="logoPhorte" src="https://faculdadephorte.edu.br/wp-content/uploads/2024/10/logo-phorte-retangular.webp" alt="Faculdade Phorte" width="1000" height="448" style="--smush-placeholder-width: 1000px; --smush-placeholder-aspect-ratio: 1000/448;">
+
+    </div>
+
+    <div class="lp-foot__links">
+
+      <a href="https://posphorte.com.br/" target="_blank" rel="noopener">
+
+        <svg class="lp-ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+
+        posphorte.com.br
+
+      </a>
+
+      <a href="https://wa.me/551122221222" target="_blank" rel="noopener">
+
+        <svg class="lp-ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+
+        WhatsApp (11) 2222-1222
+
+      </a>
+
+    </div>
+
+  </div>
+
+</footer>
+
+</div>
+
+				
+
+					<script>
+
+(function(){
+
+  'use strict';
+
+
+
+  /* =========================================================
+
+     IMAGENS — troque só as URLs (campo vazio = fundo rosado)
+
+     hero, sobreLive: ilustrativas provisórias da campanha de Psicomotricidade
+
+     janice, renata, barbara: fotos já publicadas no site da Phorte
+
+     ========================================================= */
+
+  var imagens = {
+
+    logoPhorte: "https://faculdadephorte.edu.br/wp-content/uploads/2024/10/logo-phorte-retangular.webp",
+
+    hero:       "https://posphorte.com.br/wp-content/uploads/2025/12/12-1-scaled.webp",
+
+    sobreLive:  "https://posphorte.com.br/wp-content/uploads/2026/09/59ed078e0bcbb1d1b33b1466f85eda73.jpg",
+
+    janice:     "https://posphorte.com.br/wp-content/uploads/2025/08/Janice.webp",
+
+    renata:     "https://posphorte.com.br/wp-content/uploads/2025/08/Renata.webp",
+
+    barbara:    "https://posphorte.com.br/wp-content/uploads/2026/09/barbara.webp"
+
+  };
+
+
+
+  /* cada bloco fica num <div class="lp-live"> próprio */
+
+  var roots = Array.prototype.slice.call(document.querySelectorAll('.lp-live'));
+
+  if (!roots.length) return;
+
+  function $$(s){
+
+    return Array.prototype.slice.call(document.querySelectorAll(s)).filter(function(el){ return el.closest('.lp-live'); });
+
+  }
+
+
+
+  /* ---------- imagens ---------- */
+
+  Object.keys(imagens).forEach(function(k){
+
+    var url = String(imagens[k] || '').trim();
+
+    $$('[data-img="' + k + '"]').forEach(function(el){
+
+      if (!url){ el.classList.add('is-empty'); if (el.tagName === 'IMG') el.style.visibility = 'hidden'; return; }
+
+      if (el.tagName === 'IMG'){ if (el.getAttribute('src') !== url) el.src = url; }
+
+      else el.style.backgroundImage = 'url("' + url.replace(/"/g, '%22') + '")';
+
+    });
+
+  });
+
+  $$('[data-ano]').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+
+
+
+  /* ---------- motion ---------- */
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var revealEls = $$('[data-reveal], .lp-draw');
+
+  if (!reduce && 'IntersectionObserver' in window){
+
+    roots.forEach(function(r){ r.classList.add('lp-motion'); });
+
+    var io = new IntersectionObserver(function(entries){
+
+      entries.forEach(function(e){
+
+        if (e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+
+      });
+
+    }, {rootMargin: '0px 0px -8% 0px', threshold: 0.12});
+
+    revealEls.forEach(function(el){ io.observe(el); });
+
+  } else {
+
+    revealEls.forEach(function(el){ el.classList.add('is-in'); });
+
+  }
+
+
+
+  // deslocamento leve das formas (desktop, sem reduced motion)
+
+  var px = $$('[data-parallax]');
+
+  var desk = window.matchMedia('(min-width: 1100px) and (pointer: fine)');
+
+  if (!reduce && px.length){
+
+    var ticking = false;
+
+    var update = function(){
+
+      ticking = false;
+
+      if (!desk.matches){ px.forEach(function(el){ el.style.translate = ''; }); return; }
+
+      var vh = window.innerHeight;
+
+      px.forEach(function(el){
+
+        var r = el.getBoundingClientRect();
+
+        if (r.bottom < -200 || r.top > vh + 200) return;
+
+        var f = parseFloat(el.getAttribute('data-parallax')) || 0;
+
+        el.style.translate = '0 ' + ((r.top + r.height / 2 - vh / 2) * f).toFixed(1) + 'px';
+
+      });
+
+    };
+
+    var onScroll = function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } };
+
+    window.addEventListener('scroll', onScroll, {passive: true});
+
+    window.addEventListener('resize', onScroll);
+
+    update();
+
+  }
+
+
+
+  /* ---------- botões que levam ao formulário ---------- */
+
+  var formBox = document.getElementById('inscricao') || document.getElementById('lp-formcard');
+
+  $$('[data-to-form]').forEach(function(a){
+
+    a.addEventListener('click', function(ev){
+
+      if (!formBox) return;
+
+      ev.preventDefault();
+
+      formBox.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+
+      var first = document.getElementById('lp-nome');
+
+      if (first) setTimeout(function(){ try { first.focus({preventScroll: true}); } catch(e){ first.focus(); } }, reduce ? 0 : 700);
+
+      if (history.replaceState) history.replaceState(null, '', '#inscricao');
+
+    });
+
+  });
+
+})();
+
+</script>
+
+				
+</body>
+</html>
