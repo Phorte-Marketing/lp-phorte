@@ -3,9 +3,9 @@
 ## Origem
 
 - Publicada no WordPress da Pós (posphorte.com.br) por Letícia/Marketing.
-- URL: https://posphorte.com.br/50-anos/
-- ID do post: 62000 (tipo `page`; última modificação no WordPress: 2026-10-20)
-- Data da leitura: 2026-12-10 (somente leitura: HTML público + API REST pública; conteúdo dos widgets HTML do Elementor).
+- URL: https://posphorte.com.br/guerrero-50-anos/
+- ID do post: 62115 (tipo `page`; última modificação no WordPress: 2026-10-23)
+- Data da leitura: 2026-12-10 (somente leitura: HTML público + API REST pública; conteúdo dos widgets da área de conteúdo do Elementor).
 
 ## Tipo
 
@@ -37,14 +37,14 @@
 ## Formulário
 
 - RD Station / captação de leads em produção; 1 formulário(s) substituído(s) por formulário de demonstração na cópia.
-- Neutralizado na cópia: 1 chamada(s) fetch desativada(s); 2 chave(s)/identificador(es) de formulário zerados; URL da API do RD Station removida.
 
 ## Observações
 
 - Página de evento (homenagem/aula "Guerrero 50 anos"), fotos em preto e branco, textura de grão e muito vermelho.
 - Mapa "Como chegar" em iframe do Google Maps (mantido).
 - Algumas fotos vêm de images.unsplash.com.
-- ATENÇÃO: o endereço público /50-anos/ hoje redireciona (301, plugin Redirection) para /guerrero-50-anos/ (post 62115, outra página). Esta cópia é da página 62000, lida em /50-anos/?nocache=1 e pela API REST.
+- Versão no ar: o endereço antigo /50-anos/ (página 62000, versão anterior só com widget HTML) redireciona (301) para esta. Esta página mistura widgets HTML e nativos do Elementor; o formulário nativo do Elementor foi trocado pelo de demonstração.
+- A página não carrega Anton nem Manrope (nenhum link do Google Fonts para elas): no ar, quem não tem essas fontes instaladas vê as fontes de reserva (Impact/Arial Narrow e Inter/fontes do sistema).
 
 ## Aprovação
 
