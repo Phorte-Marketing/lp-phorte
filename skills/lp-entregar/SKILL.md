@@ -16,7 +16,8 @@ uma pessoa; depois do merge, a vitrine publica sozinha em `https://lp-phorte.pag
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\scripts\check-sensitive-data.ps1 -Caminho .\<Categoria>\<slug> -SemGit -Rigoroso
    ```
-   Pronto quando a saída diz "Sem bloqueios". Cada aviso restante entra no relatório com o motivo de ficar.
+   O modo rigoroso também exige o selo e-MEC (`SEM-EMEC`). Pronto quando a saída diz "Sem bloqueios". Cada aviso
+   restante entra no relatório com o motivo de ficar.
 3. **Histórico.** Acrescente uma linha ao `HISTORICO.md` da pasta (crie a partir de
    [`modelos/HISTORICO.md`](modelos/HISTORICO.md) se não existir): data, link da tarefa, o que mudou, quem pediu.
 4. **Índice.** Registre ou atualize o projeto no `index.html` da raiz: categoria, prioridade e estado (`Solicitado`,

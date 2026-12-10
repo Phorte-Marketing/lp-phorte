@@ -49,7 +49,10 @@ e-mail de pessoa; arquivo compactado; script fora de `scripts/`; link simbólico
 sensível; imagem fora da regra; fonte ou cor fora do design system sem `IDENTIDADE.md`; logo fora de `_marca/`.
 
 **Modo `-Rigoroso`** (conferência do agente antes de entregar): imagem fora da regra e fonte ou cor fora do padrão sem
-`IDENTIDADE.md` passam a bloquear.
+`IDENTIDADE.md` passam a bloquear, e a pasta precisa ter o selo e-MEC em alguma página (`SEM-EMEC`).
+
+Na varredura completa (repositório inteiro e publicação da vitrine), os avisos de padrão visual (imagem, fonte, cor,
+logo) aparecem numa tabela por pasta, para não esconder os outros avisos; `-Detalhado` lista um por um.
 
 Para liberar um domínio, edite `scripts/dominios-permitidos.txt` num PR. As cores do padrão vêm de
 `scripts/paleta-design-system.txt`, gerada por `scripts/sincronizar-design-system.ps1`: não edite à mão.

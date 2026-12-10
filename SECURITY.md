@@ -31,7 +31,9 @@ O script examina os arquivos que o Git conhece (rastreados e novos não ignorado
 
 **AVISO** (decida e registre, não bloqueia): script, formulário, envio de dados, iframe ou redirecionamento para domínio fora de `scripts/dominios-permitidos.txt`, código ofuscado, rastreamento de produção, chave do Google (só pode ficar se for de navegador, restrita por referência HTTP e a APIs específicas), embed de formulário RD Station de produção (em protótipo use o formulário de demonstração), e-mail que parece de pessoa, `.env.example`, pastas de material interno (`clickup-attachments*`, exportações do Drive e do Canva), link simbólico, imagem fora da regra (raster que não é WebP, ou WebP acima de 200 KB), fonte diferente de Poppins ou cor fora do design system numa pasta sem `IDENTIDADE.md`, e arquivo de logo fora de `_marca/`.
 
-**Conferência do agente** (`-Rigoroso`): antes de entregar uma LP, o agente roda o verificador na pasta dela com `-Rigoroso`. Nesse modo, imagem fora da regra e fonte ou cor fora do padrão sem `IDENTIDADE.md` bloqueiam.
+**Conferência do agente** (`-Rigoroso`): antes de entregar uma LP, o agente roda o verificador na pasta dela com `-Rigoroso`. Nesse modo, imagem fora da regra e fonte ou cor fora do padrão sem `IDENTIDADE.md` bloqueiam, e a pasta precisa ter o selo e-MEC em alguma página (`SEM-EMEC`).
+
+Na varredura completa (repositório inteiro ou vitrine), os avisos de padrão visual saem resumidos numa tabela por pasta; `-Detalhado` lista um por um.
 
 Valores placeholder (`SEU_TOKEN_AQUI`, `exemplo`, `<...>`) não são acusados. A revisão manual continua obrigatória: nenhuma ferramenta automática identifica todos os tipos de segredo.
 

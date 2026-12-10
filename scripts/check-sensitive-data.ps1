@@ -26,7 +26,12 @@
 
 .PARAMETER Rigoroso
   Conferência do agente antes de entregar: imagem fora da regra (WebP até 200 KB) e fonte ou cor fora do design
-  system sem IDENTIDADE.md passam de AVISO a BLOQUEIO. Na publicação e nos PRs essas regras continuam como aviso.
+  system sem IDENTIDADE.md passam de AVISO a BLOQUEIO, e a pasta precisa ter o selo e-MEC em alguma página
+  (SEM-EMEC). Na publicação e nos PRs essas regras continuam como aviso.
+
+.PARAMETER Detalhado
+  Na varredura completa (repositório ou vitrine), lista cada aviso de padrão visual (imagem, fonte, cor, logo). Sem
+  esta chave eles aparecem resumidos por pasta. Nos PRs e no modo -Rigoroso a lista é sempre completa.
 
 .PARAMETER Saida
   Opcional: grava o relatório em Markdown neste arquivo (também sem valores).
@@ -42,6 +47,7 @@ param(
     [string]$Base,
     [switch]$SemGit,
     [switch]$Rigoroso,
+    [switch]$Detalhado,
     [string]$Saida
 )
 $ErrorActionPreference = 'Stop'
@@ -252,6 +258,8 @@ if ($primeiro) { $raizItens = (Split-Path -Parent $primeiro.FullName).TrimEnd('\
 if ($arquivos.Count -gt 0 -and -not $arquivos[0].FullName.StartsWith($raizItens, [System.StringComparison]::OrdinalIgnoreCase)) { $raizItens = $raiz }
 
 $pastasInternasVistas = @{}
+$primeiraPagina = $null
+$emecVisto = $false
 foreach ($f in $arquivos) {
     $rel = $f.FullName.Substring($raizItens.Length + 1) -replace '\\', '/'
 
@@ -326,6 +334,9 @@ foreach ($f in $arquivos) {
     $ehWeb = $f.Name -match $extWeb
     $ehSvg = $f.Name -match '(?i)\.svg$'
     $ehPhp = $f.Name -match '(?i)\.php$'
+    $ehPagina = $f.Name -match '(?i)\.html?$'
+    if ($ehPagina -and -not $primeiraPagina) { $primeiraPagina = $rel }
+    if ($ehPagina -and -not $emecVisto -and ($linhas -match '(?i)\be-?mec').Count -gt 0) { $emecVisto = $true }
     $checaIdentidade = ($f.Name -match $extIdentidade) -and ($rel -notmatch $pastasOficiais) -and -not (TemIdentidade $f.DirectoryName)
     $fontesFora = @{}; $linhaFonte = 0
     $coresFora = @{}; $linhaCor = 0
@@ -405,7 +416,10 @@ foreach ($f in $arquivos) {
     }
 }
 
-# Conferência do agente: regras de padrão viram bloqueio.
+# Conferência do agente: regras de padrão viram bloqueio, e a LP precisa do selo e-MEC (decisão Q43).
+if ($Rigoroso -and $primeiraPagina -and -not $emecVisto) {
+    Add-Achado 'BLOQUEIA' 'SEM-EMEC' $primeiraPagina 0 'Nenhuma página da pasta tem o selo e-MEC: na Phorte use _marca/emec-selo.svg no rodapé, com o link para a consulta oficial.' ''
+}
 if ($Rigoroso) {
     foreach ($a in $achados) {
         if ($a.Regra -in 'IMAGEM-FORMATO', 'IMAGEM-PESADA', 'FONTE-FORA-DO-PADRAO', 'COR-FORA-DO-PADRAO') { $a.Sev = 'BLOQUEIA' }
@@ -416,6 +430,15 @@ if ($Rigoroso) {
 $bloqueios = @($achados | Where-Object { $_.Sev -eq 'BLOQUEIA' })
 $avisos = @($achados | Where-Object { $_.Sev -eq 'AVISO' })
 
+# Varredura completa: os avisos de padrão visual (centenas em LPs antigas) saem resumidos por pasta.
+$regrasPadrao = 'IMAGEM-FORMATO', 'IMAGEM-PESADA', 'FONTE-FORA-DO-PADRAO', 'COR-FORA-DO-PADRAO', 'LOGO-FORA-DA-MARCA'
+$resumir = (-not $modoAlteracoes) -and (-not $Rigoroso) -and (-not $Detalhado)
+$avisosPadrao = @()
+if ($resumir) {
+    $avisosPadrao = @($avisos | Where-Object { $_.Regra -in $regrasPadrao })
+    $avisos = @($avisos | Where-Object { $_.Regra -notin $regrasPadrao })
+}
+
 $out = New-Object System.Collections.Generic.List[string]
 $out.Add("# Revisão de segurança")
 $out.Add("")
@@ -424,7 +447,7 @@ $modo = if ($Base) { "só o que mudou em relação a $Base" } elseif ($ApenasAlt
 if ($Rigoroso) { $modo += ' · rigoroso (conferência do agente)' }
 $out.Add("- Modo: $modo")
 $out.Add("- Arquivos examinados: $($arquivos.Count)")
-$out.Add("- Bloqueios: $($bloqueios.Count) · Avisos: $($avisos.Count)")
+$out.Add("- Bloqueios: $($bloqueios.Count) · Avisos: $($avisos.Count + $avisosPadrao.Count)")
 $out.Add("- Valores encontrados não aparecem no relatório (só uma máscara).")
 $out.Add("")
 foreach ($grupo in @(@('BLOQUEIOS (corrija antes de anexar, commitar ou enviar)', $bloqueios), @('AVISOS (decida e registre)', $avisos))) {
@@ -435,6 +458,21 @@ foreach ($grupo in @(@('BLOQUEIOS (corrija antes de anexar, commitar ou enviar)'
         $pos = if ($a.Linha -gt 0) { "$($a.Arquivo):$($a.Linha)" } else { $a.Arquivo }
         $val = if ($a.Valor) { " · valor: $($a.Valor)" } else { '' }
         $out.Add("- [$($a.Regra)] $pos · $($a.Msg)$val")
+    }
+    $out.Add("")
+}
+if ($avisosPadrao.Count -gt 0) {
+    $out.Add("## PADRÃO VISUAL (avisos resumidos por pasta; detalhes com -Detalhado)")
+    $out.Add("")
+    $out.Add("| Pasta | Imagem fora do formato | WebP acima de 200 KB | Fonte | Cor | Logo fora de _marca/ |")
+    $out.Add("| --- | --- | --- | --- | --- | --- |")
+    $porPasta = $avisosPadrao | Group-Object {
+        $partes = $_.Arquivo -split '/'
+        if ($partes.Count -le 1) { '(raiz)' } elseif ($partes.Count -eq 2) { $partes[0] } else { $partes[0] + '/' + $partes[1] }
+    } | Sort-Object Name
+    foreach ($g in $porPasta) {
+        $c = @{}; foreach ($r in $regrasPadrao) { $c[$r] = @($g.Group | Where-Object { $_.Regra -eq $r }).Count }
+        $out.Add("| ``$($g.Name)`` | $($c['IMAGEM-FORMATO']) | $($c['IMAGEM-PESADA']) | $($c['FONTE-FORA-DO-PADRAO']) | $($c['COR-FORA-DO-PADRAO']) | $($c['LOGO-FORA-DA-MARCA']) |")
     }
     $out.Add("")
 }
@@ -454,7 +492,7 @@ if ($env:GITHUB_ACTIONS -eq 'true') {
         if ($Propriedade) { $s = $s -replace ':', '%3A' -replace ',', '%2C' }
         return $s
     }
-    foreach ($a in $achados) {
+    foreach ($a in @($bloqueios) + @($avisos)) {
         $tipo = if ($a.Sev -eq 'BLOQUEIA') { 'error' } else { 'warning' }
         $props = "file=$(Escapar $a.Arquivo -Propriedade)"
         if ($a.Linha -gt 0) { $props += ",line=$($a.Linha)" }
@@ -467,5 +505,5 @@ if ($bloqueios.Count -gt 0) {
     Write-Host "`nREVISÃO BLOQUEADA: $($bloqueios.Count) ocorrência(s)." -ForegroundColor Red
     exit 1
 }
-Write-Host "`nSem bloqueios. Avisos: $($avisos.Count)." -ForegroundColor Green
+Write-Host "`nSem bloqueios. Avisos: $($avisos.Count + $avisosPadrao.Count)." -ForegroundColor Green
 exit 0
