@@ -1,0 +1,4 @@
+interface:
+  display_name: "Marca nas LPs"
+  short_description: "Logos, fontes, cores e campanha especial"
+  default_prompt: "Use $lp-marca para decidir logo, fonte e cor desta LP e, se for campanha especial, registrar o IDENTIDADE.md."

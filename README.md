@@ -75,7 +75,7 @@ Não são permitidos APIs, servidores, bancos de dados, chaves, senhas, tokens, 
 
 Antes de cada commit ou push, a equipe deve executar a revisão definida em [`SECURITY.md`](./SECURITY.md). A verificação de arquivos `.env` e valores hardcoded é uma etapa obrigatória para evitar vazamentos acidentais.
 
-O estado atual, as prioridades e o histórico funcional estão documentados em [`PROJECT-STATUS.md`](./PROJECT-STATUS.md). As skills compartilhadas para esta rotina estão em `skills/revisar-prototipos-phorte` e `skills/preparar-commit-phorte`.
+O estado atual, as prioridades e o histórico funcional estão documentados em [`PROJECT-STATUS.md`](./PROJECT-STATUS.md). Para criar e entregar LPs, os agentes usam `skills/lp-criar`, `skills/lp-marca` e `skills/lp-entregar`; logos oficiais em `_marca/` e design system em `_design-system/`.
 
 ## README de cada projeto
 
